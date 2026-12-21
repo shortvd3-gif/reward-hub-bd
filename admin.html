@@ -3,85 +3,124 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>REWARD HUB BD - Admin</title>
+<title>Reward Hub BD - Admin Login</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#06140c;color:white;font-family:Arial}
-header{background:#08732b;padding:22px;text-align:center}
-header h2{margin:0}
-.container{max-width:500px;margin:auto;padding:16px}
-.card{background:#10291b;border:1px solid #247b40;border-radius:16px;padding:18px;margin-bottom:14px}
-h3{color:#42f15b;margin-top:0}
-.number{font-size:30px;font-weight:bold}
-button{border:0;border-radius:9px;padding:11px 16px;font-weight:bold;cursor:pointer}
-.green{background:#36ed50;color:#06200d}
-.red{background:#ff5151;color:white}
-input{width:100%;padding:13px;margin:7px 0;background:#06140c;border:1px solid #32834a;border-radius:9px;color:white}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.menu .card{text-align:center}
-.small{color:#b8d7c0;font-size:13px}
+body{
+  margin:0;background:#07130f;color:white;
+  font-family:Arial,sans-serif;
+  display:flex;justify-content:center;align-items:center;
+  min-height:100vh;padding:20px
+}
+.box{
+  width:100%;max-width:380px;background:#10251c;
+  padding:28px;border-radius:18px;
+  box-shadow:0 8px 30px #0008
+}
+h2{text-align:center;color:#39e68c}
+p{text-align:center;color:#b8c9bf}
+input,button{
+  width:100%;padding:14px;margin-top:14px;
+  border:0;border-radius:9px;font-size:16px
+}
+input{background:#eaf3ed;color:#111}
+button{
+  background:#20c875;color:#062014;
+  font-weight:bold;cursor:pointer
+}
+#status{text-align:center;margin-top:16px;color:#ffd166}
+#panel{display:none;text-align:center}
 </style>
 </head>
 <body>
 
-<header>
-<h2>🛡️ REWARD HUB BD</h2>
-<p>ADMIN CONTROL PANEL</p>
-</header>
+<div class="box">
+  <div id="login">
+    <h2>REWARD HUB BD</h2>
+    <p>Admin Login</p>
 
-<div class="container">
+    <input id="email" type="email" placeholder="Admin Email">
+    <input id="password" type="password" placeholder="Password">
 
-<div class="menu">
-<div class="card">
-<h3>👥 Users</h3>
-<div class="number">0</div>
-<p class="small">Total Users</p>
+    <button id="loginBtn">LOGIN</button>
+    <div id="status"></div>
+  </div>
+
+  <div id="panel">
+    <h2>Admin Panel</h2>
+    <p>Login Successful!</p>
+    <p>তুমি Admin হিসেবে প্রবেশ করেছ।</p>
+    <button id="logoutBtn">LOGOUT</button>
+  </div>
 </div>
 
-<div class="card">
-<h3>⭐ Points</h3>
-<div class="number">0</div>
-<p class="small">Total Points</p>
-</div>
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
-<div class="card">
-<h3>💰 Withdraw</h3>
-<div class="number">0</div>
-<p class="small">Pending Requests</p>
-</div>
+import {
+  getAuth, signInWithEmailAndPassword, signOut,
+  onAuthStateChanged
+} from
+"https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
-<div class="card">
-<h3>✅ Paid</h3>
-<div class="number">0</div>
-<p class="small">Completed Payments</p>
-</div>
-</div>
+const firebaseConfig = {
+  apiKey: "AIzaSyBJjcTpdYyWw222O4wLjIEf34VKMeIKAus",
+  authDomain: "reward-hub-bd-a81b7.firebaseapp.com",
+  projectId: "reward-hub-bd-a81b7",
+  storageBucket: "reward-hub-bd-a81b7.firebasestorage.app",
+  messagingSenderId: "436816417329",
+  appId: "1:436816417329:web:c08a53ac36eada615fbb10"
+};
 
-<div class="card">
-<h3>⭐ Manage User Points</h3>
-<input type="text" placeholder="Telegram User ID">
-<input type="number" placeholder="Points">
-<button class="green" onclick="alert('Database connection is not added yet.')">
-Add Points
-</button>
-</div>
+const ADMIN_UID = "yVatXstAqibzFKCPrPNIzdhz9TS2";
 
-<div class="card">
-<h3>💸 Withdraw Requests</h3>
-<p class="small">এখানে ইউজারদের টাকা তোলার আবেদন দেখা যাবে।</p>
-<p>No requests yet.</p>
-</div>
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
-<div class="card">
-<h3>⚙️ Conversion Rate</h3>
-<p>1,000 Points = ৳10</p>
-<p>100 Points = ৳1</p>
-</div>
+const loginBox = document.getElementById("login");
+const adminPanel = document.getElementById("panel");
+const statusBox = document.getElementById("status");
 
-<p class="small" style="text-align:center">
-REWARD HUB BD © 2026
-</p>
+document.getElementById("loginBtn").onclick = async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
-</div>
+  if (!email || !password) {
+    statusBox.textContent = "Email ও Password লিখো।";
+    return;
+  }
+
+  statusBox.textContent = "Login হচ্ছে...";
+
+  try {
+    const result = await signInWithEmailAndPassword(
+      auth, email, password
+    );
+
+    if (result.user.uid !== ADMIN_UID) {
+      await signOut(auth);
+      statusBox.textContent = "তোমার Admin অনুমতি নেই!";
+    }
+  } catch (error) {
+    statusBox.textContent = "Login হয়নি: " + error.message;
+  }
+};
+
+onAuthStateChanged(auth, user => {
+  if (user && user.uid === ADMIN_UID) {
+    loginBox.style.display = "none";
+    adminPanel.style.display = "block";
+  } else {
+    loginBox.style.display = "block";
+    adminPanel.style.display = "none";
+  }
+});
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await signOut(auth);
+};
+</script>
+
 </body>
 </html>
