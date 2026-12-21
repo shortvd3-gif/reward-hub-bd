@@ -3,294 +3,245 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>REWARD HUB BD</title>
-
+<title>Reward Hub BD</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#03130b;
- color:white;
- font-family:Arial,sans-serif;
- padding-bottom:85px;
+ margin:0;font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#100c2d,#211052,#101b45);
+ color:white;min-height:100vh;
 }
-.wrap{
- max-width:480px;
- margin:auto;
- padding:16px;
- background:radial-gradient(circle at top,#075326,#03130b 60%);
-}
-.top{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:10px 2px 20px;
-}
-.brand{font-size:25px;font-weight:900}
-.brand span{color:#31f34b}
-.tag{font-size:12px;color:#c9e7d1;margin-top:6px}
-.avatar{
- width:43px;height:43px;
- border:2px solid #35f04b;
- border-radius:50%;
- display:grid;place-items:center;
- font-size:22px;
-}
+.container{max-width:430px;margin:auto;padding:22px}
+.logo{text-align:center;padding:28px 0}
+.logo .gift{font-size:55px}
+.logo h1{font-size:30px;margin:8px 0;color:#fff}
+.logo span{color:#d4a6ff}
+.logo p{color:#c9b9e8}
 .card{
- border:1px solid #24df48;
- border-radius:22px;
- background:linear-gradient(135deg,#06451f,#00190c 65%,#08772b);
- box-shadow:0 0 15px #12b93633;
- margin-bottom:15px;
- padding:18px;
+ background:rgba(255,255,255,.09);
+ border:1px solid rgba(255,255,255,.15);
+ border-radius:22px;padding:23px;
+ box-shadow:0 10px 35px #0005;
 }
+.tabs{display:flex;gap:10px;margin-bottom:22px}
+.tabs button{
+ flex:1;padding:13px;border:0;border-radius:12px;
+ background:#34265c;color:white;font-size:16px;
+}
+.tabs button.active{background:linear-gradient(90deg,#8b43f5,#4d65ff)}
+input{
+ width:100%;padding:15px;margin:9px 0;
+ border:1px solid #554477;border-radius:12px;
+ background:#171331;color:white;font-size:15px;
+ outline:none;
+}
+.mainbtn{
+ width:100%;padding:15px;margin-top:14px;
+ border:0;border-radius:13px;
+ background:linear-gradient(90deg,#9b45f5,#5366ff);
+ color:white;font-size:17px;font-weight:bold;
+}
+.small{text-align:center;color:#c9b9e8;font-size:13px;margin-top:18px}
+.hidden{display:none}
 .balance{
- display:flex;
- align-items:center;
- justify-content:space-between;
- min-height:150px;
+ background:linear-gradient(120deg,#7c35e9,#4058d9);
+ padding:24px;border-radius:20px;margin:20px 0;
 }
-.small{font-size:14px;color:#d5f3dc}
-.points{font-size:42px;font-weight:900;margin:10px 0}
-.pill{
- display:inline-block;
- border:1px solid #38ee50;
- border-radius:30px;
- padding:8px 13px;
- font-size:13px;
+.balance h3{margin:0;color:#eee}
+.balance h1{font-size:38px;margin:12px 0}
+.adbox{
+ background:#ffffff12;border:1px solid #ffffff22;
+ padding:25px 18px;border-radius:20px;text-align:center;
+ margin-top:20px;
 }
-.level{
- display:flex;
- align-items:center;
- gap:14px;
- background:#071b12;
+.adbox .icon{font-size:48px}
+.adbox h2{margin:12px 0}
+.notice{
+ background:#241d45;padding:15px;border-radius:12px;
+ color:#d8c9f5;font-size:13px;line-height:1.7;margin-top:18px;
 }
-.badge{font-size:39px}
-.leveltitle{
- font-weight:800;
- color:#ffc928;
- font-size:20px;
-}
-.bar{
- height:9px;
- background:#234334;
- border-radius:20px;
- margin-top:9px;
- overflow:hidden;
-}
-.bar i{
- display:block;
- width:2.5%;
- height:100%;
- background:#39ef4e;
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
-}
-.tile{
- border:1px solid #2de64b;
- border-radius:18px;
- background:linear-gradient(145deg,#06451f,#00190d);
- padding:17px 8px;
- text-align:center;
- min-height:125px;
-}
-.ico{font-size:34px;margin-bottom:8px}
-.tile b{display:block;font-size:16px}
-.gain{
- color:#39ef4e;
- font-weight:800;
- font-size:14px;
- margin-top:6px;
-}
-.rate{
- background:#092619;
- border:1px solid #258b45;
- border-radius:18px;
- padding:16px;
- margin:15px 0;
-}
-.rate h3{margin:0 0 12px;color:#48f15c}
-.rate-row{
- display:flex;
- justify-content:space-between;
- padding:8px 0;
- border-bottom:1px solid #244a32;
- font-size:14px;
-}
-.rate-row:last-child{border:0}
-.rate strong{color:#45f45b}
-.withdraw{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- background:linear-gradient(110deg,#08732b,#034018);
- border:1px solid #48f05b;
- border-radius:20px;
- padding:17px;
-}
-.withdraw b{font-size:18px}
-.withdraw p{font-size:12px;color:#e0ffe5}
-.btn{
- border:0;
- border-radius:25px;
- padding:12px 15px;
- background:#43f21d;
- color:#041707;
- font-weight:900;
-}
-.note{
- font-size:11px;
- color:#a9c9b2;
- text-align:center;
- margin:14px 5px;
-}
-.nav{
- position:fixed;
- bottom:0;
- left:50%;
- transform:translateX(-50%);
- width:min(480px,100%);
- display:flex;
- justify-content:space-around;
- background:#06170e;
- border-top:1px solid #25883c;
- padding:10px 4px calc(10px + env(safe-area-inset-bottom));
-}
-.nav div{text-align:center;color:#cde5d2;font-size:11px}
-.nav strong{display:block;font-size:20px;margin-bottom:3px}
-@media(min-width:420px){
- .grid{grid-template-columns:repeat(3,1fr)}
+.logout{
+ width:100%;padding:13px;margin-top:25px;
+ border:1px solid #ff6b83;background:transparent;
+ color:#ff8a9b;border-radius:12px;font-size:15px;
 }
 </style>
 </head>
-
 <body>
-<main class="wrap">
+<div class="container">
 
-<header class="top">
- <div>
-  <div class="brand">REWARD <span>HUB BD</span></div>
-  <div class="tag">EARN • PLAY • REDEEM</div>
- </div>
- <div class="avatar">👤</div>
-</header>
-
-<section class="card balance">
- <div>
-  <div class="small">⭐ TOTAL POINTS</div>
-  <div class="points">1,250</div>
-  <div class="pill">✨ Keep Earning More!</div>
- </div>
- <div style="font-size:58px">🏆</div>
-</section>
-
-<section class="card level">
- <div class="badge">🥉</div>
- <div style="flex:1">
-  <div class="leveltitle">Bronze Level</div>
-  <div class="small">50,000 Points to reach Silver</div>
-  <div class="bar"><i></i></div>
- </div>
- <b>2.5%</b>
-</section>
-
-<section class="grid">
-
- <div class="tile">
-  <div class="ico">📺</div>
-  <b>Watch Ads</b>
-  <div class="gain">+5 Points</div>
+<div id="auth">
+ <div class="logo">
+  <div class="gift">🎁</div>
+  <h1>REWARD <span>HUB BD</span></h1>
+  <p>Earn • Watch • Get Rewards</p>
  </div>
 
- <div class="tile">
-  <div class="ico">📅</div>
-  <b>Daily Bonus</b>
-  <div class="gain">+10 Points</div>
+ <div class="card">
+  <div class="tabs">
+   <button id="loginTab" class="active" onclick="showTab('login')">Login</button>
+   <button id="registerTab" onclick="showTab('register')">Register</button>
+  </div>
+
+  <div id="loginForm">
+   <h2>Welcome Back!</h2>
+   <input id="loginEmail" type="email" placeholder="Email Address">
+   <input id="loginPassword" type="password" placeholder="Password">
+   <button class="mainbtn" onclick="login()">Login Now →</button>
+  </div>
+
+  <div id="registerForm" class="hidden">
+   <h2>Create Account</h2>
+   <input id="regName" placeholder="Your Name">
+   <input id="regEmail" type="email" placeholder="Email Address">
+   <input id="regPassword" type="password" placeholder="Password (minimum 6 characters)">
+   <button class="mainbtn" onclick="register()">Create Account →</button>
+  </div>
+  <p class="small">Reward Hub BD • Secure Account</p>
+ </div>
+</div>
+
+<div id="home" class="hidden">
+ <div class="logo">
+  <div class="gift">🎁</div>
+  <h1>REWARD <span>HUB BD</span></h1>
+  <p>Welcome to your earning dashboard</p>
  </div>
 
- <div class="tile">
-  <div class="ico">🎡</div>
-  <b>Lucky Spin</b>
-  <div class="gain">Win 1–10 Points</div>
+ <div class="balance">
+  <h3>⭐ Your Total Points</h3>
+  <h1 id="points">0</h1>
+  <p>100 Points = ৳1 (শুধু অনুমোদিত পুরস্কার ব্যবস্থায়)</p>
  </div>
 
- <div class="tile">
-  <div class="ico">👥</div>
-  <b>Referral</b>
-  <div class="gain">+50 Points</div>
+ <div class="adbox">
+  <div class="icon">📺</div>
+  <h2>Watch Ads</h2>
+  <p>বিজ্ঞাপন দেখে পয়েন্ট অর্জন করুন</p>
+  <button class="mainbtn" onclick="watchAd()">▶ Watch Advertisement</button>
+  <p id="adMessage" class="small"></p>
  </div>
 
- <div class="tile">
-  <div class="ico">📋</div>
-  <b>Daily Tasks</b>
-  <div class="gain">+10 Points</div>
+ <div class="notice">
+  <b>📌 গুরুত্বপূর্ণ নিয়ম</b><br>
+  • নতুন অ্যাকাউন্টে ০ পয়েন্ট।<br>
+  • কাজ সফল না হলে পয়েন্ট নেই।<br>
+  • বিজ্ঞাপন যাচাই না হওয়া পর্যন্ত পয়েন্ট যোগ হবে না।<br>
+  • আপনার পয়েন্ট অ্যাকাউন্টে সংরক্ষিত থাকবে।
  </div>
 
- <div class="tile">
-  <div class="ico">🎁</div>
-  <b>Redeem Points</b>
-  <div class="gain">Get Rewards</div>
- </div>
+ <button class="logout" onclick="logout()">Logout</button>
+</div>
+</div>
 
-</section>
+<script type="module">
+import {initializeApp} from
+"https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
-<section class="rate">
- <h3>💰 POINT CONVERSION</h3>
+import {
+ getAuth,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,signOut,onAuthStateChanged
+} from
+"https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
- <div class="rate-row">
-  <span>100 Points</span>
-  <strong>৳1</strong>
- </div>
+import {
+ getFirestore,doc,getDoc,setDoc
+} from
+"https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
- <div class="rate-row">
-  <span>500 Points</span>
-  <strong>৳5</strong>
- </div>
+// তোমার Firebase Project Config
+const firebaseConfig = {
+ apiKey: "AIzaSyBJjcTpdYyWw222O4wLjIEf34VKMeIKAus",
+ authDomain: "reward-hub-bd-a81b7.firebaseapp.com",
+ projectId: "reward-hub-bd-a81b7",
+ storageBucket: "reward-hub-bd-a81b7.firebasestorage.app",
+ messagingSenderId: "436816417329",
+ appId: "1:436816417329:web:c08a53ac36eada615fbb10"
+};
 
- <div class="rate-row">
-  <span>1,000 Points</span>
-  <strong>৳10</strong>
- </div>
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
- <div class="rate-row">
-  <span>5,000 Points</span>
-  <strong>৳50</strong>
- </div>
+window.showTab=(tab)=>{
+ document.getElementById("loginForm").classList.toggle("hidden",tab!=="login");
+ document.getElementById("registerForm").classList.toggle("hidden",tab!=="register");
+ document.getElementById("loginTab").classList.toggle("active",tab==="login");
+ document.getElementById("registerTab").classList.toggle("active",tab==="register");
+};
 
- <div class="rate-row">
-  <span>10,000 Points</span>
-  <strong>৳100</strong>
- </div>
-</section>
+window.register=async()=>{
+ const name=document.getElementById("regName").value.trim();
+ const email=document.getElementById("regEmail").value.trim();
+ const password=document.getElementById("regPassword").value;
 
-<section class="withdraw">
- <div>
-  <b>Withdraw Request</b>
-  <p>Convert your points into rewards</p>
- </div>
- <button class="btn" onclick="alert('Withdraw system will be connected later.')">
-  Request Now ➜
- </button>
-</section>
+ if(!name||!email||password.length<6){
+  alert("নাম, সঠিক Email এবং কমপক্ষে ৬ অক্ষরের Password দিন");
+  return;
+ }
 
-<p class="note">
-এটি আপাতত ডিজাইন ডেমো। প্রকৃত পয়েন্ট, বিজ্ঞাপন,
-ব্যালেন্স ও টাকা উত্তোলনের ব্যবস্থা এখনো যুক্ত হয়নি।
-</p>
+ try{
+  const result=await createUserWithEmailAndPassword(auth,email,password);
+  await setDoc(doc(db,"users",result.user.uid),{
+   name:name,
+   email:email,
+   points:0,
+   createdAt:new Date()
+  });
+  alert("অ্যাকাউন্ট তৈরি হয়েছে!");
+ }catch(e){
+  alert("সমস্যা: "+e.message);
+ }
+};
 
-</main>
+window.login=async()=>{
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
 
-<nav class="nav">
- <div><strong>⌂</strong>Home</div>
- <div><strong>▶</strong>Earn</div>
- <div><strong>🎁</strong>Rewards</div>
- <div><strong>◷</strong>History</div>
- <div><strong>♙</strong>Profile</div>
-</nav>
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+ }catch(e){
+  alert("Login সমস্যা: "+e.message);
+ }
+};
 
+window.logout=async()=>{
+ await signOut(auth);
+};
+
+onAuthStateChanged(auth,async(user)=>{
+ const authPage=document.getElementById("auth");
+ const homePage=document.getElementById("home");
+
+ if(user){
+  try{
+   const ref=doc(db,"users",user.uid);
+   const snap=await getDoc(ref);
+
+   if(!snap.exists()){
+    await signOut(auth);
+    alert("User তথ্য পাওয়া যায়নি। Admin-এর সাহায্য নিন।");
+    return;
+   }
+
+   authPage.classList.add("hidden");
+   homePage.classList.remove("hidden");
+   document.getElementById("points").innerText=
+    snap.data().points??0;
+  }catch(e){
+   alert("তথ্য লোড করা যায়নি: "+e.message);
+  }
+ }else{
+  authPage.classList.remove("hidden");
+  homePage.classList.add("hidden");
+ }
+});
+
+// বিজ্ঞাপন যাচাই ব্যবস্থা এখনো সংযুক্ত করা হয়নি।
+window.watchAd=()=>{
+ document.getElementById("adMessage").innerText=
+ "বিজ্ঞাপন সিস্টেম এখনো সংযুক্ত হয়নি। যাচাই ছাড়া কোনো পয়েন্ট দেওয়া হবে না।";
+};
+</script>
 </body>
 </html>
