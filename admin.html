@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REWARD HUB BD - Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#06140c;color:white;font-family:Arial}
+header{background:#08732b;padding:22px;text-align:center}
+header h2{margin:0}
+.container{max-width:500px;margin:auto;padding:16px}
+.card{background:#10291b;border:1px solid #247b40;border-radius:16px;padding:18px;margin-bottom:14px}
+h3{color:#42f15b;margin-top:0}
+.number{font-size:30px;font-weight:bold}
+button{border:0;border-radius:9px;padding:11px 16px;font-weight:bold;cursor:pointer}
+.green{background:#36ed50;color:#06200d}
+.red{background:#ff5151;color:white}
+input{width:100%;padding:13px;margin:7px 0;background:#06140c;border:1px solid #32834a;border-radius:9px;color:white}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu .card{text-align:center}
+.small{color:#b8d7c0;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<h2>🛡️ REWARD HUB BD</h2>
+<p>ADMIN CONTROL PANEL</p>
+</header>
+
+<div class="container">
+
+<div class="menu">
+<div class="card">
+<h3>👥 Users</h3>
+<div class="number">0</div>
+<p class="small">Total Users</p>
+</div>
+
+<div class="card">
+<h3>⭐ Points</h3>
+<div class="number">0</div>
+<p class="small">Total Points</p>
+</div>
+
+<div class="card">
+<h3>💰 Withdraw</h3>
+<div class="number">0</div>
+<p class="small">Pending Requests</p>
+</div>
+
+<div class="card">
+<h3>✅ Paid</h3>
+<div class="number">0</div>
+<p class="small">Completed Payments</p>
+</div>
+</div>
+
+<div class="card">
+<h3>⭐ Manage User Points</h3>
+<input type="text" placeholder="Telegram User ID">
+<input type="number" placeholder="Points">
+<button class="green" onclick="alert('Database connection is not added yet.')">
+Add Points
+</button>
+</div>
+
+<div class="card">
+<h3>💸 Withdraw Requests</h3>
+<p class="small">এখানে ইউজারদের টাকা তোলার আবেদন দেখা যাবে।</p>
+<p>No requests yet.</p>
+</div>
+
+<div class="card">
+<h3>⚙️ Conversion Rate</h3>
+<p>1,000 Points = ৳10</p>
+<p>100 Points = ৳1</p>
+</div>
+
+<p class="small" style="text-align:center">
+REWARD HUB BD © 2026
+</p>
+
+</div>
+</body>
+</html>
