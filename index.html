@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,143 +7,236 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#0b1020;
- color:white;
- font-family:Arial,sans-serif;
+margin:0;
+background:#f3f7f4;
+font-family:Arial,sans-serif;
+color:#173b2b;
+padding-bottom:85px;
 }
 .header{
- background:linear-gradient(120deg,#6c36e8,#1749b9);
- padding:25px 18px;
- border-radius:0 0 25px 25px;
+background:linear-gradient(135deg,#087b48,#12a66a);
+padding:24px 20px 55px;
+color:white;
+border-radius:0 0 28px 28px;
 }
-.header h2{margin:0 0 8px}
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.logo{font-size:22px;font-weight:bold}
+.profile{
+background:#ffffff30;
+padding:10px;
+border-radius:50%;
+}
+.level{
+margin-top:22px;
+display:flex;
+align-items:center;
+gap:12px;
+}
+.badge{
+background:#d9a441;
+padding:12px;
+border-radius:50%;
+font-size:25px;
+}
+.level small{opacity:.8}
 .balance{
- background:#171f38;
- margin:18px;
- padding:25px;
- border-radius:18px;
- text-align:center;
- border:1px solid #34446d;
+background:white;
+margin:-35px 16px 18px;
+border-radius:20px;
+padding:22px;
+box-shadow:0 5px 20px #00000012;
 }
-.balance h1{color:#ffc83d;font-size:35px}
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:14px;
- padding:0 18px;
+.balance h1{
+font-size:34px;
+margin:10px 0;
+color:#07834c;
 }
-.card{
- background:#171f38;
- padding:24px 10px;
- text-align:center;
- border-radius:16px;
- border:1px solid #293b65;
- cursor:pointer;
+.balance button{
+background:#07834c;
+color:white;
+border:0;
+padding:11px 20px;
+border-radius:10px;
 }
-.card span{font-size:30px}
-.card h3{font-size:15px}
-button{
- background:#ffc83d;
- color:#111;
- border:0;
- padding:12px 22px;
- border-radius:10px;
- font-weight:bold;
- cursor:pointer;
+.progress{
+height:8px;
+background:#e5eee8;
+border-radius:20px;
+margin-top:15px;
 }
-.notice{
- margin:18px;
- padding:15px;
- background:#172b38;
- border-radius:12px;
- color:#8ce8c0;
+.progress div{
+height:8px;
+width:35%;
+background:#0b9b5c;
+border-radius:20px;
 }
-.footer{text-align:center;padding:25px;color:#8490a8}
+.section{
+padding:5px 17px;
+}
+.title{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin:18px 0 12px;
+}
+.combo{
+background:linear-gradient(120deg,#087b48,#12a66a);
+padding:18px;
+border-radius:17px;
+color:white;
+}
+.combo button{
+background:white;
+color:#087b48;
+border:0;
+padding:10px 18px;
+border-radius:9px;
+margin-top:10px;
+font-weight:bold;
+}
+.boxes{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+}
+.box{
+background:white;
+border-radius:15px;
+padding:18px 5px;
+text-align:center;
+box-shadow:0 3px 12px #00000008;
+font-size:30px;
+}
+.box small{
+font-size:12px;
+display:block;
+margin-top:8px;
+}
+.features{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+}
+.feature{
+background:white;
+padding:17px 5px;
+text-align:center;
+border-radius:15px;
+box-shadow:0 3px 12px #00000008;
+cursor:pointer;
+}
+.feature span{font-size:27px}
+.feature p{
+font-size:12px;
+font-weight:bold;
+}
+.nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:white;
+display:flex;
+justify-content:space-around;
+padding:13px 4px;
+box-shadow:0 -3px 15px #00000012;
+}
+.nav div{
+text-align:center;
+font-size:11px;
+color:#65766c;
+cursor:pointer;
+}
+.nav span{
+display:block;
+font-size:22px;
+margin-bottom:4px;
+}
+.active{color:#07834c!important;font-weight:bold}
 </style>
 </head>
 <body>
 
 <div class="header">
-<h2>💎 REWARD HUB BD</h2>
-<p>Watch Ads • Complete Tasks • Earn Rewards</p>
+<div class="top">
+<div class="logo">💎 REWARD HUB BD</div>
+<div class="profile">👤</div>
+</div>
+<div class="level">
+<div class="badge">🥉</div>
+<div>
+<b>BRONZE MEMBER</b><br>
+<small>Keep earning to reach Silver!</small>
+</div>
+</div>
 </div>
 
 <div class="balance">
-<p>YOUR TOTAL BALANCE</p>
-<h1 id="points">0</h1>
-<p>Available Points</p>
+<small>💰 TOTAL BALANCE</small>
+<h1 id="balance">0.00 ৳</h1>
+<button onclick="alert('Your balance details')">View Details →</button>
+<div class="progress"><div></div></div>
+<small>Level Progress: 35%</small>
 </div>
 
-<div class="grid">
-<div class="card" onclick="watchAd()">
-<span>📺</span>
-<h3>Watch Ads</h3>
-<button>Earn Points</button>
+<div class="section">
+<div class="title">
+<h3>🎯 Daily Combo</h3>
+<small>0/3 Completed</small>
 </div>
-
-<div class="card" onclick="daily()">
-<span>🎁</span>
-<h3>Daily Bonus</h3>
-<button>Claim</button>
-</div>
-
-<div class="card" onclick="spin()">
-<span>🎡</span>
-<h3>Lucky Spin</h3>
-<button>Spin Now</button>
-</div>
-
-<div class="card" onclick="refer()">
-<span>👥</span>
-<h3>Refer Friends</h3>
-<button>Invite</button>
-</div>
-
-<div class="card" onclick="task()">
-<span>📋</span>
-<h3>Daily Tasks</h3>
-<button>View Tasks</button>
-</div>
-
-<div class="card" onclick="withdraw()">
-<span>💳</span>
-<h3>Withdraw</h3>
-<button>Request</button>
+<div class="combo">
+<h3>Complete Your Daily Combo!</h3>
+<p>Finish daily activities to get bonus rewards.</p>
+<button onclick="alert('Daily combo coming soon')">Start Now →</button>
 </div>
 </div>
 
-<div class="notice">
-💡 নিয়মিত কাজ সম্পন্ন করে পয়েন্ট সংগ্রহ করুন।
+<div class="section">
+<div class="title">
+<h3>🎁 Mystery Box</h3>
+<small>Open your gift</small>
+</div>
+<div class="boxes">
+<div class="box" onclick="gift()">🎁<small>BOX 01</small></div>
+<div class="box" onclick="gift()">🎁<small>BOX 02</small></div>
+<div class="box" onclick="gift()">🎁<small>BOX 03</small></div>
+</div>
 </div>
 
-<div class="footer">
-REWARD HUB BD © 2026
+<div class="section">
+<div class="title">
+<h3>⚡ Earn More</h3>
+</div>
+<div class="features">
+<div class="feature" onclick="message('Watch Ads')"><span>📺</span><p>Watch Ads</p></div>
+<div class="feature" onclick="message('Daily Bonus')"><span>🔥</span><p>Daily Bonus</p></div>
+<div class="feature" onclick="message('Lucky Spin')"><span>🎡</span><p>Lucky Spin</p></div>
+<div class="feature" onclick="message('Referral')"><span>👥</span><p>Referral</p></div>
+<div class="feature" onclick="message('Tasks')"><span>📋</span><p>Tasks</p></div>
+<div class="feature" onclick="message('Withdraw')"><span>💳</span><p>Withdraw</p></div>
+</div>
+</div>
+
+<div class="nav">
+<div class="active"><span>🏠</span>Home</div>
+<div onclick="message('Earn')"><span>💰</span>Earn</div>
+<div onclick="message('Friends')"><span>👥</span>Friends</div>
+<div onclick="message('Wallet')"><span>👛</span>Wallet</div>
+<div onclick="message('Profile')"><span>👤</span>Profile</div>
 </div>
 
 <script>
-let points=0;
-function update(){
- document.getElementById("points").innerText=points;
+function message(name){
+alert(name+' feature will be connected soon!');
 }
-function watchAd(){
- alert("বিজ্ঞাপন ব্যবস্থা এখনো সংযুক্ত করা হয়নি।");
-}
-function daily(){
- alert("Daily Bonus ব্যবস্থা এখনো সংযুক্ত করা হয়নি।");
-}
-function spin(){
- alert("Lucky Spin ব্যবস্থা এখনো সংযুক্ত করা হয়নি।");
-}
-function refer(){
- alert("Referral ব্যবস্থা সংযুক্ত করা হচ্ছে।");
-}
-function task(){
- alert("নতুন Task শীঘ্রই আসবে।");
-}
-function withdraw(){
- alert("Withdraw ব্যবস্থা শীঘ্রই চালু হবে।");
+function gift(){
+alert('Mystery Box will be available soon!');
 }
 </script>
+
 </body>
 </html>
