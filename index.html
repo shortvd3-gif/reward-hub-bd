@@ -1,242 +1,296 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>REWARD HUB BD</title>
+
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;
-background:#f3f7f4;
-font-family:Arial,sans-serif;
-color:#173b2b;
-padding-bottom:85px;
+ margin:0;
+ background:#03130b;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding-bottom:85px;
 }
-.header{
-background:linear-gradient(135deg,#087b48,#12a66a);
-padding:24px 20px 55px;
-color:white;
-border-radius:0 0 28px 28px;
+.wrap{
+ max-width:480px;
+ margin:auto;
+ padding:16px;
+ background:radial-gradient(circle at top,#075326,#03130b 60%);
 }
 .top{
-display:flex;
-justify-content:space-between;
-align-items:center;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:10px 2px 20px;
 }
-.logo{font-size:22px;font-weight:bold}
-.profile{
-background:#ffffff30;
-padding:10px;
-border-radius:50%;
+.brand{font-size:25px;font-weight:900}
+.brand span{color:#31f34b}
+.tag{font-size:12px;color:#c9e7d1;margin-top:6px}
+.avatar{
+ width:43px;height:43px;
+ border:2px solid #35f04b;
+ border-radius:50%;
+ display:grid;place-items:center;
+ font-size:22px;
+}
+.card{
+ border:1px solid #24df48;
+ border-radius:22px;
+ background:linear-gradient(135deg,#06451f,#00190c 65%,#08772b);
+ box-shadow:0 0 15px #12b93633;
+ margin-bottom:15px;
+ padding:18px;
+}
+.balance{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ min-height:150px;
+}
+.small{font-size:14px;color:#d5f3dc}
+.points{font-size:42px;font-weight:900;margin:10px 0}
+.pill{
+ display:inline-block;
+ border:1px solid #38ee50;
+ border-radius:30px;
+ padding:8px 13px;
+ font-size:13px;
 }
 .level{
-margin-top:22px;
-display:flex;
-align-items:center;
-gap:12px;
+ display:flex;
+ align-items:center;
+ gap:14px;
+ background:#071b12;
 }
-.badge{
-background:#d9a441;
-padding:12px;
-border-radius:50%;
-font-size:25px;
+.badge{font-size:39px}
+.leveltitle{
+ font-weight:800;
+ color:#ffc928;
+ font-size:20px;
 }
-.level small{opacity:.8}
-.balance{
-background:white;
-margin:-35px 16px 18px;
-border-radius:20px;
-padding:22px;
-box-shadow:0 5px 20px #00000012;
+.bar{
+ height:9px;
+ background:#234334;
+ border-radius:20px;
+ margin-top:9px;
+ overflow:hidden;
 }
-.balance h1{
-font-size:34px;
-margin:10px 0;
-color:#07834c;
+.bar i{
+ display:block;
+ width:2.5%;
+ height:100%;
+ background:#39ef4e;
 }
-.balance button{
-background:#07834c;
-color:white;
-border:0;
-padding:11px 20px;
-border-radius:10px;
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
 }
-.progress{
-height:8px;
-background:#e5eee8;
-border-radius:20px;
-margin-top:15px;
+.tile{
+ border:1px solid #2de64b;
+ border-radius:18px;
+ background:linear-gradient(145deg,#06451f,#00190d);
+ padding:17px 8px;
+ text-align:center;
+ min-height:125px;
 }
-.progress div{
-height:8px;
-width:35%;
-background:#0b9b5c;
-border-radius:20px;
+.ico{font-size:34px;margin-bottom:8px}
+.tile b{display:block;font-size:16px}
+.gain{
+ color:#39ef4e;
+ font-weight:800;
+ font-size:14px;
+ margin-top:6px;
 }
-.section{
-padding:5px 17px;
+.rate{
+ background:#092619;
+ border:1px solid #258b45;
+ border-radius:18px;
+ padding:16px;
+ margin:15px 0;
 }
-.title{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin:18px 0 12px;
+.rate h3{margin:0 0 12px;color:#48f15c}
+.rate-row{
+ display:flex;
+ justify-content:space-between;
+ padding:8px 0;
+ border-bottom:1px solid #244a32;
+ font-size:14px;
 }
-.combo{
-background:linear-gradient(120deg,#087b48,#12a66a);
-padding:18px;
-border-radius:17px;
-color:white;
+.rate-row:last-child{border:0}
+.rate strong{color:#45f45b}
+.withdraw{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ background:linear-gradient(110deg,#08732b,#034018);
+ border:1px solid #48f05b;
+ border-radius:20px;
+ padding:17px;
 }
-.combo button{
-background:white;
-color:#087b48;
-border:0;
-padding:10px 18px;
-border-radius:9px;
-margin-top:10px;
-font-weight:bold;
+.withdraw b{font-size:18px}
+.withdraw p{font-size:12px;color:#e0ffe5}
+.btn{
+ border:0;
+ border-radius:25px;
+ padding:12px 15px;
+ background:#43f21d;
+ color:#041707;
+ font-weight:900;
 }
-.boxes{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px;
-}
-.box{
-background:white;
-border-radius:15px;
-padding:18px 5px;
-text-align:center;
-box-shadow:0 3px 12px #00000008;
-font-size:30px;
-}
-.box small{
-font-size:12px;
-display:block;
-margin-top:8px;
-}
-.features{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px;
-}
-.feature{
-background:white;
-padding:17px 5px;
-text-align:center;
-border-radius:15px;
-box-shadow:0 3px 12px #00000008;
-cursor:pointer;
-}
-.feature span{font-size:27px}
-.feature p{
-font-size:12px;
-font-weight:bold;
+.note{
+ font-size:11px;
+ color:#a9c9b2;
+ text-align:center;
+ margin:14px 5px;
 }
 .nav{
-position:fixed;
-bottom:0;
-left:0;
-right:0;
-background:white;
-display:flex;
-justify-content:space-around;
-padding:13px 4px;
-box-shadow:0 -3px 15px #00000012;
+ position:fixed;
+ bottom:0;
+ left:50%;
+ transform:translateX(-50%);
+ width:min(480px,100%);
+ display:flex;
+ justify-content:space-around;
+ background:#06170e;
+ border-top:1px solid #25883c;
+ padding:10px 4px calc(10px + env(safe-area-inset-bottom));
 }
-.nav div{
-text-align:center;
-font-size:11px;
-color:#65766c;
-cursor:pointer;
+.nav div{text-align:center;color:#cde5d2;font-size:11px}
+.nav strong{display:block;font-size:20px;margin-bottom:3px}
+@media(min-width:420px){
+ .grid{grid-template-columns:repeat(3,1fr)}
 }
-.nav span{
-display:block;
-font-size:22px;
-margin-bottom:4px;
-}
-.active{color:#07834c!important;font-weight:bold}
 </style>
 </head>
+
 <body>
+<main class="wrap">
 
-<div class="header">
-<div class="top">
-<div class="logo">💎 REWARD HUB BD</div>
-<div class="profile">👤</div>
-</div>
-<div class="level">
-<div class="badge">🥉</div>
-<div>
-<b>BRONZE MEMBER</b><br>
-<small>Keep earning to reach Silver!</small>
-</div>
-</div>
-</div>
+<header class="top">
+ <div>
+  <div class="brand">REWARD <span>HUB BD</span></div>
+  <div class="tag">EARN • PLAY • REDEEM</div>
+ </div>
+ <div class="avatar">👤</div>
+</header>
 
-<div class="balance">
-<small>💰 TOTAL BALANCE</small>
-<h1 id="balance">0.00 ৳</h1>
-<button onclick="alert('Your balance details')">View Details →</button>
-<div class="progress"><div></div></div>
-<small>Level Progress: 35%</small>
-</div>
+<section class="card balance">
+ <div>
+  <div class="small">⭐ TOTAL POINTS</div>
+  <div class="points">1,250</div>
+  <div class="pill">✨ Keep Earning More!</div>
+ </div>
+ <div style="font-size:58px">🏆</div>
+</section>
 
-<div class="section">
-<div class="title">
-<h3>🎯 Daily Combo</h3>
-<small>0/3 Completed</small>
-</div>
-<div class="combo">
-<h3>Complete Your Daily Combo!</h3>
-<p>Finish daily activities to get bonus rewards.</p>
-<button onclick="alert('Daily combo coming soon')">Start Now →</button>
-</div>
-</div>
+<section class="card level">
+ <div class="badge">🥉</div>
+ <div style="flex:1">
+  <div class="leveltitle">Bronze Level</div>
+  <div class="small">50,000 Points to reach Silver</div>
+  <div class="bar"><i></i></div>
+ </div>
+ <b>2.5%</b>
+</section>
 
-<div class="section">
-<div class="title">
-<h3>🎁 Mystery Box</h3>
-<small>Open your gift</small>
-</div>
-<div class="boxes">
-<div class="box" onclick="gift()">🎁<small>BOX 01</small></div>
-<div class="box" onclick="gift()">🎁<small>BOX 02</small></div>
-<div class="box" onclick="gift()">🎁<small>BOX 03</small></div>
-</div>
-</div>
+<section class="grid">
 
-<div class="section">
-<div class="title">
-<h3>⚡ Earn More</h3>
-</div>
-<div class="features">
-<div class="feature" onclick="message('Watch Ads')"><span>📺</span><p>Watch Ads</p></div>
-<div class="feature" onclick="message('Daily Bonus')"><span>🔥</span><p>Daily Bonus</p></div>
-<div class="feature" onclick="message('Lucky Spin')"><span>🎡</span><p>Lucky Spin</p></div>
-<div class="feature" onclick="message('Referral')"><span>👥</span><p>Referral</p></div>
-<div class="feature" onclick="message('Tasks')"><span>📋</span><p>Tasks</p></div>
-<div class="feature" onclick="message('Withdraw')"><span>💳</span><p>Withdraw</p></div>
-</div>
-</div>
+ <div class="tile">
+  <div class="ico">📺</div>
+  <b>Watch Ads</b>
+  <div class="gain">+5 Points</div>
+ </div>
 
-<div class="nav">
-<div class="active"><span>🏠</span>Home</div>
-<div onclick="message('Earn')"><span>💰</span>Earn</div>
-<div onclick="message('Friends')"><span>👥</span>Friends</div>
-<div onclick="message('Wallet')"><span>👛</span>Wallet</div>
-<div onclick="message('Profile')"><span>👤</span>Profile</div>
-</div>
+ <div class="tile">
+  <div class="ico">📅</div>
+  <b>Daily Bonus</b>
+  <div class="gain">+10 Points</div>
+ </div>
 
-<script>
-function message(name){
-alert(name+' feature will be connected soon!');
-}
-function gift(){
-alert('Mystery Box will be available soon!');
-}
-</script>
+ <div class="tile">
+  <div class="ico">🎡</div>
+  <b>Lucky Spin</b>
+  <div class="gain">Win 1–10 Points</div>
+ </div>
+
+ <div class="tile">
+  <div class="ico">👥</div>
+  <b>Referral</b>
+  <div class="gain">+50 Points</div>
+ </div>
+
+ <div class="tile">
+  <div class="ico">📋</div>
+  <b>Daily Tasks</b>
+  <div class="gain">+10 Points</div>
+ </div>
+
+ <div class="tile">
+  <div class="ico">🎁</div>
+  <b>Redeem Points</b>
+  <div class="gain">Get Rewards</div>
+ </div>
+
+</section>
+
+<section class="rate">
+ <h3>💰 POINT CONVERSION</h3>
+
+ <div class="rate-row">
+  <span>100 Points</span>
+  <strong>৳1</strong>
+ </div>
+
+ <div class="rate-row">
+  <span>500 Points</span>
+  <strong>৳5</strong>
+ </div>
+
+ <div class="rate-row">
+  <span>1,000 Points</span>
+  <strong>৳10</strong>
+ </div>
+
+ <div class="rate-row">
+  <span>5,000 Points</span>
+  <strong>৳50</strong>
+ </div>
+
+ <div class="rate-row">
+  <span>10,000 Points</span>
+  <strong>৳100</strong>
+ </div>
+</section>
+
+<section class="withdraw">
+ <div>
+  <b>Withdraw Request</b>
+  <p>Convert your points into rewards</p>
+ </div>
+ <button class="btn" onclick="alert('Withdraw system will be connected later.')">
+  Request Now ➜
+ </button>
+</section>
+
+<p class="note">
+এটি আপাতত ডিজাইন ডেমো। প্রকৃত পয়েন্ট, বিজ্ঞাপন,
+ব্যালেন্স ও টাকা উত্তোলনের ব্যবস্থা এখনো যুক্ত হয়নি।
+</p>
+
+</main>
+
+<nav class="nav">
+ <div><strong>⌂</strong>Home</div>
+ <div><strong>▶</strong>Earn</div>
+ <div><strong>🎁</strong>Rewards</div>
+ <div><strong>◷</strong>History</div>
+ <div><strong>♙</strong>Profile</div>
+</nav>
 
 </body>
 </html>
