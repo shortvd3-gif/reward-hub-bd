@@ -7,17 +7,19 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  background:#071127;
  color:#fff;
  font-family:Arial,sans-serif;
 }
+
 button,input{font:inherit}
 button{cursor:pointer;border:0}
+
 .layout{display:flex;min-height:100vh}
 
-/* Sidebar */
 .sidebar{
  width:230px;
  background:#08132f;
@@ -26,12 +28,15 @@ button{cursor:pointer;border:0}
  display:flex;
  flex-direction:column;
 }
+
 .brand{text-align:center;padding:10px 0 30px}
 .logo{font-size:48px}
 .brand h1{font-size:27px;margin:8px 0}
 .brand h1 span{color:#00df91}
 .brand p{color:#aebcdb;font-size:13px}
+
 .nav{display:grid;gap:9px}
+
 .nav button{
  background:transparent;
  color:#dce6ff;
@@ -39,10 +44,17 @@ button{cursor:pointer;border:0}
  padding:14px;
  border-radius:12px;
 }
-.nav button.active,.nav button:hover{
+
+.nav button.active,
+.nav button:hover{
  background:linear-gradient(100deg,#12b5ff,#075cff);
 }
-.nav span{display:inline-block;width:30px}
+
+.nav span{
+ display:inline-block;
+ width:30px;
+}
+
 .sidebar-note{
  margin-top:auto;
  text-align:center;
@@ -52,10 +64,15 @@ button{cursor:pointer;border:0}
  color:#ffd52e;
  font-weight:bold;
 }
+
 .sidebar-note div{font-size:40px}
 
-/* Main */
-.main{flex:1;min-width:0;padding:22px}
+.main{
+ flex:1;
+ min-width:0;
+ padding:22px;
+}
+
 .topbar{
  display:flex;
  align-items:center;
@@ -64,9 +81,11 @@ button{cursor:pointer;border:0}
  padding-bottom:18px;
  margin-bottom:22px;
 }
+
 .topbar h2{margin:0 0 5px;font-size:26px}
 .topbar p{margin:0;color:#aebcdb}
 .top-title{flex:1}
+
 .online{
  background:#06402f;
  color:#53ffc0;
@@ -75,26 +94,27 @@ button{cursor:pointer;border:0}
  border:1px solid #008d59;
 }
 
-/* Statistics */
 .stats{
  display:grid;
  grid-template-columns:repeat(3,1fr);
  gap:17px;
  margin-bottom:22px;
 }
+
 .stat{
  padding:22px;
  border-radius:18px;
  min-height:145px;
 }
+
 .blue{background:linear-gradient(120deg,#0865e9,#0644b5)}
 .green{background:linear-gradient(120deg,#00a95e,#006a43)}
 .purple{background:linear-gradient(120deg,#8615d9,#4d0a9b)}
+
 .stat .icon{font-size:34px}
 .stat p{margin:10px 0 5px}
 .stat h2{font-size:30px;margin:0}
 
-/* Panels */
 .panel{
  background:#0d1b3b;
  border:1px solid #203d75;
@@ -103,6 +123,7 @@ button{cursor:pointer;border:0}
  margin-bottom:22px;
  min-width:0;
 }
+
 .panel-title{
  display:flex;
  justify-content:space-between;
@@ -110,50 +131,56 @@ button{cursor:pointer;border:0}
  gap:10px;
  margin-bottom:17px;
 }
+
 .panel-title h3{margin:0;font-size:20px}
+
 .btn{
  background:#0868f5;
  color:white;
  padding:10px 15px;
  border-radius:9px;
 }
+
 .green-btn{background:#00c978;color:#06291a}
 .red-btn{background:#ed2945;color:white}
 .orange-btn{background:#f39a00;color:white}
+
 .table-wrap{overflow-x:auto}
+
 table{
  width:100%;
  border-collapse:collapse;
  min-width:650px;
 }
+
 th{
  background:#202f78;
  padding:13px;
  text-align:left;
 }
+
 td{
  padding:13px;
  border-bottom:1px solid #23375e;
 }
+
 .badge{
  display:inline-block;
  padding:6px 10px;
  border-radius:8px;
  font-size:12px;
 }
+
 .pending{background:#f39a00;color:white}
 .approved{background:#00a95e;color:white}
 .rejected{background:#ed2945;color:white}
-.empty{color:#aebcdb;text-align:center;padding:20px}
-#loginBox{
- max-width:390px;
- margin:100px auto;
- background:#0d1b3b;
- border:1px solid #203d75;
- border-radius:20px;
- padding:28px;
+
+.empty{
+ color:#aebcdb;
+ text-align:center;
+ padding:20px;
 }
-#loginBox h2{text-align:center;color:#00df91}
+
 input{
  width:100%;
  padding:13px;
@@ -163,20 +190,64 @@ input{
  background:#071127;
  color:white;
 }
-#loginBox button{width:100%;margin-top:10px}
+
+#loginBox{
+ max-width:390px;
+ margin:100px auto;
+ background:#0d1b3b;
+ border:1px solid #203d75;
+ border-radius:20px;
+ padding:28px;
+}
+
+#loginBox h2{
+ text-align:center;
+ color:#00df91;
+}
+
+#loginBox button{
+ width:100%;
+ margin-top:10px;
+}
+
 #dashboard{display:none}
+
+#message,#pointMessage{
+ color:#ffd52e;
+ font-size:14px;
+ margin-top:12px;
+}
+
+.user-info{
+ background:#071127;
+ padding:15px;
+ border:1px solid #34517e;
+ border-radius:12px;
+ margin:15px 0;
+ line-height:1.8;
+ overflow-wrap:anywhere;
+}
+
+.point-buttons{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:10px;
+}
+
 .footer{
  color:#9eafd2;
  text-align:center;
  padding:15px;
  font-size:13px;
 }
-#message{color:#ffd52e;font-size:13px}
+
 @media(max-width:850px){
  .sidebar{width:190px}
  .stats{grid-template-columns:1fr}
  .main{padding:14px}
 }
+
 @media(max-width:600px){
  .layout{display:block}
  .sidebar{width:100%;padding:10px}
@@ -191,6 +262,7 @@ input{
  .online{font-size:12px;padding:8px}
  .main{padding:12px}
  .panel{padding:12px}
+ .point-buttons button{flex:1}
 }
 </style>
 </head>
@@ -198,18 +270,28 @@ input{
 <body>
 
 <!-- LOGIN -->
+
 <div id="loginBox">
+
 <h2>🎁 REWARD HUB BD</h2>
-<p style="text-align:center;color:#aebcdb">Admin Login</p>
+
+<p style="text-align:center;color:#aebcdb">
+Admin Login
+</p>
 
 <input id="email" type="email" placeholder="Admin Email">
+
 <input id="password" type="password" placeholder="Password">
 
 <button class="btn" id="loginBtn">LOGIN</button>
+
 <p id="message"></p>
+
 </div>
 
+
 <!-- DASHBOARD -->
+
 <div id="dashboard">
 
 <div class="layout">
@@ -223,6 +305,7 @@ input{
 </div>
 
 <div class="nav">
+
 <button class="active" onclick="showSection('home',this)">
 <span>🏠</span> Dashboard
 </button>
@@ -246,6 +329,7 @@ input{
 <button id="logoutBtn">
 <span>🚪</span> Logout
 </button>
+
 </div>
 
 <div class="sidebar-note">
@@ -255,17 +339,23 @@ Grow Together<br>Earn More!
 
 </aside>
 
+
 <main class="main">
 
 <header class="topbar">
+
 <div class="top-title">
 <h2>🛡️ Admin Panel</h2>
 <p>Welcome to Reward Hub BD Admin Panel</p>
 </div>
+
 <div class="online">🟢 Online</div>
+
 </header>
 
+
 <!-- HOME -->
+
 <section id="home">
 
 <div class="stats">
@@ -291,28 +381,36 @@ Grow Together<br>Earn More!
 </div>
 
 <div class="panel">
+
 <div class="panel-title">
 <h3>📊 Dashboard Overview</h3>
 <button class="btn" onclick="loadData()">Refresh</button>
 </div>
+
 <p style="color:#aebcdb">
-এখানে তোমার Firebase-এর Users এবং Withdraw Requests-এর তথ্য দেখা যাবে।
+এখানে Firebase-এর Users এবং Withdraw Requests-এর তথ্য দেখা যাবে।
 </p>
+
 </div>
 
 </section>
 
+
 <!-- USERS -->
+
 <section id="users" style="display:none">
 
 <div class="panel">
+
 <div class="panel-title">
 <h3>👥 All Users</h3>
 <button class="btn" onclick="loadData()">Refresh</button>
 </div>
 
 <div class="table-wrap">
+
 <table>
+
 <thead>
 <tr>
 <th>User ID</th>
@@ -321,26 +419,34 @@ Grow Together<br>Earn More!
 <th>Points</th>
 </tr>
 </thead>
+
 <tbody id="userTable">
 <tr><td colspan="4" class="empty">Loading...</td></tr>
 </tbody>
+
 </table>
+
 </div>
 </div>
 
 </section>
 
+
 <!-- WITHDRAW -->
+
 <section id="withdraw" style="display:none">
 
 <div class="panel">
+
 <div class="panel-title">
 <h3>💳 Withdraw Requests</h3>
 <button class="btn" onclick="loadData()">Refresh</button>
 </div>
 
 <div class="table-wrap">
+
 <table>
+
 <thead>
 <tr>
 <th>User UID</th>
@@ -350,44 +456,116 @@ Grow Together<br>Earn More!
 <th>Action</th>
 </tr>
 </thead>
+
 <tbody id="withdrawTable">
 <tr><td colspan="5" class="empty">Loading...</td></tr>
 </tbody>
+
 </table>
+
 </div>
 </div>
 
 </section>
 
-<!-- POINTS -->
+
+<!-- POINTS MANAGEMENT -->
+
 <section id="points" style="display:none">
+
 <div class="panel">
+
 <h3>🪙 Points Management</h3>
+
 <p style="color:#aebcdb">
-Point management-এর ফিচার পরবর্তী ধাপে যুক্ত করা হবে।
+User ID দিয়ে ইউজার খুঁজে Points যোগ অথবা কমাও।
 </p>
-<p>100 Points = ৳1</p>
-<p>1,000 Points = ৳10</p>
+
+<input
+id="searchUID"
+placeholder="Enter User UID"
+>
+
+<button class="btn" onclick="findUser()">
+🔍 Search User
+</button>
+
+<div id="userInfo" class="user-info" style="display:none"></div>
+
+<div id="pointControls" style="display:none">
+
+<h3>
+Current Points:
+<span id="currentPoints">0</span>
+</h3>
+
+<input
+id="pointAmount"
+type="number"
+min="1"
+step="1"
+placeholder="Enter Points"
+>
+
+<div class="point-buttons">
+
+<button class="btn green-btn" onclick="updatePoints('add')">
++ Add Points
+</button>
+
+<button class="btn red-btn" onclick="updatePoints('deduct')">
+- Deduct Points
+</button>
+
 </div>
+
+</div>
+
+<p id="pointMessage"></p>
+
+</div>
+
+<div class="panel">
+
+<h3>💰 Conversion Rate</h3>
+
+<p>100 Points = ৳1</p>
+<p>500 Points = ৳5</p>
+<p>1,000 Points = ৳10</p>
+<p>5,000 Points = ৳50</p>
+<p>10,000 Points = ৳100</p>
+
+</div>
+
 </section>
+
 
 <!-- SETTINGS -->
+
 <section id="settings" style="display:none">
+
 <div class="panel">
+
 <h3>⚙️ Settings</h3>
+
 <p>Reward Hub BD</p>
 <p>Conversion Rate: 100 Points = ৳1</p>
-<p>Admin Panel Version: 1.0</p>
+<p>Admin Panel Version: 2.0</p>
+
 </div>
+
 </section>
+
 
 <div class="footer">
 Reward Hub BD © 2026 | Made with ❤️
 </div>
 
 </main>
+
 </div>
 </div>
+
 
 <script type="module">
 
@@ -406,10 +584,12 @@ import {
  getFirestore,
  collection,
  getDocs,
+ getDoc,
  updateDoc,
  doc
 } from
 "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
 
 const firebaseConfig = {
  apiKey: "AIzaSyBJjcTpdYyWw222O4wLjIEf34VKMeIKAus",
@@ -420,6 +600,7 @@ const firebaseConfig = {
  appId: "1:436816417329:web:c08a53ac36eada615fbb10"
 };
 
+
 const ADMIN_UID = "yVatXstAqibzFKCPrPNIzdhz9TS2";
 
 const app = initializeApp(firebaseConfig);
@@ -428,46 +609,9 @@ const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
 
-$("loginBtn").onclick = async () => {
- try{
-  $("message").textContent="Login হচ্ছে...";
-  await signInWithEmailAndPassword(
-   auth,
-   $("email").value.trim(),
-   $("password").value
-  );
- }catch(error){
-  $("message").textContent=error.message;
- }
-};
-
-$("logoutBtn").onclick=()=>signOut(auth);
-
-onAuthStateChanged(auth,async user=>{
- if(user && user.uid===ADMIN_UID){
-  $("loginBox").style.display="none";
-  $("dashboard").style.display="block";
-  await loadData();
- }else{
-  $("loginBox").style.display="block";
-  $("dashboard").style.display="none";
- }
-});
-
-window.showSection=(id,button)=>{
- document.querySelectorAll("main section").forEach(section=>{
-  section.style.display="none";
- });
- $(id).style.display="block";
-
- document.querySelectorAll(".nav button").forEach(b=>{
-  b.classList.remove("active");
- });
- button.classList.add("active");
-};
 
 function safe(value){
- return String(value??"")
+ return String(value ?? "")
  .replaceAll("&","&amp;")
  .replaceAll("<","&lt;")
  .replaceAll(">","&gt;")
@@ -475,82 +619,362 @@ function safe(value){
  .replaceAll("'","&#039;");
 }
 
-window.loadData=async()=>{
- try{
-  const users=await getDocs(collection(db,"users"));
-  const withdrawals=await getDocs(collection(db,"withdrawals"));
 
-  let points=0;
-  let userHTML="";
-  let withdrawHTML="";
+/* LOGIN */
+
+$("loginBtn").onclick = async () => {
+
+ try{
+
+  $("message").textContent = "Login হচ্ছে...";
+
+  await signInWithEmailAndPassword(
+   auth,
+   $("email").value.trim(),
+   $("password").value
+  );
+
+ }catch(error){
+
+  $("message").textContent = error.message;
+
+ }
+
+};
+
+
+$("logoutBtn").onclick = () => signOut(auth);
+
+
+/* AUTH CHECK */
+
+onAuthStateChanged(auth,async user=>{
+
+ if(user && user.uid === ADMIN_UID){
+
+  $("loginBox").style.display = "none";
+  $("dashboard").style.display = "block";
+
+  await loadData();
+
+ }else{
+
+  $("loginBox").style.display = "block";
+  $("dashboard").style.display = "none";
+
+ }
+
+});
+
+
+/* SECTION CHANGE */
+
+window.showSection = (id,button) => {
+
+ document.querySelectorAll("main section").forEach(section=>{
+  section.style.display = "none";
+ });
+
+ $(id).style.display = "block";
+
+ document.querySelectorAll(".nav button").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ button.classList.add("active");
+
+};
+
+
+/* LOAD FIREBASE DATA */
+
+window.loadData = async () => {
+
+ try{
+
+  const users = await getDocs(collection(db,"users"));
+  const withdrawals = await getDocs(collection(db,"withdrawals"));
+
+  let points = 0;
+  let userHTML = "";
+  let withdrawHTML = "";
 
   users.forEach(item=>{
-   const d=item.data();
-   const p=Number(d.points??d.balance??d.totalPoints??0);
-   points+=p;
 
-   userHTML+=`
+   const d = item.data();
+
+   const p = Number(
+    d.points ?? d.balance ?? d.totalPoints ?? 0
+   );
+
+   points += Number.isFinite(p) ? p : 0;
+
+   userHTML += `
    <tr>
-   <td>${safe(item.id)}</td>
-   <td>${safe(d.name??d.username??"N/A")}</td>
-   <td>${safe(d.email??"N/A")}</td>
-   <td>${p}</td>
-   </tr>`;
+    <td>${safe(item.id)}</td>
+    <td>${safe(d.name ?? d.username ?? "N/A")}</td>
+    <td>${safe(d.email ?? "N/A")}</td>
+    <td>${Number.isFinite(p) ? p : 0}</td>
+   </tr>
+   `;
+
   });
 
+
   withdrawals.forEach(item=>{
-   const d=item.data();
-   const status=String(d.status??"pending");
-   const badge=status==="approved"?"approved":
-     status==="rejected"?"rejected":"pending";
 
-   let action="";
+   const d = item.data();
 
-   if(status==="pending"){
-    action=`
+   const status = String(d.status ?? "pending");
+
+   const badge =
+    status === "approved" ? "approved" :
+    status === "rejected" ? "rejected" :
+    "pending";
+
+   let action = "";
+
+   if(status === "pending"){
+
+    action = `
     <button class="btn green-btn"
     onclick="changeStatus('${safe(item.id)}','approved')">
     Approve</button>
+
     <button class="btn red-btn"
     onclick="changeStatus('${safe(item.id)}','rejected')">
-    Reject</button>`;
+    Reject</button>
+    `;
+
    }
 
-   withdrawHTML+=`
+   withdrawHTML += `
    <tr>
-   <td>${safe(d.uid??"N/A")}</td>
-   <td>${safe(d.amount??"N/A")}</td>
-   <td>${safe(d.number??d.paymentNumber??"N/A")}</td>
-   <td><span class="badge ${badge}">${safe(status)}</span></td>
-   <td>${action}</td>
-   </tr>`;
+    <td>${safe(d.uid ?? "N/A")}</td>
+    <td>${safe(d.amount ?? "N/A")}</td>
+    <td>${safe(d.number ?? d.paymentNumber ?? "N/A")}</td>
+    <td>
+     <span class="badge ${badge}">
+      ${safe(status)}
+     </span>
+    </td>
+    <td>${action}</td>
+   </tr>
+   `;
+
   });
 
-  $("totalUsers").textContent=users.size;
-  $("totalPoints").textContent=points.toLocaleString();
-  $("totalWithdraw").textContent=withdrawals.size;
 
-  $("userTable").innerHTML=userHTML||
+  $("totalUsers").textContent = users.size;
+
+  $("totalPoints").textContent =
+   points.toLocaleString();
+
+  $("totalWithdraw").textContent = withdrawals.size;
+
+  $("userTable").innerHTML = userHTML ||
    '<tr><td colspan="4" class="empty">কোনো User পাওয়া যায়নি।</td></tr>';
 
-  $("withdrawTable").innerHTML=withdrawHTML||
+  $("withdrawTable").innerHTML = withdrawHTML ||
    '<tr><td colspan="5" class="empty">কোনো Request নেই।</td></tr>';
 
+
  }catch(error){
-  alert("Data Load Error: "+error.message);
+
+  alert("Data Load Error: " + error.message);
+
  }
+
 };
 
-window.changeStatus=async(id,status)=>{
- if(!confirm("তুমি কি এই Request-এর Status পরিবর্তন করতে চাও?"))return;
+
+/* FIND USER */
+
+let selectedUserId = null;
+
+
+window.findUser = async () => {
+
+ const uid = $("searchUID").value.trim();
+
+ if(!uid){
+
+  alert("User ID লিখো");
+  return;
+
+ }
 
  try{
-  await updateDoc(doc(db,"withdrawals",id),{status:status});
-  alert("Status পরিবর্তন হয়েছে!");
-  await loadData();
+
+  $("pointMessage").textContent = "User খোঁজা হচ্ছে...";
+
+  const userRef = doc(db,"users",uid);
+
+  const userSnap = await getDoc(userRef);
+
+  if(!userSnap.exists()){
+
+   selectedUserId = null;
+
+   $("userInfo").style.display = "none";
+   $("pointControls").style.display = "none";
+
+   $("pointMessage").textContent = "এই User পাওয়া যায়নি।";
+
+   return;
+
+  }
+
+  const data = userSnap.data();
+
+  selectedUserId = uid;
+
+  const current = Number(
+   data.points ?? data.balance ?? data.totalPoints ?? 0
+  );
+
+  $("userInfo").style.display = "block";
+
+  $("userInfo").innerHTML =
+   "<b>Name:</b> " + safe(data.name ?? data.username ?? "N/A") +
+   "<br><b>Email:</b> " + safe(data.email ?? "N/A") +
+   "<br><b>User ID:</b> " + safe(uid);
+
+  $("currentPoints").textContent = current;
+
+  $("pointControls").style.display = "block";
+
+  $("pointMessage").textContent = "User পাওয়া গেছে।";
+
  }catch(error){
-  alert("Error: "+error.message);
+
+  $("pointMessage").textContent =
+   "Error: " + error.message;
+
  }
+
+};
+
+
+/* ADD / DEDUCT POINTS */
+
+window.updatePoints = async (action) => {
+
+ if(!selectedUserId){
+
+  alert("আগে User Search করো");
+  return;
+
+ }
+
+ const amount = Number($("pointAmount").value);
+
+ if(!Number.isSafeInteger(amount) || amount <= 0){
+
+  alert("সঠিক Points লিখো");
+  return;
+
+ }
+
+ try{
+
+  const userRef = doc(db,"users",selectedUserId);
+
+  const userSnap = await getDoc(userRef);
+
+  if(!userSnap.exists()){
+
+   alert("User পাওয়া যায়নি");
+   return;
+
+  }
+
+  const data = userSnap.data();
+
+  const current = Number(
+   data.points ?? data.balance ?? data.totalPoints ?? 0
+  );
+
+  if(!Number.isSafeInteger(current) || current < 0){
+
+   alert("User-এর বর্তমান Points সঠিক নয়");
+   return;
+
+  }
+
+  const updated = action === "add"
+   ? current + amount
+   : current - amount;
+
+  if(!Number.isSafeInteger(updated)){
+
+   alert("Points-এর পরিমাণ অনেক বড়");
+   return;
+
+  }
+
+  if(updated < 0){
+
+   alert("User-এর পর্যাপ্ত Points নেই");
+   return;
+
+  }
+
+  const confirmed = confirm(
+   action === "add"
+   ? amount + " Points যোগ করতে চাও?"
+   : amount + " Points কমাতে চাও?"
+  );
+
+  if(!confirmed) return;
+
+  await updateDoc(userRef,{
+   points: updated
+  });
+
+  $("currentPoints").textContent = updated;
+
+  $("pointAmount").value = "";
+
+  $("pointMessage").textContent =
+   "সফলভাবে Points আপডেট হয়েছে!";
+
+  await loadData();
+
+ }catch(error){
+
+  alert("Points Update Error: " + error.message);
+
+ }
+
+};
+
+
+/* WITHDRAW STATUS */
+
+window.changeStatus = async (id,status) => {
+
+ if(!confirm("তুমি কি এই Request-এর Status পরিবর্তন করতে চাও?")){
+  return;
+ }
+
+ try{
+
+  await updateDoc(
+   doc(db,"withdrawals",id),
+   {status:status}
+  );
+
+  alert("Status পরিবর্তন হয়েছে!");
+
+  await loadData();
+
+ }catch(error){
+
+  alert("Error: " + error.message);
+
+ }
+
 };
 
 </script>
