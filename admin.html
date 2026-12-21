@@ -2,125 +2,179 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reward Hub BD - Admin Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reward Hub BD Admin</title>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;background:#07130f;color:white;
-  font-family:Arial,sans-serif;
-  display:flex;justify-content:center;align-items:center;
-  min-height:100vh;padding:20px
-}
-.box{
-  width:100%;max-width:380px;background:#10251c;
-  padding:28px;border-radius:18px;
-  box-shadow:0 8px 30px #0008
-}
-h2{text-align:center;color:#39e68c}
-p{text-align:center;color:#b8c9bf}
-input,button{
-  width:100%;padding:14px;margin-top:14px;
-  border:0;border-radius:9px;font-size:16px
-}
-input{background:#eaf3ed;color:#111}
-button{
-  background:#20c875;color:#062014;
-  font-weight:bold;cursor:pointer
-}
-#status{text-align:center;margin-top:16px;color:#ffd166}
-#panel{display:none;text-align:center}
+body{margin:0;background:#07130f;color:white;font-family:Arial;padding:15px}
+.box{background:#10251c;padding:18px;border-radius:14px;margin:15px 0}
+h2{color:#39e68c}
+input,button{padding:12px;border:0;border-radius:8px;margin:5px 0}
+input{width:100%}
+button{background:#20c875;font-weight:bold;cursor:pointer}
+.card{background:#183629;padding:15px;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
+.small{color:#b8c9bf;font-size:13px}
+.danger{background:#e64b4b;color:white}
+#dashboard{display:none}
 </style>
 </head>
 <body>
 
+<div class="box" id="login">
+<h2>REWARD HUB BD</h2>
+<h3>Admin Login</h3>
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn">LOGIN</button>
+<p id="message"></p>
+</div>
+
+<div id="dashboard">
+<h2>Admin Dashboard</h2>
+<button id="refreshBtn">Refresh Data</button>
+<button id="logoutBtn" class="danger">Logout</button>
+
 <div class="box">
-  <div id="login">
-    <h2>REWARD HUB BD</h2>
-    <p>Admin Login</p>
+<h3>Total Users: <span id="userCount">0</span></h3>
+<h3>Total Points: <span id="pointCount">0</span></h3>
+<h3>Withdraw Requests: <span id="withdrawCount">0</span></h3>
+</div>
 
-    <input id="email" type="email" placeholder="Admin Email">
-    <input id="password" type="password" placeholder="Password">
+<div class="box">
+<h2>All Users</h2>
+<div id="users">Loading...</div>
+</div>
 
-    <button id="loginBtn">LOGIN</button>
-    <div id="status"></div>
-  </div>
-
-  <div id="panel">
-    <h2>Admin Panel</h2>
-    <p>Login Successful!</p>
-    <p>তুমি Admin হিসেবে প্রবেশ করেছ।</p>
-    <button id="logoutBtn">LOGOUT</button>
-  </div>
+<div class="box">
+<h2>Withdraw Requests</h2>
+<div id="withdrawals">Loading...</div>
+</div>
 </div>
 
 <script type="module">
-import { initializeApp } from
+import {initializeApp} from
 "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
 import {
-  getAuth, signInWithEmailAndPassword, signOut,
-  onAuthStateChanged
+ getAuth, signInWithEmailAndPassword, signOut,
+ onAuthStateChanged
 } from
 "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
+import {
+ getFirestore, collection, getDocs, updateDoc, doc
+} from
+"https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
 const firebaseConfig = {
-  apiKey: "AIzaSyBJjcTpdYyWw222O4wLjIEf34VKMeIKAus",
-  authDomain: "reward-hub-bd-a81b7.firebaseapp.com",
-  projectId: "reward-hub-bd-a81b7",
-  storageBucket: "reward-hub-bd-a81b7.firebasestorage.app",
-  messagingSenderId: "436816417329",
-  appId: "1:436816417329:web:c08a53ac36eada615fbb10"
+ apiKey: "AIzaSyBJjcTpdYyWw222O4wLjIEf34VKMeIKAus",
+ authDomain: "reward-hub-bd-a81b7.firebaseapp.com",
+ projectId: "reward-hub-bd-a81b7",
+ storageBucket: "reward-hub-bd-a81b7.firebasestorage.app",
+ messagingSenderId: "436816417329",
+ appId: "1:436816417329:web:c08a53ac36eada615fbb10"
 };
 
 const ADMIN_UID = "yVatXstAqibzFKCPrPNIzdhz9TS2";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 
-const loginBox = document.getElementById("login");
-const adminPanel = document.getElementById("panel");
-const statusBox = document.getElementById("status");
+const $ = id => document.getElementById(id);
 
-document.getElementById("loginBtn").onclick = async () => {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!email || !password) {
-    statusBox.textContent = "Email ও Password লিখো।";
-    return;
-  }
-
-  statusBox.textContent = "Login হচ্ছে...";
-
-  try {
-    const result = await signInWithEmailAndPassword(
-      auth, email, password
-    );
-
-    if (result.user.uid !== ADMIN_UID) {
-      await signOut(auth);
-      statusBox.textContent = "তোমার Admin অনুমতি নেই!";
-    }
-  } catch (error) {
-    statusBox.textContent = "Login হয়নি: " + error.message;
-  }
+$("loginBtn").onclick = async () => {
+ try {
+  $("message").textContent = "Login হচ্ছে...";
+  await signInWithEmailAndPassword(
+   auth, $("email").value.trim(), $("password").value
+  );
+ } catch(e) {
+  $("message").textContent = e.message;
+ }
 };
 
-onAuthStateChanged(auth, user => {
-  if (user && user.uid === ADMIN_UID) {
-    loginBox.style.display = "none";
-    adminPanel.style.display = "block";
-  } else {
-    loginBox.style.display = "block";
-    adminPanel.style.display = "none";
-  }
+onAuthStateChanged(auth, async user => {
+ if(user && user.uid === ADMIN_UID) {
+  $("login").style.display = "none";
+  $("dashboard").style.display = "block";
+  await loadData();
+ } else {
+  $("login").style.display = "block";
+  $("dashboard").style.display = "none";
+ }
 });
 
-document.getElementById("logoutBtn").onclick = async () => {
-  await signOut(auth);
+$("logoutBtn").onclick = () => signOut(auth);
+$("refreshBtn").onclick = loadData;
+
+async function loadData() {
+ try {
+  const userSnap = await getDocs(collection(db,"users"));
+  const withdrawSnap = await getDocs(collection(db,"withdrawals"));
+
+  $("userCount").textContent = userSnap.size;
+  $("withdrawCount").textContent = withdrawSnap.size;
+
+  let totalPoints = 0;
+  let userHTML = "";
+
+  userSnap.forEach(item => {
+   const d = item.data();
+   const points = Number(d.points ?? d.balance ?? d.totalPoints ?? 0);
+   totalPoints += points;
+
+   userHTML += `
+    <div class="card">
+     <b>User ID:</b> ${item.id}<br>
+     <b>Name:</b> ${d.name ?? d.username ?? "নেই"}<br>
+     <b>Email:</b> ${d.email ?? "নেই"}<br>
+     <b>Points:</b> ${points}
+    </div>`;
+  });
+
+  $("pointCount").textContent = totalPoints;
+  $("users").innerHTML = userHTML || "কোনো User পাওয়া যায়নি।";
+
+  let withdrawHTML = "";
+
+  withdrawSnap.forEach(item => {
+   const d = item.data();
+
+   withdrawHTML += `
+    <div class="card">
+     <b>Request ID:</b> ${item.id}<br>
+     <b>User UID:</b> ${d.uid ?? "নেই"}<br>
+     <b>Amount:</b> ${d.amount ?? "নেই"}<br>
+     <b>Payment Number:</b> ${d.number ?? d.paymentNumber ?? "নেই"}<br>
+     <b>Status:</b> ${d.status ?? "নেই"}<br>
+     ${d.status === "pending" ? `
+      <button onclick="changeStatus('${item.id}','approved')">Approve</button>
+      <button class="danger" onclick="changeStatus('${item.id}','rejected')">Reject</button>
+     ` : ""}
+    </div>`;
+  });
+
+  $("withdrawals").innerHTML =
+   withdrawHTML || "কোনো Withdraw Request নেই।";
+
+ } catch(e) {
+  $("users").textContent = "Error: " + e.message;
+  $("withdrawals").textContent = "Data Load হয়নি।";
+ }
+}
+
+window.changeStatus = async (id,status) => {
+ if(!confirm("তুমি কি এই Request-এর Status পরিবর্তন করতে চাও?")) return;
+
+ try {
+  await updateDoc(doc(db,"withdrawals",id),{status});
+  alert("Status পরিবর্তন হয়েছে!");
+  await loadData();
+ } catch(e) {
+  alert("Error: " + e.message);
+ }
 };
 </script>
-
 </body>
 </html>
