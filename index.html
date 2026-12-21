@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REWARD HUB BD</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0b1020;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+.header{
+ background:linear-gradient(120deg,#6c36e8,#1749b9);
+ padding:25px 18px;
+ border-radius:0 0 25px 25px;
+}
+.header h2{margin:0 0 8px}
+.balance{
+ background:#171f38;
+ margin:18px;
+ padding:25px;
+ border-radius:18px;
+ text-align:center;
+ border:1px solid #34446d;
+}
+.balance h1{color:#ffc83d;font-size:35px}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+ padding:0 18px;
+}
+.card{
+ background:#171f38;
+ padding:24px 10px;
+ text-align:center;
+ border-radius:16px;
+ border:1px solid #293b65;
+ cursor:pointer;
+}
+.card span{font-size:30px}
+.card h3{font-size:15px}
+button{
+ background:#ffc83d;
+ color:#111;
+ border:0;
+ padding:12px 22px;
+ border-radius:10px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.notice{
+ margin:18px;
+ padding:15px;
+ background:#172b38;
+ border-radius:12px;
+ color:#8ce8c0;
+}
+.footer{text-align:center;padding:25px;color:#8490a8}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h2>💎 REWARD HUB BD</h2>
+<p>Watch Ads • Complete Tasks • Earn Rewards</p>
+</div>
+
+<div class="balance">
+<p>YOUR TOTAL BALANCE</p>
+<h1 id="points">0</h1>
+<p>Available Points</p>
+</div>
+
+<div class="grid">
+<div class="card" onclick="watchAd()">
+<span>📺</span>
+<h3>Watch Ads</h3>
+<button>Earn Points</button>
+</div>
+
+<div class="card" onclick="daily()">
+<span>🎁</span>
+<h3>Daily Bonus</h3>
+<button>Claim</button>
+</div>
+
+<div class="card" onclick="spin()">
+<span>🎡</span>
+<h3>Lucky Spin</h3>
+<button>Spin Now</button>
+</div>
+
+<div class="card" onclick="refer()">
+<span>👥</span>
+<h3>Refer Friends</h3>
+<button>Invite</button>
+</div>
+
+<div class="card" onclick="task()">
+<span>📋</span>
+<h3>Daily Tasks</h3>
+<button>View Tasks</button>
+</div>
+
+<div class="card" onclick="withdraw()">
+<span>💳</span>
+<h3>Withdraw</h3>
+<button>Request</button>
+</div>
+</div>
+
+<div class="notice">
+💡 নিয়মিত কাজ সম্পন্ন করে পয়েন্ট সংগ্রহ করুন।
+</div>
+
+<div class="footer">
+REWARD HUB BD © 2026
+</div>
+
+<script>
+let points=0;
+function update(){
+ document.getElementById("points").innerText=points;
+}
+function watchAd(){
+ alert("বিজ্ঞাপন ব্যবস্থা এখনো সংযুক্ত করা হয়নি।");
+}
+function daily(){
+ alert("Daily Bonus ব্যবস্থা এখনো সংযুক্ত করা হয়নি।");
+}
+function spin(){
+ alert("Lucky Spin ব্যবস্থা এখনো সংযুক্ত করা হয়নি।");
+}
+function refer(){
+ alert("Referral ব্যবস্থা সংযুক্ত করা হচ্ছে।");
+}
+function task(){
+ alert("নতুন Task শীঘ্রই আসবে।");
+}
+function withdraw(){
+ alert("Withdraw ব্যবস্থা শীঘ্রই চালু হবে।");
+}
+</script>
+</body>
+</html>
