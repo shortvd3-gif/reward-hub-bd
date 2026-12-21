@@ -7,130 +7,230 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;font-family:Arial,sans-serif;
- background:linear-gradient(145deg,#100c2d,#211052,#101b45);
- color:white;min-height:100vh;
+ margin:0;background:linear-gradient(145deg,#100b2b,#211052,#101b45);
+ color:white;font-family:Arial,sans-serif;
 }
-.container{max-width:430px;margin:auto;padding:22px}
-.logo{text-align:center;padding:28px 0}
-.logo .gift{font-size:55px}
-.logo h1{font-size:30px;margin:8px 0;color:#fff}
-.logo span{color:#d4a6ff}
-.logo p{color:#c9b9e8}
+.container{max-width:440px;margin:auto;padding:18px}
+.hidden{display:none!important}
+.logo{text-align:center;padding:20px 0}
+.logo .gift{font-size:48px}
+.logo h1{margin:8px;font-size:28px}
+.logo span{color:#c69aff}
+.logo p{color:#c7b8e5}
 .card{
- background:rgba(255,255,255,.09);
- border:1px solid rgba(255,255,255,.15);
- border-radius:22px;padding:23px;
- box-shadow:0 10px 35px #0005;
+ background:#ffffff12;border:1px solid #ffffff20;
+ border-radius:19px;padding:19px;margin-bottom:17px;
 }
-.tabs{display:flex;gap:10px;margin-bottom:22px}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
 .tabs button{
- flex:1;padding:13px;border:0;border-radius:12px;
- background:#34265c;color:white;font-size:16px;
+ flex:1;padding:13px;border:0;border-radius:10px;
+ background:#38285e;color:white;font-size:15px;
 }
-.tabs button.active{background:linear-gradient(90deg,#8b43f5,#4d65ff)}
-input{
- width:100%;padding:15px;margin:9px 0;
- border:1px solid #554477;border-radius:12px;
- background:#171331;color:white;font-size:15px;
- outline:none;
+.tabs button.active,.primary{
+ background:linear-gradient(90deg,#9848f5,#5266ff);
 }
-.mainbtn{
- width:100%;padding:15px;margin-top:14px;
- border:0;border-radius:13px;
- background:linear-gradient(90deg,#9b45f5,#5366ff);
- color:white;font-size:17px;font-weight:bold;
+input,select{
+ width:100%;padding:14px;margin:8px 0;
+ background:#171331;border:1px solid #554477;
+ border-radius:11px;color:white;font-size:15px;
 }
-.small{text-align:center;color:#c9b9e8;font-size:13px;margin-top:18px}
-.hidden{display:none}
+button{cursor:pointer}
+.primary{
+ border:0;color:white;padding:14px;border-radius:11px;
+ width:100%;font-weight:bold;font-size:16px;
+}
+.secondary{
+ border:1px solid #7256a9;background:#30234f;
+ color:white;padding:12px;border-radius:10px;
+}
+.header{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:12px 0;
+}
+.header h2{font-size:20px;margin:0}
+.avatar{
+ width:42px;height:42px;border-radius:50%;
+ background:#7844c7;display:grid;place-items:center;font-size:22px;
+}
 .balance{
- background:linear-gradient(120deg,#7c35e9,#4058d9);
- padding:24px;border-radius:20px;margin:20px 0;
+ background:linear-gradient(120deg,#8339e9,#4059d9);
+ padding:23px;border-radius:20px;margin:15px 0;
 }
-.balance h3{margin:0;color:#eee}
-.balance h1{font-size:38px;margin:12px 0}
-.adbox{
- background:#ffffff12;border:1px solid #ffffff22;
- padding:25px 18px;border-radius:20px;text-align:center;
- margin-top:20px;
+.balance h1{font-size:40px;margin:12px 0}
+.balance p{margin:5px 0;color:#eee}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{
+ background:#ffffff12;border:1px solid #ffffff20;
+ padding:18px 12px;border-radius:16px;text-align:center;
 }
-.adbox .icon{font-size:48px}
-.adbox h2{margin:12px 0}
+.tile .icon{font-size:32px}
+.tile h3{font-size:15px;margin:10px 0 5px}
+.tile p{font-size:12px;color:#cdbce9;margin:0}
+.section-title{font-size:18px;margin:22px 0 12px}
+.row{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:13px 0;
+ border-bottom:1px solid #ffffff18;font-size:14px;
+}
 .notice{
- background:#241d45;padding:15px;border-radius:12px;
- color:#d8c9f5;font-size:13px;line-height:1.7;margin-top:18px;
+ background:#241c43;padding:14px;border-radius:12px;
+ color:#d8c9f5;font-size:13px;line-height:1.7;
 }
+.nav{
+ position:sticky;bottom:0;background:#17102e;
+ display:flex;justify-content:space-around;
+ padding:12px 3px;margin:20px -18px -18px;
+ border-top:1px solid #ffffff20;
+}
+.nav button{
+ background:none;border:0;color:#c6b6e7;
+ font-size:12px;
+}
+.nav button span{display:block;font-size:21px;margin-bottom:4px}
+.nav button.active{color:#c69aff}
+.page{display:none}
+.page.active{display:block}
 .logout{
- width:100%;padding:13px;margin-top:25px;
- border:1px solid #ff6b83;background:transparent;
- color:#ff8a9b;border-radius:12px;font-size:15px;
+ width:100%;padding:13px;border:1px solid #ff7189;
+ background:transparent;color:#ff8a9b;
+ border-radius:11px;margin-top:15px;
 }
 </style>
 </head>
 <body>
 <div class="container">
 
+<!-- LOGIN / REGISTER -->
 <div id="auth">
  <div class="logo">
   <div class="gift">🎁</div>
   <h1>REWARD <span>HUB BD</span></h1>
-  <p>Earn • Watch • Get Rewards</p>
+  <p>Watch • Earn • Rewards</p>
  </div>
-
  <div class="card">
   <div class="tabs">
-   <button id="loginTab" class="active" onclick="showTab('login')">Login</button>
-   <button id="registerTab" onclick="showTab('register')">Register</button>
+   <button id="lt" class="active" onclick="showTab('login')">Login</button>
+   <button id="rt" onclick="showTab('register')">Register</button>
   </div>
 
   <div id="loginForm">
-   <h2>Welcome Back!</h2>
+   <h3>Welcome Back!</h3>
    <input id="loginEmail" type="email" placeholder="Email Address">
    <input id="loginPassword" type="password" placeholder="Password">
-   <button class="mainbtn" onclick="login()">Login Now →</button>
+   <button class="primary" onclick="login()">Login Now →</button>
   </div>
 
   <div id="registerForm" class="hidden">
-   <h2>Create Account</h2>
+   <h3>Create Account</h3>
    <input id="regName" placeholder="Your Name">
    <input id="regEmail" type="email" placeholder="Email Address">
-   <input id="regPassword" type="password" placeholder="Password (minimum 6 characters)">
-   <button class="mainbtn" onclick="register()">Create Account →</button>
+   <input id="regPassword" type="password" placeholder="Password (6+ characters)">
+   <button class="primary" onclick="register()">Create Account →</button>
   </div>
-  <p class="small">Reward Hub BD • Secure Account</p>
+  <p style="text-align:center;color:#c7b8e5;font-size:12px">
+   Reward Hub BD • Your Rewards Dashboard
+  </p>
  </div>
 </div>
 
-<div id="home" class="hidden">
- <div class="logo">
-  <div class="gift">🎁</div>
-  <h1>REWARD <span>HUB BD</span></h1>
-  <p>Welcome to your earning dashboard</p>
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+ <div class="header">
+  <h2>🎁 REWARD <span style="color:#c69aff">HUB BD</span></h2>
+  <div class="avatar">👤</div>
+ </div>
+
+<!-- HOME -->
+<div id="homePage" class="page active">
+ <div class="card">
+  <div style="color:#c8b6eb">Welcome back,</div>
+  <h2 id="userName">User</h2>
+  <small id="userEmail" style="color:#c8b6eb"></small>
  </div>
 
  <div class="balance">
-  <h3>⭐ Your Total Points</h3>
+  <p>⭐ YOUR TOTAL POINTS</p>
   <h1 id="points">0</h1>
-  <p>100 Points = ৳1 (শুধু অনুমোদিত পুরস্কার ব্যবস্থায়)</p>
+  <p id="moneyValue">= ৳0.00</p>
+  <small>100 Points = ৳1 (প্রদর্শিত হিসাব)</small>
  </div>
 
- <div class="adbox">
-  <div class="icon">📺</div>
-  <h2>Watch Ads</h2>
-  <p>বিজ্ঞাপন দেখে পয়েন্ট অর্জন করুন</p>
-  <button class="mainbtn" onclick="watchAd()">▶ Watch Advertisement</button>
+ <h3 class="section-title">Earn Points</h3>
+ <div class="card" style="text-align:center">
+  <div style="font-size:45px">📺</div>
+  <h2>Watch Advertisements</h2>
+  <p style="color:#c9b9e8;font-size:13px">
+   বিজ্ঞাপন সফলভাবে যাচাই হলে পয়েন্ট যোগ হবে।
+  </p>
+  <button class="primary" onclick="watchAd()">▶ WATCH ADS</button>
   <p id="adMessage" class="small"></p>
  </div>
 
  <div class="notice">
-  <b>📌 গুরুত্বপূর্ণ নিয়ম</b><br>
+  📌 <b>পয়েন্ট অর্জনের নিয়ম</b><br>
   • নতুন অ্যাকাউন্টে ০ পয়েন্ট।<br>
-  • কাজ সফল না হলে পয়েন্ট নেই।<br>
-  • বিজ্ঞাপন যাচাই না হওয়া পর্যন্ত পয়েন্ট যোগ হবে না।<br>
-  • আপনার পয়েন্ট অ্যাকাউন্টে সংরক্ষিত থাকবে।
+  • বিজ্ঞাপন সম্পূর্ণ ও সফলভাবে যাচাই হলেই পয়েন্ট।<br>
+  • অসম্পূর্ণ বিজ্ঞাপনে পয়েন্ট নেই।
  </div>
+</div>
 
- <button class="logout" onclick="logout()">Logout</button>
+<!-- HISTORY -->
+<div id="historyPage" class="page">
+ <h2 class="section-title">📜 Ads History</h2>
+ <div class="card" id="historyList">
+  <p style="color:#c9b9e8">এখনো কোনো বিজ্ঞাপন সম্পন্ন হয়নি।</p>
+ </div>
+</div>
+
+<!-- WITHDRAW -->
+<div id="withdrawPage" class="page">
+ <h2 class="section-title">💳 Withdraw Request</h2>
+ <div class="balance">
+  <p>Available Points</p>
+  <h1 id="withdrawPoints">0</h1>
+ </div>
+ <div class="card">
+  <p>Withdraw Amount</p>
+  <select id="withdrawAmount">
+   <option value="500">৳5 - 500 Points</option>
+   <option value="1000">৳10 - 1,000 Points</option>
+   <option value="5000">৳50 - 5,000 Points</option>
+   <option value="10000">৳100 - 10,000 Points</option>
+  </select>
+  <p>Payment Method</p>
+  <select id="paymentMethod">
+   <option value="bKash">bKash</option>
+   <option value="Nagad">Nagad</option>
+  </select>
+  <p>Payment Number</p>
+  <input id="paymentNumber" placeholder="01XXXXXXXXX">
+  <button class="primary" onclick="withdrawRequest()">Submit Request</button>
+  <p id="withdrawMessage" style="font-size:13px"></p>
+ </div>
+ <div class="notice">
+  Withdraw Request জমা দিলে Admin যাচাই করবেন।
+  অনুমোদন না হওয়া পর্যন্ত টাকা পাঠানো হয়েছে বলে গণ্য হবে না।
+ </div>
+</div>
+
+<!-- PROFILE -->
+<div id="profilePage" class="page">
+ <h2 class="section-title">👤 My Profile</h2>
+ <div class="card">
+  <div style="font-size:45px;text-align:center">👤</div>
+  <h2 id="profileName" style="text-align:center">User</h2>
+  <div class="row"><span>Email</span><span id="profileEmail"></span></div>
+  <div class="row"><span>Points</span><b id="profilePoints">0</b></div>
+  <button class="logout" onclick="logout()">Logout</button>
+ </div>
+</div>
+
+<div class="nav">
+ <button class="active" onclick="openPage('homePage',this)"><span>🏠</span>Home</button>
+ <button onclick="openPage('historyPage',this)"><span>📜</span>History</button>
+ <button onclick="openPage('withdrawPage',this)"><span>💳</span>Withdraw</button>
+ <button onclick="openPage('profilePage',this)"><span>👤</span>Profile</button>
+</div>
 </div>
 </div>
 
@@ -145,102 +245,155 @@ import {
 "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
 import {
- getFirestore,doc,getDoc,setDoc
+ getFirestore,doc,getDoc,setDoc,collection,
+ addDoc,getDocs,query,where,orderBy,serverTimestamp
 } from
 "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-// তোমার Firebase Project Config
-const firebaseConfig = {
- apiKey: "AIzaSyBJjcTpdYyWw222O4wLjIEf34VKMeIKAus",
- authDomain: "reward-hub-bd-a81b7.firebaseapp.com",
- projectId: "reward-hub-bd-a81b7",
- storageBucket: "reward-hub-bd-a81b7.firebasestorage.app",
- messagingSenderId: "436816417329",
- appId: "1:436816417329:web:c08a53ac36eada615fbb10"
+const firebaseConfig={
+ apiKey:"AIzaSyBJjcTpdYyWw222O4wLjIEf34VKMeIKAus",
+ authDomain:"reward-hub-bd-a81b7.firebaseapp.com",
+ projectId:"reward-hub-bd-a81b7",
+ storageBucket:"reward-hub-bd-a81b7.firebasestorage.app",
+ messagingSenderId:"436816417329",
+ appId:"1:436816417329:web:c08a53ac36eada615fbb10"
 };
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
+let currentUser=null;
+let currentPoints=0;
 
 window.showTab=(tab)=>{
  document.getElementById("loginForm").classList.toggle("hidden",tab!=="login");
  document.getElementById("registerForm").classList.toggle("hidden",tab!=="register");
- document.getElementById("loginTab").classList.toggle("active",tab==="login");
- document.getElementById("registerTab").classList.toggle("active",tab==="register");
+ document.getElementById("lt").classList.toggle("active",tab==="login");
+ document.getElementById("rt").classList.toggle("active",tab==="register");
 };
+
+window.openPage=(id,button)=>{
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ if(id==="historyPage") loadHistory();
+};
+
+function updateUI(data){
+ currentPoints=Number(data.points)||0;
+ const name=data.name||"User";
+ document.getElementById("points").innerText=currentPoints.toLocaleString();
+ document.getElementById("withdrawPoints").innerText=currentPoints.toLocaleString();
+ document.getElementById("profilePoints").innerText=currentPoints.toLocaleString();
+ document.getElementById("moneyValue").innerText="= ৳"+(currentPoints/100).toFixed(2);
+ document.getElementById("userName").innerText=name;
+ document.getElementById("profileName").innerText=name;
+ document.getElementById("userEmail").innerText=currentUser.email;
+ document.getElementById("profileEmail").innerText=currentUser.email;
+}
 
 window.register=async()=>{
  const name=document.getElementById("regName").value.trim();
  const email=document.getElementById("regEmail").value.trim();
  const password=document.getElementById("regPassword").value;
-
  if(!name||!email||password.length<6){
-  alert("নাম, সঠিক Email এবং কমপক্ষে ৬ অক্ষরের Password দিন");
+  alert("সঠিক নাম, Email ও ৬ অক্ষরের Password দিন");
   return;
  }
-
  try{
   const result=await createUserWithEmailAndPassword(auth,email,password);
   await setDoc(doc(db,"users",result.user.uid),{
-   name:name,
-   email:email,
-   points:0,
-   createdAt:new Date()
+   name,email,points:0,createdAt:serverTimestamp()
   });
   alert("অ্যাকাউন্ট তৈরি হয়েছে!");
- }catch(e){
-  alert("সমস্যা: "+e.message);
- }
+ }catch(e){alert("সমস্যা: "+e.message);}
 };
 
 window.login=async()=>{
- const email=document.getElementById("loginEmail").value.trim();
- const password=document.getElementById("loginPassword").value;
-
  try{
-  await signInWithEmailAndPassword(auth,email,password);
- }catch(e){
-  alert("Login সমস্যা: "+e.message);
- }
+  await signInWithEmailAndPassword(
+   auth,
+   document.getElementById("loginEmail").value.trim(),
+   document.getElementById("loginPassword").value
+  );
+ }catch(e){alert("Login সমস্যা: "+e.message);}
 };
 
-window.logout=async()=>{
- await signOut(auth);
-};
+window.logout=async()=>{await signOut(auth);};
 
-onAuthStateChanged(auth,async(user)=>{
- const authPage=document.getElementById("auth");
- const homePage=document.getElementById("home");
-
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
  if(user){
   try{
-   const ref=doc(db,"users",user.uid);
-   const snap=await getDoc(ref);
-
+   const snap=await getDoc(doc(db,"users",user.uid));
    if(!snap.exists()){
-    await signOut(auth);
-    alert("User তথ্য পাওয়া যায়নি। Admin-এর সাহায্য নিন।");
-    return;
+    alert("User তথ্য পাওয়া যায়নি।");
+    await signOut(auth);return;
    }
-
-   authPage.classList.add("hidden");
-   homePage.classList.remove("hidden");
-   document.getElementById("points").innerText=
-    snap.data().points??0;
-  }catch(e){
-   alert("তথ্য লোড করা যায়নি: "+e.message);
-  }
+   document.getElementById("auth").classList.add("hidden");
+   document.getElementById("app").classList.remove("hidden");
+   updateUI(snap.data());
+  }catch(e){alert("তথ্য লোড হয়নি: "+e.message);}
  }else{
-  authPage.classList.remove("hidden");
-  homePage.classList.add("hidden");
+  document.getElementById("auth").classList.remove("hidden");
+  document.getElementById("app").classList.add("hidden");
  }
 });
 
-// বিজ্ঞাপন যাচাই ব্যবস্থা এখনো সংযুক্ত করা হয়নি।
+// বিজ্ঞাপন Provider এখনো যুক্ত করা হয়নি।
 window.watchAd=()=>{
  document.getElementById("adMessage").innerText=
- "বিজ্ঞাপন সিস্টেম এখনো সংযুক্ত হয়নি। যাচাই ছাড়া কোনো পয়েন্ট দেওয়া হবে না।";
+ "বিজ্ঞাপন সার্ভিস এখনো সংযুক্ত হয়নি। যাচাই ছাড়া পয়েন্ট দেওয়া হবে না।";
+};
+
+// Ads History
+async function loadHistory(){
+ const box=document.getElementById("historyList");
+ box.innerHTML="<p>লোড হচ্ছে...</p>";
+ try{
+  const q=query(collection(db,"adHistory"),
+   where("uid","==",currentUser.uid),orderBy("createdAt","desc"));
+  const result=await getDocs(q);
+  box.innerHTML="";
+  if(result.empty){
+   box.innerHTML="<p>এখনো কোনো বিজ্ঞাপন সম্পন্ন হয়নি।</p>";return;
+  }
+  result.forEach(d=>{
+   const x=d.data();
+   box.innerHTML+=`<div class="row"><span>📺 ${x.status||"Completed"}</span><b>+${x.points||0} Points</b></div>`;
+  });
+ }catch(e){
+  box.innerHTML="<p>History এখনো পাওয়া যাচ্ছে না।</p>";
+ }
+}
+
+// Withdraw Request
+window.withdrawRequest=async()=>{
+ const amount=Number(document.getElementById("withdrawAmount").value);
+ const method=document.getElementById("paymentMethod").value;
+ const number=document.getElementById("paymentNumber").value.trim();
+ const msg=document.getElementById("withdrawMessage");
+
+ if(!/^01[3-9]\d{8}$/.test(number)){
+  msg.innerText="সঠিক বাংলাদেশি মোবাইল নম্বর দিন।";return;
+ }
+ if(currentPoints<amount){
+  msg.innerText="আপনার পর্যাপ্ত পয়েন্ট নেই।";return;
+ }
+ try{
+  await addDoc(collection(db,"withdrawals"),{
+   uid:currentUser.uid,
+   amount:amount,
+   paymentMethod:method,
+   number:number,
+   status:"pending",
+   createdAt:serverTimestamp()
+  });
+  msg.innerText="আপনার Request জমা হয়েছে। Admin যাচাই করবেন।";
+ }catch(e){
+  msg.innerText="Request জমা হয়নি: "+e.message;
+ }
 };
 </script>
 </body>
