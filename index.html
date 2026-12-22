@@ -50,6 +50,14 @@ label{font-size:13px;color:#c4cbea}
 .small{font-size:12px;color:#aab5d4}
 hr{border:0;border-top:1px solid #303b60;margin:15px 0}
 </style>
+
+<!-- Monetag SDK -->
+<script
+src="https://libtl.com/sdk.js"
+data-zone="12548432"
+data-sdk="show_12548432">
+</script>
+
 </head>
 
 <body>
@@ -116,9 +124,25 @@ hr{border:0;border-top:1px solid #303b60;margin:15px 0}
         <h2>🏠 Dashboard</h2>
         <p class="muted">Task সম্পন্ন করে পয়েন্ট অর্জন করো। Admin তোমার Request যাচাই করে পয়েন্ট যোগ করবে।</p>
       </div>
+
       <div class="card">
         <h3>📌 Important Information</h3>
         <p class="muted">প্রতিটি Task সম্পন্ন করার পর Request পাঠাতে হবে। Admin অনুমোদন করলে পয়েন্ট যোগ হবে। Withdraw Request অনুমোদনের পর পয়েন্ট কাটা হবে এবং টাকা ম্যানুয়ালি পাঠানো হবে।</p>
+      </div>
+
+      <!-- MONETAG WATCH ADS -->
+      <div class="card">
+        <h2>🎬 Watch Ads</h2>
+        <p class="muted">
+          বিজ্ঞাপন দেখতে নিচের বাটনে চাপ দাও।
+          বিজ্ঞাপন দেখার জন্য এখন কোনো পয়েন্ট দেওয়া হচ্ছে না।
+        </p>
+
+        <button class="btn" id="watchAdBtn" onclick="watchAd()">
+          ▶ WATCH ADS
+        </button>
+
+        <p id="adMessage" class="message"></p>
       </div>
     </div>
 
@@ -197,7 +221,7 @@ hr{border:0;border-top:1px solid #303b60;margin:15px 0}
 <script>
 // Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyBJjcTpdYyWw222O4wLjIEf34VKMeIKAus",
+  apiKey: "AIzaSyBJjcTpdYyWw222O4WjIEf34VKMeIKAus",
   authDomain: "reward-hub-bd-a81b7.firebaseapp.com",
   projectId: "reward-hub-bd-a81b7",
   storageBucket: "reward-hub-bd-a81b7.firebasestorage.app",
@@ -350,6 +374,57 @@ async function loadDashboard(user){
 function updateBalance(){
   document.getElementById("balance").textContent=currentPoints;
   document.getElementById("availablePoints").textContent=currentPoints;
+}
+
+/* MONETAG WATCH ADS */
+async function watchAd(){
+
+  if(!currentUser){
+    alert("প্রথমে Login করো।");
+    return;
+  }
+
+  const btn=document.getElementById("watchAdBtn");
+  const msg=document.getElementById("adMessage");
+
+  if(typeof window.show_12548432 !== "function"){
+    msg.textContent="বিজ্ঞাপন লোড হয়নি। কিছুক্ষণ পর আবার চেষ্টা করো।";
+    return;
+  }
+
+  btn.disabled=true;
+  btn.textContent="বিজ্ঞাপন লোড হচ্ছে...";
+  msg.textContent="";
+
+  try{
+
+    const ymid=currentUser.uid.replace(/[^a-zA-Z0-9_.-]/g,"")
+      +"_"+Date.now();
+
+    const result=await window.show_12548432({
+      ymid:ymid,
+      requestVar:"watch_ads"
+    });
+
+    if(result && result.reward_event_type==="valued"){
+      msg.textContent="বিজ্ঞাপন সফলভাবে যাচাই হয়েছে। তবে এখনো কোনো পয়েন্ট যোগ হয়নি।";
+    }else if(result && result.reward_event_type==="non_valued"){
+      msg.textContent="এই বিজ্ঞাপনের জন্য কোনো পেমেন্ট নিশ্চিত হয়নি। পয়েন্ট দেওয়া হয়নি।";
+    }else{
+      msg.textContent="বিজ্ঞাপনের ফলাফল পাওয়া যায়নি। কোনো পয়েন্ট দেওয়া হয়নি।";
+    }
+
+  }catch(error){
+
+    console.error("Monetag Error:",error);
+    msg.textContent="বিজ্ঞাপন পাওয়া যায়নি। পরে আবার চেষ্টা করো।";
+
+  }finally{
+
+    btn.disabled=false;
+    btn.textContent="▶ WATCH ADS";
+
+  }
 }
 
 function openPage(pageId,button){
