@@ -1,234 +1,108 @@
-<!DOCTYPE html>
-<html lang="bn">
+<!DOCTYPE html><html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#17133d">
-<title>Reward Hub BD</title>
-
-<!-- Google AdSense -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8336876362020293"
-crossorigin="anonymous"></script>
-
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
+<title>Reward Hub BD</title><!-- Google AdSense --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8336876362020293"
+crossorigin="anonymous"></script><style>
+*{box-sizing:border-box;margin:0;padding:0}
 body{
  font-family:Arial,sans-serif;
- background:#f5f6ff;
- color:#252344;
- min-height:100vh;
+ background:#f3f5ff;
+ color:#20243a;
 }
-.topbar{
- background:#17133d;
- color:white;
- padding:20px;
- display:flex;
- align-items:center;
- justify-content:space-between;
+header{
+ background:linear-gradient(120deg,#5429d8,#2479ed);
+ color:white;padding:20px;
+ text-align:center;
 }
-.logo{font-size:21px;font-weight:bold}
-.logo span{color:#a995ff}
-.container{max-width:480px;margin:auto;padding:18px}
+header h2{font-size:25px}
+header p{margin-top:6px;font-size:13px}
+.container{max-width:480px;margin:22px auto;padding:15px}
 .card{
- background:white;
- border-radius:20px;
- padding:22px;
- margin-bottom:17px;
- box-shadow:0 8px 25px rgba(30,20,90,.07);
+ background:white;border-radius:18px;padding:22px;
+ box-shadow:0 5px 22px #20243a12;margin-bottom:18px;
 }
+h3{margin-bottom:15px}
+input{
+ width:100%;padding:14px;margin:8px 0;
+ border:1px solid #ddd;border-radius:10px;
+ font-size:15px;outline:none;
+}
+input:focus{border-color:#6038df}
+button{
+ width:100%;padding:14px;border:0;border-radius:10px;
+ background:linear-gradient(120deg,#592edb,#2878ed);
+ color:white;font-size:16px;font-weight:bold;
+ margin-top:10px;cursor:pointer;
+}
+button.secondary{background:#e9e8ff;color:#4b32bd}
+button.logout{background:#ffe8e8;color:#d22b3a}
+.small{text-align:center;font-size:14px;margin-top:15px}
+.small a{color:#5735ce;font-weight:bold;cursor:pointer}
+.hidden{display:none}
 .hero{
- background:linear-gradient(135deg,#5541c8,#2575db);
- color:white;
- border-radius:22px;
- padding:25px 20px;
+ background:linear-gradient(120deg,#592edb,#2878ed);
+ color:white;border-radius:18px;padding:24px;
  margin-bottom:18px;
 }
-.hero h2{font-size:23px;margin-bottom:9px}
-.hero p{font-size:14px;opacity:.9;line-height:1.6}
-.heading{font-size:18px;margin-bottom:17px}
-input{
- width:100%;
- padding:15px;
- border:1px solid #e4e3ef;
- border-radius:12px;
- margin:8px 0;
- outline:none;
- font-size:15px;
- background:#fafaff;
-}
-input:focus{border-color:#6551d5}
-.btn{
- width:100%;
- padding:15px;
- border:0;
- border-radius:12px;
- background:linear-gradient(135deg,#6551d5,#3578df);
- color:white;
- font-size:15px;
- font-weight:bold;
- margin-top:10px;
- cursor:pointer;
-}
-.btn-light{
- background:#eeeaff;
- color:#5541c8;
-}
-.small{
- text-align:center;
- margin-top:17px;
- font-size:14px;
- color:#777;
-}
-.link{color:#5541c8;font-weight:bold;cursor:pointer}
+.points{font-size:34px;font-weight:bold;margin-top:10px}
 .info{
- background:#f2f0ff;
- padding:15px;
- border-radius:13px;
- font-size:14px;
- line-height:1.7;
+ background:#f5f3ff;padding:14px;border-radius:12px;
+ margin:10px 0;font-size:14px;
 }
 .adbox{
- border:1px dashed #c9c3e8;
- border-radius:14px;
- padding:22px 12px;
- text-align:center;
- color:#888;
- background:#faf9ff;
- margin-top:12px;
+ background:#fff;border:1px dashed #aaa;
+ padding:25px 10px;text-align:center;
+ border-radius:12px;color:#888;margin:18px 0;
  font-size:13px;
 }
-.profile-icon{
- width:65px;height:65px;
- border-radius:50%;
- background:#e9e4ff;
- color:#6049cc;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:28px;
- margin:0 auto 13px;
-}
-.hidden{display:none!important}
-.footer{
- text-align:center;
- color:#999;
- font-size:12px;
- padding:20px;
-}
-.message{
- font-size:13px;
- color:#d13b52;
- margin-top:10px;
- text-align:center;
- overflow-wrap:anywhere;
-}
-</style>
-</head>
-
-<body>
-
-<header class="topbar">
- <div class="logo">💎 Reward <span>Hub BD</span></div>
- <div>বাংলাদেশ</div>
-</header>
-
-<main class="container">
-
-<!-- LOGIN -->
-<section id="loginPage" class="card">
- <div class="hero">
-  <h2>Welcome Back! 👋</h2>
-  <p>তোমার Reward Hub BD অ্যাকাউন্টে প্রবেশ করো।</p>
- </div>
-
- <h3 class="heading">Login to Your Account</h3>
- <input id="loginEmail" type="email" placeholder="Email Address">
- <input id="loginPassword" type="password" placeholder="Password">
- <button class="btn" onclick="login()">Login Now</button>
- <p id="loginMsg" class="message"></p>
-
- <p class="small">
-  নতুন ব্যবহারকারী?
-  <span class="link" onclick="showRegister()">Create Account</span>
- </p>
-</section>
-
-<!-- REGISTER -->
-<section id="registerPage" class="card hidden">
- <div class="hero">
-  <h2>Create Account ✨</h2>
-  <p>Reward Hub BD-তে নতুন অ্যাকাউন্ট তৈরি করো।</p>
- </div>
-
- <h3 class="heading">Registration</h3>
- <input id="regName" type="text" placeholder="Your Full Name">
- <input id="regEmail" type="email" placeholder="Email Address">
- <input id="regPassword" type="password" placeholder="Create Password">
- <button class="btn" onclick="register()">Create Account</button>
- <p id="registerMsg" class="message"></p>
-
- <p class="small">
-  আগে থেকেই অ্যাকাউন্ট আছে?
-  <span class="link" onclick="showLogin()">Login</span>
- </p>
-</section>
-
-<!-- DASHBOARD -->
-<section id="dashboardPage" class="hidden">
-
- <div class="hero">
-  <h2>Hello, <span id="welcomeName">User</span> 👋</h2>
-  <p>Reward Hub BD-তে তোমাকে স্বাগতম।</p>
- </div>
-
- <div class="card">
-  <h3 class="heading">📢 Advertisement</h3>
-  <p style="font-size:14px;color:#777;line-height:1.7">
-   এখানে ওয়েবসাইটের বিজ্ঞাপন প্রদর্শিত হতে পারে।
-  </p>
-  <div class="adbox">
-   Advertisement
-   <p style="margin-top:8px">Google AdSense বিজ্ঞাপন অনুমোদনের পর এখানে বিজ্ঞাপন দেখা যেতে পারে।</p>
+#message{font-size:14px;text-align:center;margin-top:12px;color:#d22}
+footer{text-align:center;color:#888;font-size:12px;padding:20px}
+</style></head><body><header>
+ <h2>🎁 Reward Hub BD</h2>
+ <p>Welcome to your rewards platform</p>
+</header><div class="container"> <!-- LOGIN --> <section id="loginBox" class="card">
+  <h3>🔐 Login করুন</h3>
+  <input id="loginEmail" type="email" placeholder="আপনার Email">
+  <input id="loginPassword" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <div class="small">
+   অ্যাকাউন্ট নেই?
+   <a onclick="showRegister()">Register করুন</a>
   </div>
- </div>
-
- <div class="card">
-  <h3 class="heading">👤 My Profile</h3>
-  <div class="profile-icon">👤</div>
-  <p style="text-align:center;font-weight:bold" id="profileName">User</p>
-  <p style="text-align:center;color:#888;font-size:13px;margin-top:8px" id="profileEmail"></p>
-  <button class="btn btn-light" onclick="logout()">Logout</button>
- </div>
-
-</section>
-
-</main>
-
-<footer class="footer">
- © 2026 Reward Hub BD | All Rights Reserved
-</footer>
-
-<script type="module">
-
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- onAuthStateChanged,
- signOut
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import {
- getFirestore,
- doc,
- setDoc,
- getDoc,
- serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
+ </section> <!-- REGISTER --> <section id="registerBox" class="card hidden">
+  <h3>📝 নতুন অ্যাকাউন্ট</h3>
+  <input id="regName" type="text" placeholder="আপনার নাম">
+  <input id="regEmail" type="email" placeholder="আপনার Email">
+  <input id="regPassword" type="password" placeholder="Password (কমপক্ষে ৬ অক্ষর)">
+  <button onclick="register()">Create Account</button>
+  <div class="small">
+   আগে থেকেই অ্যাকাউন্ট আছে?
+   <a onclick="showLogin()">Login করুন</a>
+  </div>
+ </section> <!-- DASHBOARD --> <section id="dashboard" class="hidden">  <div class="hero">
+   <p>স্বাগতম, <span id="userName">User</span> 👋</p>
+   <p style="margin-top:15px">আপনার মোট পয়েন্ট</p>
+   <div class="points"><span id="userPoints">0</span> Points</div>
+  </div>  <div class="card">
+   <h3>🏠 Dashboard</h3>
+   <div class="info">🎯 আপনার Reward Hub BD অ্যাকাউন্ট সক্রিয় আছে।</div>
+   <div class="info">⭐ আপনার পয়েন্ট: <b id="userPoints2">0</b></div>
+   <div class="info">📧 Email: <span id="userEmail"></span></div>
+  </div>  <div class="card">
+   <h3>📢 Advertisement</h3>
+   <div class="adbox">
+    বিজ্ঞাপনের জায়গা<br>
+    AdSense অনুমোদন ও বিজ্ঞাপন চালু হলে এখানে বিজ্ঞাপন দেখা যেতে পারে।
+   </div>
+  </div>  <div class="card">
+   <h3>👤 Profile</h3>
+   <div class="info">নাম: <span id="profileName"></span></div>
+   <div class="info">Email: <span id="profileEmail"></span></div>
+   <button class="logout" onclick="logout()">Logout</button>
+  </div> </section> <div id="message"></div>
+</div><footer>© 2026 Reward Hub BD | All Rights Reserved</footer><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>
+// Firebase Configuration
 const firebaseConfig = {
  apiKey: "AIzaSyBJjcTpdYyWw222O4wLjIEf34VKMeIKAus",
  authDomain: "reward-hub-bd-a81b7.firebaseapp.com",
@@ -238,99 +112,131 @@ const firebaseConfig = {
  appId: "1:436816417329:web:c08a53ac36eada615fbb10"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+firebase.initializeApp(firebaseConfig);
 
-function page(id){
- ["loginPage","registerPage","dashboardPage"].forEach(x=>{
-  document.getElementById(x).classList.add("hidden");
- });
- document.getElementById(id).classList.remove("hidden");
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const loginBox = document.getElementById("loginBox");
+const registerBox = document.getElementById("registerBox");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+
+function showMessage(text,color="#d22"){
+ message.style.color=color;
+ message.textContent=text;
 }
 
-window.showLogin=()=>page("loginPage");
-window.showRegister=()=>page("registerPage");
+function showLogin(){
+ loginBox.classList.remove("hidden");
+ registerBox.classList.add("hidden");
+ dashboard.classList.add("hidden");
+ showMessage("");
+}
 
-window.register=async()=>{
+function showRegister(){
+ loginBox.classList.add("hidden");
+ registerBox.classList.remove("hidden");
+ dashboard.classList.add("hidden");
+ showMessage("");
+}
+
+async function register(){
  const name=document.getElementById("regName").value.trim();
  const email=document.getElementById("regEmail").value.trim();
  const password=document.getElementById("regPassword").value;
- const msg=document.getElementById("registerMsg");
 
- if(!name||!email||password.length<6){
-  msg.innerText="নাম, ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দাও।";
+ if(!name || !email || !password){
+  showMessage("সব তথ্য পূরণ করুন");
+  return;
+ }
+ if(password.length<6){
+  showMessage("Password কমপক্ষে ৬ অক্ষরের হতে হবে");
   return;
  }
 
- msg.innerText="অ্যাকাউন্ট তৈরি হচ্ছে...";
-
  try{
-  const result=await createUserWithEmailAndPassword(auth,email,password);
+  showMessage("অ্যাকাউন্ট তৈরি হচ্ছে...","#2674dc");
 
-  await setDoc(doc(db,"users",result.user.uid),{
+  const result=await auth.createUserWithEmailAndPassword(email,password);
+
+  await db.collection("users").doc(result.user.uid).set({
    name:name,
    email:email,
    points:0,
-   createdAt:serverTimestamp()
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
 
-  msg.innerText="অ্যাকাউন্ট তৈরি হয়েছে!";
+  showMessage("অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে!","#16843b");
  }catch(error){
-  msg.innerText=error.message;
+  showMessage(error.message);
  }
-};
+}
 
-window.login=async()=>{
+async function login(){
  const email=document.getElementById("loginEmail").value.trim();
  const password=document.getElementById("loginPassword").value;
- const msg=document.getElementById("loginMsg");
 
- if(!email||!password){
-  msg.innerText="ইমেইল ও পাসওয়ার্ড দাও।";
+ if(!email || !password){
+  showMessage("Email ও Password লিখুন");
   return;
  }
 
- msg.innerText="Login হচ্ছে...";
-
  try{
-  await signInWithEmailAndPassword(auth,email,password);
+  showMessage("Login হচ্ছে...","#2674dc");
+  await auth.signInWithEmailAndPassword(email,password);
  }catch(error){
-  msg.innerText=error.message;
+  showMessage(error.message);
  }
-};
+}
 
-window.logout=async()=>{
- await signOut(auth);
-};
-
-onAuthStateChanged(auth,async user=>{
- if(!user){
-  page("loginPage");
-  return;
- }
-
- page("dashboardPage");
-
- document.getElementById("profileEmail").innerText=user.email||"";
-
+async function logout(){
  try{
-  const snap=await getDoc(doc(db,"users",user.uid));
+  await auth.signOut();
+  showLogin();
+  showMessage("আপনি Logout করেছেন","#16843b");
+ }catch(error){
+  showMessage(error.message);
+ }
+}
 
-  if(snap.exists()){
-   const data=snap.data();
-   const name=data.name||"User";
-   document.getElementById("welcomeName").innerText=name;
-   document.getElementById("profileName").innerText=name;
-  }else{
-   document.getElementById("welcomeName").innerText="User";
-   document.getElementById("profileName").innerText="User";
+auth.onAuthStateChanged(async user=>{
+ if(user){
+  try{
+   const doc=await db.collection("users").doc(user.uid).get();
+
+   if(!doc.exists){
+    await db.collection("users").doc(user.uid).set({
+     name:user.displayName || "User",
+     email:user.email,
+     points:0,
+     createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+   }
+
+   const updatedDoc=await db.collection("users").doc(user.uid).get();
+   const data=updatedDoc.data() || {};
+
+   loginBox.classList.add("hidden");
+   registerBox.classList.add("hidden");
+   dashboard.classList.remove("hidden");
+
+   document.getElementById("userName").textContent=data.name || "User";
+   document.getElementById("userPoints").textContent=data.points || 0;
+   document.getElementById("userPoints2").textContent=data.points || 0;
+   document.getElementById("userEmail").textContent=user.email || "";
+   document.getElementById("profileName").textContent=data.name || "User";
+   document.getElementById("profileEmail").textContent=user.email || "";
+
+   showMessage("");
+  }catch(error){
+   showMessage("ডেটা লোড হয়নি: "+error.message);
   }
- }catch(error){
-  console.error(error);
+ }else{
+  dashboard.classList.add("hidden");
+  registerBox.classList.add("hidden");
+  loginBox.classList.remove("hidden");
  }
 });
-
-</script>
-</body>
+</script></body>
 </html>
