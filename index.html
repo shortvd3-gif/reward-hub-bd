@@ -1,399 +1,269 @@
-<!DOCTYPE html>
-<html lang="bn">
+<!DOCTYPE html><html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reward Hub BD</title>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
-<style>
+<meta name="theme-color" content="#171936">
+<title>Reward Hub BD</title><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><style>
 :root{
- --primary:#6558ed;
- --dark:#171936;
- --bg:#f5f6fc;
- --text:#20233d;
- --muted:#8589a4;
+ --primary:#7565ff;
+ --secondary:#a855f7;
+ --dark:#10132c;
+ --bg:#f3f3ff;
+ --text:#202344;
+ --muted:#8589a8;
  --white:#fff;
- --green:#16a879;
+ --green:#16b981;
+ --border:#ecebfa;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
  font-family:Arial,sans-serif;
- background:var(--bg);
+ background:linear-gradient(145deg,#f5f3ff,#eef3ff);
  color:var(--text);
- padding-bottom:90px;
+ padding-bottom:100px;
 }
 button,input,select{font:inherit}
 button{border:0;cursor:pointer}
 .hidden{display:none!important}
 header{
- background:var(--dark);
- color:white;
- padding:17px 19px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- position:sticky;
- top:0;
- z-index:10;
+ background:linear-gradient(120deg,#171936,#33256d,#5140a8);
+ color:white;padding:19px 20px;
+ display:flex;justify-content:space-between;
+ align-items:center;position:sticky;top:0;z-index:10;
+ box-shadow:0 8px 25px #28205c30;
 }
-.brand{font-size:19px;font-weight:bold}
-.brand small{display:block;color:#b9bce0;font-size:11px;margin-top:5px}
+.brand{font-size:20px;font-weight:800}
+.brand small{display:block;color:#c9c5ff;font-size:11px;margin-top:5px}
 .container{max-width:850px;margin:auto;padding:17px}
 .card{
- background:white;
- border-radius:20px;
- padding:19px;
- margin-bottom:16px;
- box-shadow:0 5px 25px #25265309;
+ background:rgba(255,255,255,.96);
+ border:1px solid white;border-radius:23px;
+ padding:20px;margin-bottom:17px;
+ box-shadow:0 10px 35px #29245c0c;
 }
-.auth{
- max-width:430px;
- margin:55px auto;
- padding:27px;
-}
-.auth h2{font-size:25px;margin-bottom:8px}
-.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.auth{max-width:430px;margin:55px auto;padding:30px;border-radius:27px}
+.auth h2{font-size:27px;margin-bottom:9px}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
 input,select{
- width:100%;
- padding:14px;
- border:1px solid #e4e5ef;
- border-radius:12px;
- margin:8px 0 14px;
- outline:none;
- background:white;
+ width:100%;padding:15px;border:1px solid #e5e3f5;
+ border-radius:14px;margin:9px 0 16px;
+ outline:none;background:#fafaff;transition:.2s;
 }
-input:focus,select:focus{border-color:var(--primary)}
-label{font-size:13px;font-weight:bold}
+input:focus,select:focus{
+ border-color:var(--primary);
+ box-shadow:0 0 0 4px #7565ff18;background:white;
+}
+label{font-size:13px;font-weight:bold;color:#48466b}
 .btn{
- background:var(--primary);
- color:white;
- padding:14px 18px;
- border-radius:12px;
- font-weight:bold;
+ background:linear-gradient(120deg,var(--primary),var(--secondary));
+ color:white;padding:14px 19px;border-radius:14px;
+ font-weight:bold;box-shadow:0 6px 16px #7565ff35;
+ transition:.2s;
 }
+.btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .full{width:100%;margin-top:7px}
-.link{
- color:var(--primary);
- font-weight:bold;
- background:none;
-}
+.link{color:var(--primary);font-weight:bold;background:none}
 .hero{
- background:linear-gradient(135deg,#6558ed,#318be9);
- color:white;
- padding:25px;
- border-radius:23px;
- margin:15px 0;
- position:relative;
- overflow:hidden;
+ background:linear-gradient(125deg,#5141d9,#7565ff,#a05cf4);
+ color:white;padding:28px 24px;border-radius:27px;
+ margin:18px 0;position:relative;overflow:hidden;
+ box-shadow:0 14px 35px #6954ed40;
+}
+.hero:before{
+ content:"";position:absolute;width:210px;height:210px;
+ border-radius:50%;background:#ffffff13;right:-70px;top:-90px;
 }
 .hero:after{
- content:"";
- position:absolute;
- width:170px;height:170px;
- border-radius:50%;
- background:#ffffff16;
- right:-55px;top:-65px;
+ content:"";position:absolute;width:130px;height:130px;
+ border-radius:50%;background:#ffffff12;right:75px;bottom:-100px;
 }
-.hero-label{font-size:13px;color:#e1e1ff}
-.balance{font-size:37px;font-weight:bold;margin:12px 0}
-.hero-bottom{font-size:12px;color:#e1e1ff}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
- margin:16px 0;
-}
+.hero-label{font-size:14px;color:#eeeaff}
+.balance{font-size:40px;font-weight:800;margin:15px 0;position:relative;z-index:1}
+.hero-bottom{font-size:12px;color:#e4ddff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin:18px 0}
 .stat{
- background:white;
- padding:17px;
- border-radius:17px;
- box-shadow:0 4px 20px #22224408;
+ background:white;padding:18px 15px;border-radius:20px;
+ border:1px solid white;box-shadow:0 7px 24px #30245c0c;
+ transition:.2s;
 }
-.stat-icon{font-size:22px}
-.stat p{font-size:12px;color:var(--muted);margin-top:9px}
-.stat b{display:block;font-size:23px;margin-top:6px;color:var(--primary)}
-.section-title{font-size:18px;margin:12px 0}
+.stat:active{transform:scale(.98)}
+.stat-icon{
+ font-size:25px;background:#f0edff;width:46px;height:46px;
+ display:flex;align-items:center;justify-content:center;border-radius:15px;
+}
+.stat p{font-size:12px;color:var(--muted);margin-top:12px}
+.stat b{display:block;font-size:24px;margin-top:6px;color:var(--primary)}
+.section-title{font-size:19px;margin:17px 2px;font-weight:800}
 .task{
- border:1px solid #eeeef5;
- padding:16px;
- border-radius:15px;
- margin-top:12px;
+ background:linear-gradient(145deg,#fff,#faf9ff);
+ border:1px solid var(--border);padding:18px;
+ border-radius:19px;margin-top:13px;transition:.2s;
 }
-.task h3{font-size:16px;margin-bottom:7px}
-.task p{font-size:13px;color:var(--muted);line-height:1.6}
-.reward{
- color:var(--primary);
- font-weight:bold;
- margin:10px 0;
-}
+.task h3{font-size:16px;margin-bottom:8px}
+.task p{font-size:13px;color:var(--muted);line-height:1.7}
+.reward{color:var(--primary);font-weight:bold;margin:12px 0}
 .badge{
- display:inline-block;
- padding:6px 11px;
- border-radius:20px;
- font-size:11px;
- background:#e8f8f0;
- color:#128657;
+ display:inline-block;padding:7px 12px;border-radius:30px;
+ font-size:11px;background:#e8fbf2;color:#11976a;font-weight:bold;
 }
 .notice{
- background:#fff8e8;
- color:#785b1a;
- padding:14px;
- border-radius:13px;
- font-size:13px;
- line-height:1.8;
- margin:14px 0;
+ background:linear-gradient(120deg,#fff8e9,#fff3d9);
+ color:#79591a;padding:16px;border-radius:16px;
+ font-size:13px;line-height:2;margin:15px 0;border:1px solid #ffedc7;
 }
 .summary{
- background:#f4f3ff;
- padding:15px;
- border-radius:14px;
- font-size:13px;
- line-height:2.1;
- margin:14px 0;
+ background:linear-gradient(120deg,#f1efff,#f5f0ff);
+ padding:17px;border-radius:17px;font-size:13px;
+ line-height:2.2;margin:15px 0;border:1px solid #e9e3ff;
 }
-.summary b{color:var(--primary)}
+.summary b{color:#6854e9}
 .bottom-nav{
- position:fixed;
- bottom:0;
- left:0;
- width:100%;
- background:white;
- display:grid;
- grid-template-columns:repeat(5,1fr);
- padding:10px 4px calc(10px + env(safe-area-inset-bottom));
- box-shadow:0 -4px 25px #22224412;
- z-index:20;
+ position:fixed;bottom:0;left:0;width:100%;
+ background:rgba(255,255,255,.96);backdrop-filter:blur(15px);
+ display:grid;grid-template-columns:repeat(5,1fr);
+ padding:11px 4px calc(11px + env(safe-area-inset-bottom));
+ box-shadow:0 -8px 30px #29245c12;
+ border-radius:22px 22px 0 0;z-index:20;
 }
 .bottom-nav button{
- background:none;
- color:#9295aa;
- font-size:11px;
- font-weight:bold;
- padding:6px 2px;
+ background:none;color:#999bb3;font-size:11px;
+ font-weight:bold;padding:7px 2px;transition:.2s;
 }
-.bottom-nav button span{
- display:block;
- font-size:21px;
- margin-bottom:4px;
+.bottom-nav button span{display:block;font-size:22px;margin-bottom:5px}
+.bottom-nav button.active{
+ color:var(--primary);background:#f0edff;border-radius:14px;
 }
-.bottom-nav button.active{color:var(--primary)}
-.page{animation:fade .2s ease}
+.page{animation:fade .25s ease}
 @keyframes fade{
- from{opacity:0;transform:translateY(5px)}
+ from{opacity:0;transform:translateY(8px)}
  to{opacity:1;transform:translateY(0)}
 }
 .message{
- padding:12px;
- border-radius:12px;
- margin:12px 0;
- font-size:13px;
- line-height:1.6;
- background:#fff0f0;
- color:#bd3030;
- overflow-wrap:anywhere;
+ padding:13px;border-radius:13px;margin:13px 0;
+ font-size:13px;line-height:1.7;background:#fff0f0;
+ color:#bd3030;overflow-wrap:anywhere;
 }
 .message.success{background:#e9f9f0;color:#168052}
 table{width:100%;border-collapse:collapse;font-size:12px}
-td,th{padding:12px 6px;border-bottom:1px solid #eee;text-align:left}
+td,th{padding:13px 7px;border-bottom:1px solid #eee;text-align:left}
+th{color:var(--primary);background:#f7f5ff}
 footer{text-align:center;padding:25px;color:#999;font-size:11px}
 @media(min-width:650px){
  .grid{grid-template-columns:repeat(4,1fr)}
- .bottom-nav{max-width:850px;left:50%;transform:translateX(-50%);border-radius:18px 18px 0 0}
+ .bottom-nav{max-width:650px;left:50%;transform:translateX(-50%);border-radius:22px 22px 0 0}
 }
-</style>
-</head>
-
-<body>
-
-<header>
- <div class="brand">
-  💎 Reward Hub BD
+@media(max-width:380px){
+ .balance{font-size:33px}
+ .container{padding:12px}
+ .card{padding:16px}
+}
+</style></head><body><header>
+ <div class="brand">💎 Reward Hub BD
   <small>Earn Rewards • Complete Tasks</small>
  </div>
  <button id="logoutTop" class="btn hidden" onclick="logout()">Logout</button>
-</header>
-
-<div class="container">
-
-<!-- LOGIN -->
-<section id="loginBox" class="card auth">
+</header><div class="container"><section id="loginBox" class="card auth">
  <div style="font-size:42px;margin-bottom:15px">💎</div>
  <h2>Welcome Back!</h2>
  <p class="muted">আপনার Reward Hub অ্যাকাউন্টে প্রবেশ করুন।</p>
-
  <div id="loginMessage"></div>
-
  <label>Email Address</label>
  <input id="loginEmail" type="email" placeholder="আপনার Email">
-
  <label>Password</label>
  <input id="loginPassword" type="password" placeholder="আপনার Password">
-
  <button class="btn full" id="loginButton" onclick="login()">Login করুন →</button>
-
  <p class="muted" style="text-align:center;margin-top:20px">
  নতুন অ্যাকাউন্ট নেই?
  <button class="link" onclick="showRegister()">Register করুন</button>
  </p>
-</section>
-
-<!-- REGISTER -->
-<section id="registerBox" class="card auth hidden">
+</section><section id="registerBox" class="card auth hidden">
  <div style="font-size:42px;margin-bottom:15px">✨</div>
  <h2>Create Account</h2>
  <p class="muted">নতুন Reward Hub অ্যাকাউন্ট তৈরি করুন।</p>
-
  <div id="registerMessage"></div>
-
  <label>আপনার নাম</label>
  <input id="regName" placeholder="আপনার নাম">
-
  <label>Email Address</label>
  <input id="regEmail" type="email" placeholder="আপনার Email">
-
  <label>Password</label>
  <input id="regPassword" type="password" placeholder="কমপক্ষে ৬ অক্ষর">
-
  <button class="btn full" id="registerButton" onclick="register()">Create Account →</button>
-
  <p class="muted" style="text-align:center;margin-top:20px">
  আগে অ্যাকাউন্ট আছে?
  <button class="link" onclick="showLogin()">Login করুন</button>
  </p>
-</section>
-
-<!-- LOADING / ERROR -->
-<section id="loadingBox" class="card hidden" style="text-align:center;padding:45px 20px">
+</section><section id="loadingBox" class="card hidden" style="text-align:center;padding:45px 20px">
  <h2 id="loadingTitle">অপেক্ষা করুন...</h2>
  <p class="muted" id="loadingText" style="margin-top:12px">আপনার অ্যাকাউন্ট লোড হচ্ছে।</p>
  <div id="loadingError"></div>
  <button id="retryButton" class="btn hidden" style="margin-top:18px" onclick="retryDashboard()">আবার চেষ্টা করুন</button>
  <button id="loadingLogout" class="btn hidden" style="margin-top:18px" onclick="logout()">Logout</button>
-</section>
-
-<!-- MAIN APP -->
-<section id="app" class="hidden">
-
- <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 3px">
+</section><section id="app" class="hidden"> <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 3px">
   <div>
    <h2 id="welcome">স্বাগতম 👋</h2>
    <p class="muted">আপনার Reward Dashboard</p>
   </div>
   <span class="badge">● Active</span>
- </div>
-
- <div class="hero">
+ </div> <div class="hero">
   <p class="hero-label">আপনার মোট পয়েন্ট</p>
   <div class="balance"><span id="points">0</span> ⭐</div>
   <p class="hero-bottom">Reward Hub BD Member Account</p>
- </div>
-
- <div class="grid">
-  <div class="stat">
-   <div class="stat-icon">💎</div>
-   <p>Available Points</p>
-   <b id="statPoints">0</b>
-  </div>
-  <div class="stat">
-   <div class="stat-icon">🎯</div>
-   <p>Available Tasks</p>
-   <b id="statTasks">0</b>
-  </div>
-  <div class="stat">
-   <div class="stat-icon">⏳</div>
-   <p>Pending Withdraw</p>
-   <b id="statPending">0</b>
-  </div>
-  <div class="stat">
-   <div class="stat-icon">💰</div>
-   <p>প্রতি ১০০ Points</p>
-   <b>৳১</b>
-  </div>
- </div>
-
- <!-- HOME -->
- <div id="homePage" class="page">
+ </div> <div class="grid">
+  <div class="stat"><div class="stat-icon">💎</div><p>Available Points</p><b id="statPoints">0</b></div>
+  <div class="stat"><div class="stat-icon">🎯</div><p>Available Tasks</p><b id="statTasks">0</b></div>
+  <div class="stat"><div class="stat-icon">⏳</div><p>Pending Withdraw</p><b id="statPending">0</b></div>
+  <div class="stat"><div class="stat-icon">💰</div><p>প্রতি ১০০ Points</p><b>৳১</b></div>
+ </div> <div id="homePage" class="page">
   <h3 class="section-title">🏠 আপনার Dashboard</h3>
   <div class="card">
    <h3>🎉 Welcome to Reward Hub BD</h3>
-   <p class="muted" style="margin-top:10px">
-    আমাদের Task সম্পন্ন করে পয়েন্ট সংগ্রহ করুন। আপনার আবেদন ও পয়েন্টের হিসাব এখানে দেখতে পারবেন।
-   </p>
+   <p class="muted" style="margin-top:10px">আমাদের Task সম্পন্ন করে পয়েন্ট সংগ্রহ করুন। আপনার আবেদন ও পয়েন্টের হিসাব এখানে দেখতে পারবেন।</p>
   </div>
   <div class="card">
    <h3>📢 Advertisement</h3>
-   <div style="background:#f3f4f8;border-radius:14px;padding:35px 10px;text-align:center;color:#999;margin-top:13px">
-    Advertisement Space
-   </div>
+   <div style="background:#f3f4f8;border-radius:14px;padding:35px 10px;text-align:center;color:#999;margin-top:13px">Advertisement Space</div>
   </div>
- </div>
-
- <!-- TASKS -->
- <div id="tasksPage" class="page hidden">
+ </div> <div id="tasksPage" class="page hidden">
   <h3 class="section-title">🎯 Available Tasks</h3>
   <div class="card">
    <p class="muted">কাজ সম্পন্ন করে আবেদন পাঠান। Admin যাচাই করার পর পয়েন্ট যোগ হবে।</p>
    <div id="taskList">Task লোড হচ্ছে...</div>
   </div>
- </div>
-
- <!-- WITHDRAW -->
- <div id="withdrawPage" class="page hidden">
+ </div> <div id="withdrawPage" class="page hidden">
   <h3 class="section-title">💰 Withdraw</h3>
   <div class="card">
    <h3>Withdraw Request</h3>
    <p class="muted" style="margin-top:7px">আপনার Points অনুযায়ী টাকা তোলার আবেদন করুন।</p>
-
    <div class="notice">
     সর্বনিম্ন Withdraw: <b>৫,০০০ Points = ৳৫০</b><br>
     Conversion Rate: <b>১০০ Points = ৳১</b><br>
     আপনার Available Points অনুযায়ী সর্বোচ্চ আবেদন করতে পারবেন।
    </div>
-
    <div class="summary">
     মোট Points: <b id="withdrawBalance">0</b><br>
     Pending Points: <b id="pendingPoints">0</b><br>
     Available Points: <b id="availablePoints">0</b><br>
     সর্বোচ্চ টাকা: <b id="maximumAmount">৳০</b>
    </div>
-
    <label>পেমেন্ট মাধ্যম</label>
    <select id="method">
     <option value="bKash">bKash</option>
     <option value="Nagad">Nagad</option>
     <option value="Rocket">Rocket</option>
    </select>
-
    <label>মোবাইল নম্বর</label>
    <input id="paymentNumber" type="tel" placeholder="01XXXXXXXXX">
-
    <label>কত Points Withdraw করবেন?</label>
    <input id="withdrawPoints" type="number" min="5000" step="100" placeholder="সর্বনিম্ন 5000">
-
-   <div class="summary">
-    আপনি পাবেন: <b id="calculatedAmount">৳০</b>
-   </div>
-
+   <div class="summary">আপনি পাবেন: <b id="calculatedAmount">৳০</b></div>
    <button class="btn full" id="withdrawButton" onclick="requestWithdraw()">Submit Withdraw Request</button>
    <p class="muted" style="margin-top:12px">আবেদন Admin যাচাই না করা পর্যন্ত Pending থাকবে।</p>
   </div>
- </div>
-
- <!-- HISTORY -->
- <div id="historyPage" class="page hidden">
+ </div> <div id="historyPage" class="page hidden">
   <h3 class="section-title">📜 Transaction History</h3>
-  <div class="card">
-   <div id="historyList">History লোড হচ্ছে...</div>
-  </div>
- </div>
-
- <!-- PROFILE -->
- <div id="profilePage" class="page hidden">
+  <div class="card"><div id="historyList">History লোড হচ্ছে...</div></div>
+ </div> <div id="profilePage" class="page hidden">
   <h3 class="section-title">👤 My Profile</h3>
   <div class="card">
    <div class="task">Name: <b id="profileName"></b></div>
@@ -401,22 +271,14 @@ footer{text-align:center;padding:25px;color:#999;font-size:11px}
    <div class="task">User ID:<br><small id="profileUid"></small></div>
    <button class="btn full" onclick="logout()">Logout</button>
   </div>
- </div>
-
-</section>
-</div>
-
-<nav id="bottomNav" class="bottom-nav hidden">
+ </div></section>
+</div><nav id="bottomNav" class="bottom-nav hidden">
  <button class="active" onclick="page('home',this)"><span>🏠</span>Home</button>
  <button onclick="page('tasks',this)"><span>🎯</span>Tasks</button>
  <button onclick="page('withdraw',this)"><span>💰</span>Withdraw</button>
  <button onclick="page('history',this)"><span>📜</span>History</button>
  <button onclick="page('profile',this)"><span>👤</span>Profile</button>
-</nav>
-
-<footer>© 2026 Reward Hub BD • All Rights Reserved</footer>
-
-<script>
+</nav><footer>© 2026 Reward Hub BD • All Rights Reserved</footer><script>
 const firebaseConfig = {
  apiKey: "AIzaSyBJjcTpdYyWw222O4wLjIEf34VKMeIKAus",
  authDomain: "reward-hub-bd-a81b7.firebaseapp.com",
@@ -427,29 +289,25 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const db=firebase.firestore();
 
-const auth = firebase.auth();
-const db = firebase.firestore();
+const MIN_POINTS=5000;
+const POINTS_PER_TAKA=100;
 
-const MIN_POINTS = 5000;
-const POINTS_PER_TAKA = 100;
+let currentUser=null;
+let currentPoints=0;
+let pendingWithdrawPoints=0;
+let dashboardBusy=false;
 
-let currentUser = null;
-let currentPoints = 0;
-let pendingWithdrawPoints = 0;
-let dashboardBusy = false;
-
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
 function message(id,text,success=false){
  const el=$(id);
  el.className="message"+(success?" success":"");
  el.textContent=text;
 }
-
-function clearMessage(id){
- $(id).innerHTML="";
-}
+function clearMessage(id){$(id).innerHTML=""}
 
 function showLogin(){
  $("loginBox").classList.remove("hidden");
@@ -459,7 +317,6 @@ function showLogin(){
  $("bottomNav").classList.add("hidden");
  $("logoutTop").classList.add("hidden");
 }
-
 function showRegister(){
  $("loginBox").classList.add("hidden");
  $("registerBox").classList.remove("hidden");
@@ -467,7 +324,6 @@ function showRegister(){
  $("app").classList.add("hidden");
  clearMessage("registerMessage");
 }
-
 function showLoading(title,text){
  $("loginBox").classList.add("hidden");
  $("registerBox").classList.add("hidden");
@@ -485,14 +341,10 @@ function showLoading(title,text){
 async function login(){
  const email=$("loginEmail").value.trim();
  const password=$("loginPassword").value;
-
- if(!email||!password){
-  return message("loginMessage","Email ও Password লিখুন");
- }
+ if(!email||!password)return message("loginMessage","Email ও Password লিখুন");
 
  $("loginButton").disabled=true;
  $("loginButton").textContent="Login হচ্ছে...";
-
  try{
   await auth.signInWithEmailAndPassword(email,password);
  }catch(e){
@@ -507,27 +359,17 @@ async function register(){
  const name=$("regName").value.trim();
  const email=$("regEmail").value.trim();
  const password=$("regPassword").value;
-
- if(!name||!email||!password){
-  return message("registerMessage","সব তথ্য পূরণ করুন");
- }
- if(password.length<6){
-  return message("registerMessage","Password কমপক্ষে ৬ অক্ষরের হতে হবে");
- }
+ if(!name||!email||!password)return message("registerMessage","সব তথ্য পূরণ করুন");
+ if(password.length<6)return message("registerMessage","Password কমপক্ষে ৬ অক্ষরের হতে হবে");
 
  $("registerButton").disabled=true;
  $("registerButton").textContent="Account তৈরি হচ্ছে...";
-
  try{
   const result=await auth.createUserWithEmailAndPassword(email,password);
-
   await db.collection("users").doc(result.user.uid).set({
-   name:name,
-   email:email,
-   points:0,
+   name:name,email:email,points:0,
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-
  }catch(e){
   message("registerMessage",friendlyError(e));
  }finally{
@@ -545,12 +387,11 @@ function friendlyError(e){
  if(code.includes("auth/invalid-email"))return "সঠিক Email Address দিন।";
  if(code.includes("auth/email-already-in-use"))return "এই Email দিয়ে আগে Account খোলা হয়েছে।";
  if(code.includes("auth/weak-password"))return "আরও শক্তিশালী Password দিন।";
+ if(code.includes("auth/network-request-failed"))return "ইন্টারনেট বা Firebase সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
  return e.message||"সমস্যা হয়েছে। আবার চেষ্টা করুন।";
 }
 
-function logout(){
- auth.signOut().catch(e=>alert(e.message));
-}
+function logout(){auth.signOut().catch(e=>alert(e.message))}
 
 function showDashboardError(e){
  $("loadingTitle").textContent="Dashboard লোড হয়নি";
@@ -565,14 +406,13 @@ function showDashboardError(e){
 }
 
 async function retryDashboard(){
- if(currentUser) await loadDashboard(currentUser);
+ if(currentUser)await loadDashboard(currentUser);
 }
 
 async function loadDashboard(user){
  if(dashboardBusy)return;
  dashboardBusy=true;
  currentUser=user;
-
  showLoading("অপেক্ষা করুন...","আপনার Account তথ্য লোড হচ্ছে।");
 
  try{
@@ -588,7 +428,6 @@ async function loadDashboard(user){
    });
    snap=await ref.get();
   }
-
   if(!snap.exists)throw new Error("Users Collection-এ আপনার Profile পাওয়া যায়নি।");
 
   const data=snap.data()||{};
@@ -597,7 +436,6 @@ async function loadDashboard(user){
   $("welcome").textContent="স্বাগতম, "+(data.name||"User")+" 👋";
   $("points").textContent=currentPoints.toLocaleString("en-US");
   $("statPoints").textContent=currentPoints.toLocaleString("en-US");
-
   $("profileName").textContent=data.name||"User";
   $("profileEmail").textContent=user.email||"";
   $("profileUid").textContent=user.uid;
@@ -610,7 +448,6 @@ async function loadDashboard(user){
   $("logoutTop").classList.remove("hidden");
 
   await loadWithdrawCount();
-
  }catch(e){
   showDashboardError(e);
  }finally{
@@ -621,10 +458,8 @@ async function loadDashboard(user){
 function page(name,btn){
  document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
  $(name+"Page").classList.remove("hidden");
-
  document.querySelectorAll(".bottom-nav button").forEach(x=>x.classList.remove("active"));
  if(btn)btn.classList.add("active");
-
  if(name==="tasks")loadTasks();
  if(name==="history")loadHistory();
  if(name==="withdraw")loadWithdrawInfo();
@@ -632,42 +467,32 @@ function page(name,btn){
 
 async function loadTasks(){
  $("taskList").textContent="Task লোড হচ্ছে...";
-
  try{
   const snap=await db.collection("tasks").where("active","==",true).get();
   $("statTasks").textContent=snap.size;
-
   if(snap.empty){
    $("taskList").textContent="এখন কোনো Task নেই।";
    return;
   }
-
   $("taskList").innerHTML="";
-
   snap.forEach(doc=>{
    const t=doc.data();
    const div=document.createElement("div");
    div.className="task";
-
    const title=document.createElement("h3");
    title.textContent=t.title||"Task";
-
    const desc=document.createElement("p");
    desc.textContent=t.description||"";
-
    const reward=document.createElement("div");
    reward.className="reward";
    reward.textContent="⭐ "+(Number(t.points)||0)+" Points";
-
    const btn=document.createElement("button");
    btn.className="btn full";
    btn.textContent="কাজ সম্পন্ন করেছি";
    btn.onclick=()=>submitTask(doc.id,t.title||"Task");
-
    div.append(title,desc,reward,btn);
    $("taskList").appendChild(div);
   });
-
  }catch(e){
   $("taskList").textContent="Task লোড হয়নি: "+friendlyError(e);
  }
@@ -678,22 +503,15 @@ async function submitTask(id,title){
   const old=await db.collection("taskRequests")
    .where("uid","==",currentUser.uid)
    .where("taskId","==",id).get();
-
   if(!old.empty)return alert("এই Task-এর আবেদন আগে পাঠানো হয়েছে।");
 
   await db.collection("taskRequests").add({
-   uid:currentUser.uid,
-   taskId:id,
-   taskTitle:title,
+   uid:currentUser.uid,taskId:id,taskTitle:title,
    status:"pending",
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-
   alert("Task আবেদন পাঠানো হয়েছে। Admin যাচাই করবেন।");
-
- }catch(e){
-  alert(friendlyError(e));
- }
+ }catch(e){alert(friendlyError(e))}
 }
 
 async function loadWithdrawInfo(){
@@ -712,27 +530,20 @@ async function loadWithdrawInfo(){
   });
 
   const available=Math.max(0,currentPoints-pendingWithdrawPoints);
-
   $("withdrawBalance").textContent=currentPoints;
   $("pendingPoints").textContent=pendingWithdrawPoints;
   $("availablePoints").textContent=available;
   $("maximumAmount").textContent="৳"+Math.floor(available/100);
-
   $("withdrawPoints").max=Math.floor(available/100)*100;
-
   updateWithdrawCalculation();
   await loadWithdrawCount();
-
- }catch(e){
-  alert("Withdraw তথ্য লোড হয়নি: "+friendlyError(e));
- }
+ }catch(e){alert("Withdraw তথ্য লোড হয়নি: "+friendlyError(e))}
 }
 
 function updateWithdrawCalculation(){
  const p=Number($("withdrawPoints").value)||0;
  $("calculatedAmount").textContent="৳"+(p/100);
 }
-
 $("withdrawPoints").addEventListener("input",updateWithdrawCalculation);
 
 async function requestWithdraw(){
@@ -743,25 +554,17 @@ async function requestWithdraw(){
  const number=$("paymentNumber").value.trim();
  const requestedPoints=Number($("withdrawPoints").value);
 
- if(!/^01[0-9]{9}$/.test(number)){
-  return alert("সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।");
- }
- if(!Number.isInteger(requestedPoints)||requestedPoints<MIN_POINTS){
-  return alert("সর্বনিম্ন ৫,০০০ Points Withdraw করতে হবে।");
- }
- if(requestedPoints%100!==0){
-  return alert("Points অবশ্যই ১০০-এর গুণিতক হতে হবে।");
- }
+ if(!/^01[0-9]{9}$/.test(number))return alert("সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।");
+ if(!Number.isInteger(requestedPoints)||requestedPoints<MIN_POINTS)return alert("সর্বনিম্ন ৫,০০০ Points Withdraw করতে হবে।");
+ if(requestedPoints%100!==0)return alert("Points অবশ্যই ১০০-এর গুণিতক হতে হবে।");
 
  button.disabled=true;
  button.textContent="Request পাঠানো হচ্ছে...";
-
  try{
   const userSnap=await db.collection("users").doc(currentUser.uid).get();
   if(!userSnap.exists)throw new Error("User Account পাওয়া যায়নি।");
 
   const latestBalance=Number(userSnap.data().points||0);
-
   const pendingSnap=await db.collection("withdrawals")
    .where("uid","==",currentUser.uid)
    .where("status","==","pending").get();
@@ -773,9 +576,7 @@ async function requestWithdraw(){
   });
 
   const available=Math.max(0,latestBalance-pending);
-  if(requestedPoints>available){
-   throw new Error("আপনার Available Points যথেষ্ট নয়।");
-  }
+  if(requestedPoints>available)throw new Error("আপনার Available Points যথেষ্ট নয়।");
 
   await db.collection("withdrawals").add({
    uid:currentUser.uid,
@@ -792,7 +593,6 @@ async function requestWithdraw(){
   $("paymentNumber").value="";
   $("withdrawPoints").value="";
   await loadWithdrawInfo();
-
  }catch(e){
   alert("আবেদন পাঠানো যায়নি: "+friendlyError(e));
  }finally{
@@ -807,14 +607,11 @@ async function loadWithdrawCount(){
    .where("uid","==",currentUser.uid)
    .where("status","==","pending").get();
   $("statPending").textContent=s.size;
- }catch(e){
-  $("statPending").textContent="—";
- }
+ }catch(e){$("statPending").textContent="—"}
 }
 
 async function loadHistory(){
  $("historyList").textContent="History লোড হচ্ছে...";
-
  try{
   const [a,b]=await Promise.all([
    db.collection("withdrawals").where("uid","==",currentUser.uid).get(),
@@ -838,7 +635,6 @@ async function loadHistory(){
 
   const table=document.createElement("table");
   const head=document.createElement("tr");
-
   ["Type","Details","Status"].forEach(v=>{
    const th=document.createElement("th");
    th.textContent=v;
@@ -851,7 +647,6 @@ async function loadHistory(){
    const details=r.type==="Withdraw"
     ? Number(r.data.pointsRequested||r.data.amount*100)+" Points / ৳"+r.data.amount
     : (r.data.taskTitle||"Task");
-
    [r.type,details,r.data.status||"Pending"].forEach(v=>{
     const td=document.createElement("td");
     td.textContent=v;
@@ -859,10 +654,8 @@ async function loadHistory(){
    });
    table.appendChild(tr);
   });
-
   $("historyList").innerHTML="";
   $("historyList").appendChild(table);
-
  }catch(e){
   $("historyList").textContent="History লোড হয়নি: "+friendlyError(e);
  }
@@ -878,7 +671,5 @@ auth.onAuthStateChanged(user=>{
   showLogin();
  }
 });
-</script>
-
-</body>
+</script></body>
 </html>
