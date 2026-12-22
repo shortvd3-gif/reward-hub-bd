@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reward Hub BD - Admin Panel</title>
+<title>Reward Hub BD Admin</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#071127;color:#fff;font-family:Arial,sans-serif}
@@ -58,7 +59,7 @@ textarea{min-height:85px;resize:vertical}
 #loginBox h2{text-align:center;color:#00df91}
 #loginBox button{width:100%;margin-top:10px}
 #dashboard{display:none}
-#message,#pointMessage{color:#ffd52e;font-size:14px;margin-top:12px}
+#message,#pointMessage,#taskMessage{color:#ffd52e;font-size:14px;margin-top:12px}
 .user-info{background:#071127;padding:15px;border:1px solid #34517e;border-radius:12px;margin:15px 0;line-height:1.8;overflow-wrap:anywhere}
 .point-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .footer{color:#9eafd2;text-align:center;padding:15px;font-size:13px}
@@ -76,6 +77,7 @@ textarea{min-height:85px;resize:vertical}
 }
 </style>
 </head>
+
 <body>
 
 <div id="loginBox">
@@ -89,6 +91,7 @@ textarea{min-height:85px;resize:vertical}
 
 <div id="dashboard">
 <div class="layout">
+
 <aside class="sidebar">
 <div class="brand">
 <div class="logo">🎁</div>
@@ -97,20 +100,21 @@ textarea{min-height:85px;resize:vertical}
 </div>
 
 <div class="nav">
-<button class="active" onclick="showSection('home',this)"><span>🏠</span> Dashboard</button>
-<button onclick="showSection('users',this)"><span>👥</span> All Users</button>
-<button onclick="showSection('tasks',this)"><span>📝</span> Manage Tasks</button>
-<button onclick="showSection('taskRequests',this)"><span>📋</span> Task Requests</button>
-<button onclick="showSection('withdraw',this)"><span>💳</span> Withdraw</button>
-<button onclick="showSection('points',this)"><span>🪙</span> Points</button>
-<button onclick="showSection('settings',this)"><span>⚙️</span> Settings</button>
-<button id="logoutBtn"><span>🚪</span> Logout</button>
+<button class="active" onclick="showSection('home',this)">🏠 Dashboard</button>
+<button onclick="showSection('users',this)">👥 All Users</button>
+<button onclick="showSection('tasks',this)">📝 Manage Tasks</button>
+<button onclick="showSection('taskRequests',this)">📋 Task Requests</button>
+<button onclick="showSection('withdraw',this)">💳 Withdraw</button>
+<button onclick="showSection('points',this)">🪙 Points</button>
+<button onclick="showSection('settings',this)">⚙️ Settings</button>
+<button id="logoutBtn">🚪 Logout</button>
 </div>
 
 <div class="sidebar-note"><div>🏆</div>Grow Together<br>Earn More!</div>
 </aside>
 
 <main class="main">
+
 <header class="topbar">
 <div class="top-title">
 <h2>🛡️ Admin Panel</h2>
@@ -172,7 +176,7 @@ textarea{min-height:85px;resize:vertical}
 <section id="withdraw" style="display:none">
 <div class="panel">
 <div class="panel-title"><h3>💳 Withdraw Requests</h3><button class="btn" onclick="loadData()">Refresh</button></div>
-<p style="color:#ffd52e">মনে রাখবে: Approve করার আগে ব্যবহারকারীকে টাকা পাঠাতে হবে।</p>
+<p style="color:#ffd52e">Approve করার আগে ব্যবহারকারীকে টাকা পাঠাতে হবে।</p>
 <div class="table-wrap"><table>
 <thead><tr><th>User UID</th><th>Amount (৳)</th><th>Method</th><th>Number</th><th>Status</th><th>Action</th></tr></thead>
 <tbody id="withdrawTable"></tbody>
@@ -212,7 +216,7 @@ textarea{min-height:85px;resize:vertical}
 <h3>⚙️ Settings</h3>
 <p>Reward Hub BD</p>
 <p>Conversion Rate: 100 Points = ৳1</p>
-<p>Admin Panel Version: 3.0</p>
+<p>Admin Panel Version: 3.1</p>
 </div>
 </section>
 
@@ -222,290 +226,347 @@ textarea{min-height:85px;resize:vertical}
 </div>
 
 <script type="module">
+
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
 import {
- getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged
+getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
 import {
- getFirestore,collection,getDocs,getDoc,updateDoc,doc,
- addDoc,serverTimestamp,runTransaction
+getFirestore,collection,getDocs,getDoc,updateDoc,doc,
+addDoc,serverTimestamp,runTransaction
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-const firebaseConfig={
- apiKey:"AIzaSyBJjcTpdYyWw222O4WLjIEf34VKMeIKAus",
- authDomain:"reward-hub-bd-a81b7.firebaseapp.com",
- projectId:"reward-hub-bd-a81b7",
- storageBucket:"reward-hub-bd-a81b7.firebasestorage.app",
- messagingSenderId:"436816417329",
- appId:"1:436816417329:web:c08a53ac36eada615fbb10"
+/* CORRECT FIREBASE CONFIG */
+
+const firebaseConfig = {
+apiKey: "AIzaSyBJjcTpdYyW222O4wLjIEf34VKMeIKAus",
+authDomain: "reward-hub-bd-a81b7.firebaseapp.com",
+projectId: "reward-hub-bd-a81b7",
+storageBucket: "reward-hub-bd-a81b7.firebasestorage.app",
+messagingSenderId: "436816417329",
+appId: "1:436816417329:web:c08a53ac36eada615fbb10"
 };
 
 const ADMIN_UID="yVatXstAqibzFKCPrPNIzdhz9TS2";
+
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 const $=id=>document.getElementById(id);
 
 function safe(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
- }[c]));
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+}[c]));
 }
 
+/* LOGIN */
+
 $("loginBtn").onclick=async()=>{
- try{
-  $("message").textContent="Login হচ্ছে...";
-  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
- }catch(e){$("message").textContent=e.message;}
+try{
+$("message").textContent="Login হচ্ছে...";
+await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+}catch(e){$("message").textContent=e.message;}
 };
+
 $("logoutBtn").onclick=()=>signOut(auth);
 
 onAuthStateChanged(auth,async user=>{
- if(user&&user.uid===ADMIN_UID){
-  $("loginBox").style.display="none";
-  $("dashboard").style.display="block";
-  await loadData();
- }else{
-  $("loginBox").style.display="block";
-  $("dashboard").style.display="none";
-  if(user) await signOut(auth);
- }
+if(user&&user.uid===ADMIN_UID){
+$("loginBox").style.display="none";
+$("dashboard").style.display="block";
+await loadData();
+}else{
+$("loginBox").style.display="block";
+$("dashboard").style.display="none";
+if(user)await signOut(auth);
+}
 });
 
 window.showSection=(id,button)=>{
- document.querySelectorAll("main section").forEach(s=>s.style.display="none");
- $(id).style.display="block";
- document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
+document.querySelectorAll("main section").forEach(s=>s.style.display="none");
+$(id).style.display="block";
+document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
 };
 
 function badge(status){
- const cls=status==="approved"?"approved":status==="rejected"?"rejected":"pending";
- return `<span class="badge ${cls}">${safe(status)}</span>`;
+const cls=status==="approved"?"approved":status==="rejected"?"rejected":"pending";
+return `<span class="badge ${cls}">${safe(status)}</span>`;
 }
 
+/* LOAD DATA */
+
 window.loadData=async()=>{
- try{
-  const [users,withdrawals,tasks,requests]=await Promise.all([
-   getDocs(collection(db,"users")),
-   getDocs(collection(db,"withdrawals")),
-   getDocs(collection(db,"tasks")),
-   getDocs(collection(db,"taskRequests"))
-  ]);
+try{
+const [users,withdrawals,tasks,requests]=await Promise.all([
+getDocs(collection(db,"users")),
+getDocs(collection(db,"withdrawals")),
+getDocs(collection(db,"tasks")),
+getDocs(collection(db,"taskRequests"))
+]);
 
-  let total=0,userHTML="",withdrawHTML="",taskHTML="",requestHTML="";
+let total=0,userHTML="",withdrawHTML="",taskHTML="",requestHTML="";
 
-  users.forEach(item=>{
-   const d=item.data();
-   const p=Number(d.points??0);
-   total+=Number.isFinite(p)?p:0;
-   userHTML+=`<tr>
-   <td>${safe(item.id)}</td><td>${safe(d.name??"N/A")}</td>
-   <td>${safe(d.email??"N/A")}</td><td>${Number.isFinite(p)?p:0}</td>
-   </tr>`;
-  });
+users.forEach(item=>{
+const d=item.data();
+const p=Number(d.points??0);
+total+=Number.isFinite(p)?p:0;
+userHTML+=`<tr><td>${safe(item.id)}</td><td>${safe(d.name)}</td><td>${safe(d.email)}</td><td>${p}</td></tr>`;
+});
 
-  withdrawals.forEach(item=>{
-   const d=item.data(),s=d.status??"pending";
-   let action="";
-   if(s==="pending"){
-    action=`<button class="btn green-btn" onclick="changeWithdraw('${safe(item.id)}','approved')">Approve</button>
-    <button class="btn red-btn" onclick="changeWithdraw('${safe(item.id)}','rejected')">Reject</button>`;
-   }
-   withdrawHTML+=`<tr>
-   <td>${safe(d.uid)}</td><td>${safe(d.amount)}</td>
-   <td>${safe(d.method)}</td><td>${safe(d.number)}</td>
-   <td>${badge(s)}</td><td>${action}</td></tr>`;
-  });
+withdrawals.forEach(item=>{
+const d=item.data(),s=d.status??"pending";
+let action="";
+if(s==="pending"){
+action=`<button class="btn green-btn" onclick="changeWithdraw('${safe(item.id)}','approved')">Approve</button>
+<button class="btn red-btn" onclick="changeWithdraw('${safe(item.id)}','rejected')">Reject</button>`;
+}
+withdrawHTML+=`<tr><td>${safe(d.uid)}</td><td>${safe(d.amount)}</td><td>${safe(d.method)}</td><td>${safe(d.number)}</td><td>${badge(s)}</td><td>${action}</td></tr>`;
+});
 
-  tasks.forEach(item=>{
-   const d=item.data(),active=d.active===true;
-   taskHTML+=`<tr>
-   <td>${safe(d.title)}</td><td>${safe(d.points)}</td>
-   <td>${active?"Active":"Inactive"}</td>
-   <td><button class="btn ${active?"red-btn":"green-btn"}"
-   onclick="toggleTask('${safe(item.id)}',${!active})">
-   ${active?"Disable":"Enable"}</button></td></tr>`;
-  });
+tasks.forEach(item=>{
+const d=item.data(),active=d.active===true;
+taskHTML+=`<tr><td>${safe(d.title)}</td><td>${safe(d.points)}</td><td>${active?"Active":"Inactive"}</td><td>
+<button class="btn ${active?"red-btn":"green-btn"}" onclick="toggleTask('${safe(item.id)}',${!active})">${active?"Disable":"Enable"}</button></td></tr>`;
+});
 
-  requests.forEach(item=>{
-   const d=item.data(),s=d.status??"pending";
-   let action="";
-   if(s==="pending"){
-    action=`<button class="btn green-btn" onclick="reviewTask('${safe(item.id)}','approved')">Approve</button>
-    <button class="btn red-btn" onclick="reviewTask('${safe(item.id)}','rejected')">Reject</button>`;
-   }
-   requestHTML+=`<tr>
-   <td>${safe(d.uid)}</td><td>${safe(d.taskTitle??d.taskId)}</td>
-   <td>${badge(s)}</td><td>${action}</td></tr>`;
-  });
+requests.forEach(item=>{
+const d=item.data(),s=d.status??"pending";
+let action="";
+if(s==="pending"){
+action=`<button class="btn green-btn" onclick="reviewTask('${safe(item.id)}','approved')">Approve</button>
+<button class="btn red-btn" onclick="reviewTask('${safe(item.id)}','rejected')">Reject</button>`;
+}
+requestHTML+=`<tr><td>${safe(d.uid)}</td><td>${safe(d.taskTitle??d.taskId)}</td><td>${badge(s)}</td><td>${action}</td></tr>`;
+});
 
-  $("totalUsers").textContent=users.size;
-  $("totalPoints").textContent=total.toLocaleString();
-  $("totalWithdraw").textContent=withdrawals.size;
-  $("userTable").innerHTML=userHTML||'<tr><td colspan="4" class="empty">কোনো User নেই</td></tr>';
-  $("withdrawTable").innerHTML=withdrawHTML||'<tr><td colspan="6" class="empty">কোনো Request নেই</td></tr>';
-  $("taskTable").innerHTML=taskHTML||'<tr><td colspan="4" class="empty">কোনো Task নেই</td></tr>';
-  $("taskRequestTable").innerHTML=requestHTML||'<tr><td colspan="4" class="empty">কোনো Task Request নেই</td></tr>';
+$("totalUsers").textContent=users.size;
+$("totalPoints").textContent=total.toLocaleString();
+$("totalWithdraw").textContent=withdrawals.size;
+$("userTable").innerHTML=userHTML||'<tr><td colspan="4" class="empty">কোনো User নেই</td></tr>';
+$("withdrawTable").innerHTML=withdrawHTML||'<tr><td colspan="6" class="empty">কোনো Request নেই</td></tr>';
+$("taskTable").innerHTML=taskHTML||'<tr><td colspan="4" class="empty">কোনো Task নেই</td></tr>';
+$("taskRequestTable").innerHTML=requestHTML||'<tr><td colspan="4" class="empty">কোনো Task Request নেই</td></tr>';
 
- }catch(e){alert("Data Load Error: "+e.message);}
+}catch(e){alert("Data Load Error: "+e.message);}
 };
+
+/* CREATE TASK */
 
 window.createTask=async()=>{
- const title=$("taskTitle").value.trim();
- const description=$("taskDescription").value.trim();
- const points=Number($("taskPoints").value);
- if(!title||!description||!Number.isSafeInteger(points)||points<=0){
-  $("taskMessage").textContent="সঠিক Title, Description ও Points দাও।";return;
- }
- try{
-  await addDoc(collection(db,"tasks"),{
-   title,description,points,active:true,createdAt:serverTimestamp(),
-   createdBy:auth.currentUser.uid
-  });
-  $("taskTitle").value="";
-  $("taskDescription").value="";
-  $("taskPoints").value="";
-  $("taskMessage").textContent="Task তৈরি হয়েছে!";
-  await loadData();
- }catch(e){$("taskMessage").textContent="Error: "+e.message;}
+const title=$("taskTitle").value.trim();
+const description=$("taskDescription").value.trim();
+const points=Number($("taskPoints").value);
+
+if(!title||!description||!Number.isSafeInteger(points)||points<=0){
+$("taskMessage").textContent="সঠিক Title, Description ও Points দাও।";
+return;
+}
+
+try{
+await addDoc(collection(db,"tasks"),{
+title,description,points,active:true,
+createdAt:serverTimestamp(),
+createdBy:auth.currentUser.uid
+});
+$("taskTitle").value="";
+$("taskDescription").value="";
+$("taskPoints").value="";
+$("taskMessage").textContent="Task তৈরি হয়েছে!";
+await loadData();
+}catch(e){$("taskMessage").textContent="Error: "+e.message;}
 };
+
+/* ENABLE / DISABLE TASK */
 
 window.toggleTask=async(id,active)=>{
- if(!confirm(active?"Task চালু করতে চাও?":"Task বন্ধ করতে চাও?"))return;
- try{
-  await updateDoc(doc(db,"tasks",id),{active});
-  await loadData();
- }catch(e){alert("Task Update Error: "+e.message);}
+if(!confirm(active?"Task চালু করতে চাও?":"Task বন্ধ করতে চাও?"))return;
+try{
+await updateDoc(doc(db,"tasks",id),{active});
+await loadData();
+}catch(e){alert("Task Update Error: "+e.message);}
 };
+
+/* TASK APPROVAL */
 
 window.reviewTask=async(id,status)=>{
- if(!confirm(status==="approved"?"এই Task Approve করে Points দিতে চাও?":"এই Task Reject করতে চাও?"))return;
- try{
-  await runTransaction(db,async tx=>{
-   const reqRef=doc(db,"taskRequests",id);
-   const reqSnap=await tx.get(reqRef);
-   if(!reqSnap.exists())throw new Error("Request পাওয়া যায়নি");
-   const req=reqSnap.data();
-   if(req.status!=="pending")throw new Error("এই Request আগে Process করা হয়েছে");
+if(!confirm(status==="approved"?"Task Approve করে Points দিতে চাও?":"Task Reject করতে চাও?"))return;
 
-   if(status==="rejected"){
-    tx.update(reqRef,{status:"rejected",processedAt:serverTimestamp()});
-    return;
-   }
+try{
+await runTransaction(db,async tx=>{
+const reqRef=doc(db,"taskRequests",id);
+const reqSnap=await tx.get(reqRef);
 
-   const taskRef=doc(db,"tasks",req.taskId);
-   const userRef=doc(db,"users",req.uid);
-   const [taskSnap,userSnap]=await Promise.all([tx.get(taskRef),tx.get(userRef)]);
-   if(!taskSnap.exists()||!userSnap.exists())throw new Error("Task অথবা User পাওয়া যায়নি");
+if(!reqSnap.exists())throw new Error("Request পাওয়া যায়নি");
 
-   const points=Number(taskSnap.data().points);
-   const current=Number(userSnap.data().points??0);
-   if(!Number.isSafeInteger(points)||points<=0||!Number.isSafeInteger(current)||current<0)
-    throw new Error("Points-এর তথ্য সঠিক নয়");
+const req=reqSnap.data();
+if(req.status!=="pending")throw new Error("Request আগে Process করা হয়েছে");
 
-   tx.update(userRef,{points:current+points});
-   tx.update(reqRef,{
-    status:"approved",pointsAwarded:points,processedAt:serverTimestamp()
-   });
-  });
-  alert(status==="approved"?"Task Approve হয়েছে এবং Points যোগ হয়েছে।":"Task Reject হয়েছে।");
-  await loadData();
- }catch(e){alert("Task Review Error: "+e.message);}
+if(status==="rejected"){
+tx.update(reqRef,{status:"rejected",processedAt:serverTimestamp()});
+return;
+}
+
+const taskRef=doc(db,"tasks",req.taskId);
+const userRef=doc(db,"users",req.uid);
+
+const [taskSnap,userSnap]=await Promise.all([
+tx.get(taskRef),tx.get(userRef)
+]);
+
+if(!taskSnap.exists()||!userSnap.exists())throw new Error("Task অথবা User পাওয়া যায়নি");
+
+const points=Number(taskSnap.data().points);
+const current=Number(userSnap.data().points??0);
+
+if(!Number.isSafeInteger(points)||points<=0||!Number.isSafeInteger(current)||current<0)
+throw new Error("Points-এর তথ্য সঠিক নয়");
+
+tx.update(userRef,{points:current+points});
+tx.update(reqRef,{
+status:"approved",
+pointsAwarded:points,
+processedAt:serverTimestamp()
+});
+});
+
+alert(status==="approved"?"Task Approve হয়েছে এবং Points যোগ হয়েছে।":"Task Reject হয়েছে।");
+await loadData();
+
+}catch(e){alert("Task Review Error: "+e.message);}
 };
+
+/* WITHDRAW APPROVAL */
 
 window.changeWithdraw=async(id,status)=>{
- const message=status==="approved"
- ?"ব্যবহারকারীকে টাকা পাঠিয়েছ তো? Approve করলে Points কাটা হবে।"
- :"Withdraw Request Reject করতে চাও?";
- if(!confirm(message))return;
+const message=status==="approved"
+?"ব্যবহারকারীকে টাকা পাঠিয়েছ তো? Approve করলে Points কাটা হবে।"
+:"Withdraw Request Reject করতে চাও?";
 
- try{
-  await runTransaction(db,async tx=>{
-   const requestRef=doc(db,"withdrawals",id);
-   const requestSnap=await tx.get(requestRef);
-   if(!requestSnap.exists())throw new Error("Request পাওয়া যায়নি");
-   const request=requestSnap.data();
-   if(request.status!=="pending")throw new Error("এই Request আগে Process করা হয়েছে");
+if(!confirm(message))return;
 
-   if(status==="rejected"){
-    tx.update(requestRef,{status:"rejected",processedAt:serverTimestamp()});
-    return;
-   }
+try{
+await runTransaction(db,async tx=>{
+const requestRef=doc(db,"withdrawals",id);
+const requestSnap=await tx.get(requestRef);
 
-   const amount=Number(request.amount);
-   const requiredPoints=amount*100;
-   if(!Number.isSafeInteger(requiredPoints)||requiredPoints<=0)
-    throw new Error("Withdraw Amount সঠিক নয়");
+if(!requestSnap.exists())throw new Error("Request পাওয়া যায়নি");
 
-   const userRef=doc(db,"users",request.uid);
-   const userSnap=await tx.get(userRef);
-   if(!userSnap.exists())throw new Error("User পাওয়া যায়নি");
+const request=requestSnap.data();
+if(request.status!=="pending")throw new Error("Request আগে Process করা হয়েছে");
 
-   const current=Number(userSnap.data().points??0);
-   if(!Number.isSafeInteger(current)||current<requiredPoints)
-    throw new Error("User-এর পর্যাপ্ত Points নেই। Request Pending রাখা হয়েছে।");
+if(status==="rejected"){
+tx.update(requestRef,{status:"rejected",processedAt:serverTimestamp()});
+return;
+}
 
-   tx.update(userRef,{points:current-requiredPoints});
-   tx.update(requestRef,{
-    status:"approved",pointsDeducted:requiredPoints,processedAt:serverTimestamp()
-   });
-  });
-  alert(status==="approved"?"Withdraw Approve হয়েছে এবং Points কাটা হয়েছে।":"Withdraw Reject হয়েছে।");
-  await loadData();
- }catch(e){alert("Withdraw Error: "+e.message);}
+const amount=Number(request.amount);
+const requiredPoints=amount*100;
+
+if(!Number.isSafeInteger(requiredPoints)||requiredPoints<=0)
+throw new Error("Withdraw Amount সঠিক নয়");
+
+const userRef=doc(db,"users",request.uid);
+const userSnap=await tx.get(userRef);
+
+if(!userSnap.exists())throw new Error("User পাওয়া যায়নি");
+
+const current=Number(userSnap.data().points??0);
+
+if(!Number.isSafeInteger(current)||current<requiredPoints)
+throw new Error("User-এর পর্যাপ্ত Points নেই। Request Pending রাখা হয়েছে।");
+
+tx.update(userRef,{points:current-requiredPoints});
+tx.update(requestRef,{
+status:"approved",
+pointsDeducted:requiredPoints,
+processedAt:serverTimestamp()
+});
+});
+
+alert(status==="approved"?"Withdraw Approve হয়েছে এবং Points কাটা হয়েছে।":"Withdraw Reject হয়েছে।");
+await loadData();
+
+}catch(e){alert("Withdraw Error: "+e.message);}
 };
+
+/* SEARCH USER */
 
 let selectedUserId=null;
 
 window.findUser=async()=>{
- const uid=$("searchUID").value.trim();
- if(!uid){alert("User ID লিখো");return;}
- try{
-  $("pointMessage").textContent="User খোঁজা হচ্ছে...";
-  const snap=await getDoc(doc(db,"users",uid));
-  if(!snap.exists()){
-   selectedUserId=null;
-   $("userInfo").style.display="none";
-   $("pointControls").style.display="none";
-   $("pointMessage").textContent="User পাওয়া যায়নি।";
-   return;
-  }
-  const d=snap.data();
-  selectedUserId=uid;
-  $("userInfo").style.display="block";
-  $("userInfo").innerHTML="<b>Name:</b> "+safe(d.name??"N/A")+
-   "<br><b>Email:</b> "+safe(d.email??"N/A")+
-   "<br><b>User ID:</b> "+safe(uid);
-  $("currentPoints").textContent=Number(d.points??0);
-  $("pointControls").style.display="block";
-  $("pointMessage").textContent="User পাওয়া গেছে।";
- }catch(e){$("pointMessage").textContent="Error: "+e.message;}
+const uid=$("searchUID").value.trim();
+
+if(!uid){alert("User ID লিখো");return;}
+
+try{
+$("pointMessage").textContent="User খোঁজা হচ্ছে...";
+const snap=await getDoc(doc(db,"users",uid));
+
+if(!snap.exists()){
+selectedUserId=null;
+$("userInfo").style.display="none";
+$("pointControls").style.display="none";
+$("pointMessage").textContent="User পাওয়া যায়নি।";
+return;
+}
+
+const d=snap.data();
+selectedUserId=uid;
+
+$("userInfo").style.display="block";
+$("userInfo").innerHTML="<b>Name:</b> "+safe(d.name??"N/A")+
+"<br><b>Email:</b> "+safe(d.email??"N/A")+
+"<br><b>User ID:</b> "+safe(uid);
+
+$("currentPoints").textContent=Number(d.points??0);
+$("pointControls").style.display="block";
+$("pointMessage").textContent="User পাওয়া গেছে।";
+
+}catch(e){$("pointMessage").textContent="Error: "+e.message;}
 };
+
+/* ADD / DEDUCT POINTS */
 
 window.updatePoints=async(action)=>{
- if(!selectedUserId){alert("আগে User Search করো");return;}
- const amount=Number($("pointAmount").value);
- if(!Number.isSafeInteger(amount)||amount<=0){alert("সঠিক Points লিখো");return;}
- if(!confirm(amount+" Points "+(action==="add"?"যোগ":"বিয়োগ")+" করতে চাও?"))return;
+if(!selectedUserId){alert("আগে User Search করো");return;}
 
- try{
-  const userRef=doc(db,"users",selectedUserId);
-  await runTransaction(db,async tx=>{
-   const snap=await tx.get(userRef);
-   if(!snap.exists())throw new Error("User পাওয়া যায়নি");
-   const current=Number(snap.data().points??0);
-   const updated=action==="add"?current+amount:current-amount;
-   if(!Number.isSafeInteger(current)||current<0||!Number.isSafeInteger(updated)||updated<0)
-    throw new Error("Points-এর পরিমাণ সঠিক নয় অথবা পর্যাপ্ত Points নেই");
-   tx.update(userRef,{points:updated});
-  });
-  $("pointAmount").value="";
-  $("pointMessage").textContent="Points আপডেট হয়েছে!";
-  await findUser();
-  await loadData();
- }catch(e){alert("Points Update Error: "+e.message);}
+const amount=Number($("pointAmount").value);
+
+if(!Number.isSafeInteger(amount)||amount<=0){
+alert("সঠিক Points লিখো");
+return;
+}
+
+if(!confirm(amount+" Points "+(action==="add"?"যোগ":"বিয়োগ")+" করতে চাও?"))return;
+
+try{
+const userRef=doc(db,"users",selectedUserId);
+
+await runTransaction(db,async tx=>{
+const snap=await tx.get(userRef);
+if(!snap.exists())throw new Error("User পাওয়া যায়নি");
+
+const current=Number(snap.data().points??0);
+const updated=action==="add"?current+amount:current-amount;
+
+if(!Number.isSafeInteger(current)||current<0||!Number.isSafeInteger(updated)||updated<0)
+throw new Error("Points সঠিক নয় অথবা পর্যাপ্ত Points নেই");
+
+tx.update(userRef,{points:updated});
+});
+
+$("pointAmount").value="";
+$("pointMessage").textContent="Points আপডেট হয়েছে!";
+await findUser();
+await loadData();
+
+}catch(e){alert("Points Update Error: "+e.message);}
 };
+
 </script>
 </body>
 </html>
