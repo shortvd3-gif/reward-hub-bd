@@ -2,47 +2,45 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reward Hub BD Admin</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:#fff}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
 button,input,textarea{font:inherit}
-.login{max-width:400px;margin:100px auto;padding:25px;background:#171f35;border-radius:15px}
+button{border:0;padding:10px 14px;border-radius:7px;background:#6c63ff;color:white;cursor:pointer;margin:3px}
 input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #39435e;border-radius:8px;background:#0d1528;color:white}
-button{border:0;border-radius:7px;padding:10px 14px;cursor:pointer;background:#6c63ff;color:white;margin:3px}
-button:disabled{opacity:.5}
+.login{max-width:400px;margin:80px auto;background:#171f35;padding:25px;border-radius:15px}
 .hidden{display:none!important}
 .layout{display:flex;min-height:100vh}
-.sidebar{width:220px;background:#111a30;padding:20px;flex-shrink:0}
-.sidebar h2{font-size:20px;color:#8e88ff}
-.sidebar button{display:block;width:100%;text-align:left;margin:7px 0;background:#202b46}
-.main{flex:1;padding:22px;min-width:0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sidebar{width:220px;background:#111a30;padding:18px;flex-shrink:0}
+.sidebar h2{color:#9991ff}
+.sidebar button{display:block;width:100%;text-align:left;background:#202b46;margin:7px 0}
+.main{flex:1;padding:20px;min-width:0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
 .card,.box{background:#171f35;border:1px solid #293653;padding:17px;border-radius:12px;margin-bottom:15px}
 .card h3{font-size:14px;color:#aab4cc}
 .card strong{font-size:25px;color:#a49dff}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:12px;border-bottom:1px solid #293653;text-align:left;font-size:13px}
-.tablewrap{overflow-x:auto}
-.green{background:#159b68}
-.red{background:#d94355}
-.gray{background:#526079}
-.purple{background:#6c63ff}
-.badge{padding:4px 8px;border-radius:5px;background:#34415d;font-size:12px}
 .section{display:none}
 .section.active{display:block}
+.tablewrap{overflow-x:auto}
+table{width:100%;min-width:600px;border-collapse:collapse}
+th,td{padding:12px;border-bottom:1px solid #293653;text-align:left;font-size:13px}
+.green{background:#159b68}
+.red{background:#d94355}
 .small{font-size:12px;color:#aab4cc}
+.badge{background:#34415d;padding:5px 9px;border-radius:5px}
 @media(max-width:650px){
 .layout{display:block}
-.sidebar{width:100%;display:flex;flex-wrap:wrap;gap:5px;padding:12px}
+.sidebar{width:100%;display:flex;flex-wrap:wrap;gap:5px}
 .sidebar h2{width:100%}
 .sidebar button{width:auto;font-size:12px}
 .main{padding:12px}
 }
 </style>
 </head>
+
 <body>
 
 <div id="loginBox" class="login">
@@ -55,6 +53,7 @@ th,td{padding:12px;border-bottom:1px solid #293653;text-align:left;font-size:13p
 </div>
 
 <div id="app" class="layout hidden">
+
 <aside class="sidebar">
 <h2>Reward Hub BD</h2>
 <button onclick="showPage('dashboard')">Dashboard</button>
@@ -68,7 +67,8 @@ th,td{padding:12px;border-bottom:1px solid #293653;text-align:left;font-size:13p
 </aside>
 
 <main class="main">
-<div class="top">
+
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
 <h2 id="pageTitle">Dashboard</h2>
 <span class="badge">ADMIN PANEL</span>
 </div>
@@ -81,63 +81,72 @@ th,td{padding:12px;border-bottom:1px solid #293653;text-align:left;font-size:13p
 <div class="card"><h3>Withdraw Requests</h3><strong id="totalWithdraw">0</strong></div>
 </div>
 <div class="box">
-<h3>Admin Dashboard</h3>
-<p>Reward Hub BD পরিচালনা করার জন্য বাম পাশের মেনু ব্যবহার করো।</p>
-<p class="small">১০০ Points = ১ টাকা</p>
+<h3>Welcome to Admin Panel</h3>
+<p>Reward Hub BD পরিচালনা করার জন্য মেনু ব্যবহার করো।</p>
+<p>১০০ Points = ৳১</p>
 </div>
 </section>
 
 <section id="users" class="section">
 <div class="box">
 <h3>All Users</h3>
-<div class="tablewrap"><table>
+<div class="tablewrap">
+<table>
 <thead><tr><th>Email</th><th>Name</th><th>Points</th><th>UID</th></tr></thead>
 <tbody id="usersTable"></tbody>
-</table></div>
+</table>
+</div>
 </div>
 </section>
 
 <section id="tasks" class="section">
 <div class="box">
-<h3>নতুন Task তৈরি করো</h3>
+<h3>Create New Task</h3>
 <input id="taskTitle" placeholder="Task Title">
 <textarea id="taskDescription" placeholder="Task Description"></textarea>
 <input id="taskPoints" type="number" min="1" placeholder="Task Points">
 <button onclick="addTask()">Add Task</button>
 <p id="taskMessage" class="small"></p>
 </div>
+
 <div class="box">
 <h3>All Tasks</h3>
-<div class="tablewrap"><table>
+<div class="tablewrap">
+<table>
 <thead><tr><th>Title</th><th>Points</th><th>Status</th><th>Action</th></tr></thead>
 <tbody id="tasksTable"></tbody>
-</table></div>
+</table>
+</div>
 </div>
 </section>
 
 <section id="requests" class="section">
 <div class="box">
 <h3>Task Requests</h3>
-<div class="tablewrap"><table>
+<div class="tablewrap">
+<table>
 <thead><tr><th>User</th><th>Task</th><th>Status</th><th>Action</th></tr></thead>
 <tbody id="requestsTable"></tbody>
-</table></div>
+</table>
+</div>
 </div>
 </section>
 
 <section id="withdraw" class="section">
 <div class="box">
 <h3>Withdraw Requests</h3>
-<div class="tablewrap"><table>
+<div class="tablewrap">
+<table>
 <thead><tr><th>User</th><th>Method</th><th>Number</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
 <tbody id="withdrawTable"></tbody>
-</table></div>
+</table>
+</div>
 </div>
 </section>
 
 <section id="points" class="section">
 <div class="box">
-<h3>পয়েন্ট যোগ বা কমাও</h3>
+<h3>Manage User Points</h3>
 <input id="userUid" placeholder="User UID">
 <input id="pointAmount" type="number" min="1" placeholder="Points">
 <button class="green" onclick="managePoints('add')">Add Points</button>
@@ -149,285 +158,405 @@ th,td{padding:12px;border-bottom:1px solid #293653;text-align:left;font-size:13p
 <section id="settings" class="section">
 <div class="box">
 <h3>Settings</h3>
-<p>Point Conversion Rate: 100 Points = ৳1</p>
+<p>Conversion Rate: 100 Points = ৳1</p>
 <p class="small">এই ভার্সনে Conversion Rate কোডে নির্ধারিত।</p>
 </div>
 </section>
+
 </main>
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
 import {
- getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
 import {
- getFirestore, collection, doc, getDoc, getDocs, addDoc,
- updateDoc, serverTimestamp, runTransaction, query, orderBy
+getFirestore,collection,doc,getDoc,getDocs,addDoc,
+updateDoc,serverTimestamp,runTransaction
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
- apiKey: "AIzaSyBJjcTpdYyWw222O4WlIEf34VKMeIKAus",
- authDomain: "reward-hub-bd-a81b7.firebaseapp.com",
- projectId: "reward-hub-bd-a81b7",
- storageBucket: "reward-hub-bd-a81b7.firebasestorage.app",
- messagingSenderId: "436816417329",
- appId: "1:436816417329:web:c08a53ac36eada615fbb10"
+apiKey: "AIzaSyBJjcTpdYyWw222O4wLjIEf34VKMeIKAus",
+authDomain: "reward-hub-bd-a81b7.firebaseapp.com",
+projectId: "reward-hub-bd-a81b7",
+storageBucket: "reward-hub-bd-a81b7.firebasestorage.app",
+messagingSenderId: "436816417329",
+appId: "1:436816417329:web:c08a53ac36eada615fbb10"
 };
 
 const ADMIN_UID = "yVatXstAqibzFKCPrPNIzdhz9TS2";
-const appFirebase = initializeApp(firebaseConfig);
-const auth = getAuth(appFirebase);
-const db = getFirestore(appFirebase);
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
 
 let currentUser = null;
 
 window.login = async function(){
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
- const error = document.getElementById("loginError");
- error.textContent = "Logging in...";
- try{
-  await signInWithEmailAndPassword(auth,email,password);
- }catch(e){
-  error.textContent = e.message;
- }
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value;
+const error = document.getElementById("loginError");
+
+error.textContent = "Logging in...";
+
+try{
+await signInWithEmailAndPassword(auth,email,password);
+}catch(e){
+error.textContent = e.message;
+}
 };
 
 window.logout = async function(){
- await signOut(auth);
+await signOut(auth);
 };
 
-onAuthStateChanged(auth, async user=>{
- currentUser = user;
- if(user && user.uid === ADMIN_UID){
-  document.getElementById("loginBox").classList.add("hidden");
-  document.getElementById("app").classList.remove("hidden");
-  await loadData();
- }else{
-  document.getElementById("app").classList.add("hidden");
-  document.getElementById("loginBox").classList.remove("hidden");
-  if(user){
-   document.getElementById("loginError").textContent = "এই Account Admin নয়।";
-   await signOut(auth);
-  }
- }
+onAuthStateChanged(auth,async user=>{
+currentUser = user;
+
+if(user && user.uid === ADMIN_UID){
+document.getElementById("loginBox").classList.add("hidden");
+document.getElementById("app").classList.remove("hidden");
+await loadData();
+}else{
+document.getElementById("app").classList.add("hidden");
+document.getElementById("loginBox").classList.remove("hidden");
+
+if(user){
+document.getElementById("loginError").textContent = "এই Account Admin নয়।";
+await signOut(auth);
+}
+}
 });
 
 window.showPage = function(page){
- document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
- document.getElementById(page).classList.add("active");
- const names = {
-  dashboard:"Dashboard",users:"All Users",tasks:"Manage Tasks",
-  requests:"Task Requests",withdraw:"Withdraw Requests",
-  points:"Points Management",settings:"Settings"
- };
- document.getElementById("pageTitle").textContent = names[page];
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+document.getElementById(page).classList.add("active");
+
+const names={
+dashboard:"Dashboard",
+users:"All Users",
+tasks:"Manage Tasks",
+requests:"Task Requests",
+withdraw:"Withdraw Requests",
+points:"Points Management",
+settings:"Settings"
+};
+
+document.getElementById("pageTitle").textContent=names[page];
 };
 
 async function loadData(){
- await Promise.all([loadUsers(),loadTasks(),loadRequests(),loadWithdrawals()]);
+await Promise.all([
+loadUsers(),
+loadTasks(),
+loadRequests(),
+loadWithdrawals()
+]);
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
 }
 
 async function loadUsers(){
- const snap = await getDocs(collection(db,"users"));
- let html="", total=0, points=0;
- snap.forEach(d=>{
-  const u=d.data();
-  const p=Number(u.points ?? 0);
-  total++; points+=p;
-  html+=`<tr>
-   <td>${escapeHTML(u.email||"")}</td>
-   <td>${escapeHTML(u.name||"")}</td>
-   <td>${p}</td>
-   <td>${escapeHTML(d.id)}</td>
-  </tr>`;
- });
- document.getElementById("usersTable").innerHTML=html||"<tr><td colspan='4'>No users</td></tr>";
- document.getElementById("totalUsers").textContent=total;
- document.getElementById("totalPoints").textContent=points;
+const snap=await getDocs(collection(db,"users"));
+let html="",total=0,points=0;
+
+snap.forEach(d=>{
+const u=d.data();
+const p=Number(u.points||0);
+total++;
+points+=p;
+
+html+=`<tr>
+<td>${escapeHTML(u.email||"")}</td>
+<td>${escapeHTML(u.name||"")}</td>
+<td>${p}</td>
+<td>${escapeHTML(d.id)}</td>
+</tr>`;
+});
+
+document.getElementById("usersTable").innerHTML=html||"<tr><td colspan='4'>No users</td></tr>";
+document.getElementById("totalUsers").textContent=total;
+document.getElementById("totalPoints").textContent=points;
 }
 
 async function loadTasks(){
- const snap=await getDocs(collection(db,"tasks"));
- let html="";
- snap.forEach(d=>{
-  const t=d.data();
-  html+=`<tr>
-   <td>${escapeHTML(t.title||"")}</td>
-   <td>${Number(t.points||0)}</td>
-   <td>${t.active?"Active":"Inactive"}</td>
-   <td><button class="${t.active?'red':'green'}" onclick="toggleTask('${d.id}',${!t.active})">${t.active?'Disable':'Enable'}</button></td>
-  </tr>`;
- });
- document.getElementById("tasksTable").innerHTML=html||"<tr><td colspan='4'>No tasks</td></tr>";
+const snap=await getDocs(collection(db,"tasks"));
+let html="";
+
+snap.forEach(d=>{
+const t=d.data();
+
+html+=`<tr>
+<td>${escapeHTML(t.title||"")}</td>
+<td>${Number(t.points||0)}</td>
+<td>${t.active?"Active":"Inactive"}</td>
+<td>
+<button class="${t.active?'red':'green'}"
+onclick="toggleTask('${d.id}',${!t.active})">
+${t.active?'Disable':'Enable'}
+</button>
+</td>
+</tr>`;
+});
+
+document.getElementById("tasksTable").innerHTML=html||"<tr><td colspan='4'>No tasks</td></tr>";
 }
 
 window.addTask=async function(){
- const title=document.getElementById("taskTitle").value.trim();
- const description=document.getElementById("taskDescription").value.trim();
- const points=Number(document.getElementById("taskPoints").value);
- const msg=document.getElementById("taskMessage");
- if(!title||!description||!Number.isInteger(points)||points<=0){
-  msg.textContent="সঠিক Title, Description ও Points দাও।";return;
- }
- try{
-  await addDoc(collection(db,"tasks"),{
-   title,description,points,active:true,
-   createdAt:serverTimestamp(),createdBy:currentUser.uid
-  });
-  msg.textContent="Task যোগ হয়েছে!";
-  document.getElementById("taskTitle").value="";
-  document.getElementById("taskDescription").value="";
-  document.getElementById("taskPoints").value="";
-  await loadTasks();
- }catch(e){msg.textContent=e.message;}
+const title=document.getElementById("taskTitle").value.trim();
+const description=document.getElementById("taskDescription").value.trim();
+const points=Number(document.getElementById("taskPoints").value);
+const msg=document.getElementById("taskMessage");
+
+if(!title||!description||!Number.isInteger(points)||points<=0){
+msg.textContent="সঠিক তথ্য দাও।";
+return;
+}
+
+try{
+await addDoc(collection(db,"tasks"),{
+title,description,points,active:true,
+createdAt:serverTimestamp(),
+createdBy:currentUser.uid
+});
+
+msg.textContent="Task যোগ হয়েছে!";
+
+document.getElementById("taskTitle").value="";
+document.getElementById("taskDescription").value="";
+document.getElementById("taskPoints").value="";
+
+await loadTasks();
+
+}catch(e){
+msg.textContent=e.message;
+}
 };
 
 window.toggleTask=async function(id,active){
- try{
-  await updateDoc(doc(db,"tasks",id),{active});
-  await loadTasks();
- }catch(e){alert(e.message);}
+try{
+await updateDoc(doc(db,"tasks",id),{active});
+await loadTasks();
+}catch(e){
+alert(e.message);
+}
 };
 
 async function loadRequests(){
- const snap=await getDocs(collection(db,"taskRequests"));
- let html="",count=0;
- snap.forEach(d=>{
-  const r=d.data();count++;
-  html+=`<tr>
-   <td>${escapeHTML(r.uid||"")}</td>
-   <td>${escapeHTML(r.taskTitle||r.taskId||"")}</td>
-   <td>${escapeHTML(r.status||"pending")}</td>
-   <td>${r.status==="pending"?
-    `<button class="green" onclick="processTask('${d.id}','approve')">Approve</button>
-     <button class="red" onclick="processTask('${d.id}','reject')">Reject</button>`:"—"}
-   </td>
-  </tr>`;
- });
- document.getElementById("requestsTable").innerHTML=html||"<tr><td colspan='4'>No requests</td></tr>";
- document.getElementById("totalTasks").textContent=count;
+const snap=await getDocs(collection(db,"taskRequests"));
+let html="",count=0;
+
+snap.forEach(d=>{
+const r=d.data();
+count++;
+
+html+=`<tr>
+<td>${escapeHTML(r.uid||"")}</td>
+<td>${escapeHTML(r.taskTitle||r.taskId||"")}</td>
+<td>${escapeHTML(r.status||"pending")}</td>
+<td>
+${r.status==="pending"?
+`<button class="green" onclick="processTask('${d.id}','approve')">Approve</button>
+<button class="red" onclick="processTask('${d.id}','reject')">Reject</button>`:"—"}
+</td>
+</tr>`;
+});
+
+document.getElementById("requestsTable").innerHTML=html||"<tr><td colspan='4'>No requests</td></tr>";
+document.getElementById("totalTasks").textContent=count;
 }
 
 window.processTask=async function(id,action){
- try{
-  await runTransaction(db,async tx=>{
-   const reqRef=doc(db,"taskRequests",id);
-   const reqSnap=await tx.get(reqRef);
-   if(!reqSnap.exists()) throw new Error("Request পাওয়া যায়নি।");
-   const r=reqSnap.data();
-   if(r.status!=="pending") throw new Error("এই Request আগেই Process হয়েছে।");
+try{
 
-   if(action==="reject"){
-    tx.update(reqRef,{status:"rejected",processedAt:serverTimestamp()});
-    return;
-   }
+await runTransaction(db,async tx=>{
 
-   const taskRef=doc(db,"tasks",r.taskId);
-   const userRef=doc(db,"users",r.uid);
-   const taskSnap=await tx.get(taskRef);
-   const userSnap=await tx.get(userRef);
-   if(!taskSnap.exists()||!userSnap.exists()) throw new Error("Task বা User পাওয়া যায়নি।");
+const reqRef=doc(db,"taskRequests",id);
+const reqSnap=await tx.get(reqRef);
 
-   const points=Number(taskSnap.data().points||0);
-   if(points<=0) throw new Error("Task points সঠিক নয়।");
+if(!reqSnap.exists()) throw new Error("Request পাওয়া যায়নি।");
 
-   const oldPoints=Number(userSnap.data().points||0);
-   tx.update(userRef,{points:oldPoints+points});
-   tx.update(reqRef,{
-    status:"approved",pointsAwarded:points,
-    processedAt:serverTimestamp()
-   });
-  });
-  alert(action==="approve"?"Task Approved এবং Points যোগ হয়েছে।":"Task Rejected হয়েছে।");
-  await loadData();
- }catch(e){alert(e.message);}
+const r=reqSnap.data();
+
+if(r.status!=="pending") throw new Error("Request আগেই Process হয়েছে।");
+
+if(action==="reject"){
+tx.update(reqRef,{
+status:"rejected",
+processedAt:serverTimestamp()
+});
+return;
+}
+
+const taskRef=doc(db,"tasks",r.taskId);
+const userRef=doc(db,"users",r.uid);
+
+const taskSnap=await tx.get(taskRef);
+const userSnap=await tx.get(userRef);
+
+if(!taskSnap.exists()||!userSnap.exists()){
+throw new Error("Task বা User পাওয়া যায়নি।");
+}
+
+const points=Number(taskSnap.data().points||0);
+if(points<=0) throw new Error("Task Points সঠিক নয়।");
+
+const oldPoints=Number(userSnap.data().points||0);
+
+tx.update(userRef,{points:oldPoints+points});
+
+tx.update(reqRef,{
+status:"approved",
+pointsAwarded:points,
+processedAt:serverTimestamp()
+});
+
+});
+
+alert(action==="approve"?"Approved এবং Points যোগ হয়েছে।":"Rejected হয়েছে।");
+await loadData();
+
+}catch(e){
+alert(e.message);
+}
 };
 
 async function loadWithdrawals(){
- const snap=await getDocs(collection(db,"withdrawals"));
- let html="",count=0;
- snap.forEach(d=>{
-  const w=d.data();count++;
-  html+=`<tr>
-   <td>${escapeHTML(w.uid||"")}</td>
-   <td>${escapeHTML(w.method||"")}</td>
-   <td>${escapeHTML(w.number||"")}</td>
-   <td>৳${Number(w.amount||0)}</td>
-   <td>${escapeHTML(w.status||"pending")}</td>
-   <td>${w.status==="pending"?
-    `<button class="green" onclick="processWithdraw('${d.id}','approve')">Approve</button>
-     <button class="red" onclick="processWithdraw('${d.id}','reject')">Reject</button>`:"—"}
-   </td>
-  </tr>`;
- });
- document.getElementById("withdrawTable").innerHTML=html||"<tr><td colspan='6'>No requests</td></tr>";
- document.getElementById("totalWithdraw").textContent=count;
+const snap=await getDocs(collection(db,"withdrawals"));
+let html="",count=0;
+
+snap.forEach(d=>{
+const w=d.data();
+count++;
+
+html+=`<tr>
+<td>${escapeHTML(w.uid||"")}</td>
+<td>${escapeHTML(w.method||"")}</td>
+<td>${escapeHTML(w.number||"")}</td>
+<td>৳${Number(w.amount||0)}</td>
+<td>${escapeHTML(w.status||"pending")}</td>
+<td>
+${w.status==="pending"?
+`<button class="green" onclick="processWithdraw('${d.id}','approve')">Approve</button>
+<button class="red" onclick="processWithdraw('${d.id}','reject')">Reject</button>`:"—"}
+</td>
+</tr>`;
+});
+
+document.getElementById("withdrawTable").innerHTML=html||"<tr><td colspan='6'>No requests</td></tr>";
+document.getElementById("totalWithdraw").textContent=count;
 }
 
 window.processWithdraw=async function(id,action){
- try{
-  await runTransaction(db,async tx=>{
-   const reqRef=doc(db,"withdrawals",id);
-   const reqSnap=await tx.get(reqRef);
-   if(!reqSnap.exists()) throw new Error("Request পাওয়া যায়নি।");
-   const w=reqSnap.data();
-   if(w.status!=="pending") throw new Error("এই Request আগেই Process হয়েছে।");
+try{
 
-   if(action==="reject"){
-    tx.update(reqRef,{status:"rejected",processedAt:serverTimestamp()});
-    return;
-   }
+await runTransaction(db,async tx=>{
 
-   const amount=Number(w.amount);
-   const requiredPoints=amount*100;
-   if(!Number.isFinite(amount)||amount<=0) throw new Error("Amount সঠিক নয়।");
+const reqRef=doc(db,"withdrawals",id);
+const reqSnap=await tx.get(reqRef);
 
-   const userRef=doc(db,"users",w.uid);
-   const userSnap=await tx.get(userRef);
-   if(!userSnap.exists()) throw new Error("User পাওয়া যায়নি।");
+if(!reqSnap.exists()) throw new Error("Request পাওয়া যায়নি।");
 
-   const balance=Number(userSnap.data().points||0);
-   if(balance<requiredPoints) throw new Error("User-এর পর্যাপ্ত Points নেই।");
+const w=reqSnap.data();
 
-   tx.update(userRef,{points:balance-requiredPoints});
-   tx.update(reqRef,{
-    status:"approved",pointsDeducted:requiredPoints,
-    processedAt:serverTimestamp()
-   });
-  });
-  alert(action==="approve"?"Approved. এখন টাকা ম্যানুয়ালি পাঠাতে হবে।":"Withdraw Rejected হয়েছে।");
-  await loadData();
- }catch(e){alert(e.message);}
+if(w.status!=="pending") throw new Error("Request আগেই Process হয়েছে।");
+
+if(action==="reject"){
+tx.update(reqRef,{
+status:"rejected",
+processedAt:serverTimestamp()
+});
+return;
+}
+
+const amount=Number(w.amount);
+const requiredPoints=amount*100;
+
+if(!Number.isFinite(amount)||amount<=0){
+throw new Error("Amount সঠিক নয়।");
+}
+
+const userRef=doc(db,"users",w.uid);
+const userSnap=await tx.get(userRef);
+
+if(!userSnap.exists()) throw new Error("User পাওয়া যায়নি।");
+
+const balance=Number(userSnap.data().points||0);
+
+if(balance<requiredPoints){
+throw new Error("User-এর পর্যাপ্ত Points নেই।");
+}
+
+tx.update(userRef,{points:balance-requiredPoints});
+
+tx.update(reqRef,{
+status:"approved",
+pointsDeducted:requiredPoints,
+processedAt:serverTimestamp()
+});
+
+});
+
+alert(action==="approve"?"Approved। টাকা ম্যানুয়ালি পাঠাতে হবে।":"Rejected হয়েছে।");
+await loadData();
+
+}catch(e){
+alert(e.message);
+}
 };
 
 window.managePoints=async function(action){
- const uid=document.getElementById("userUid").value.trim();
- const amount=Number(document.getElementById("pointAmount").value);
- const msg=document.getElementById("pointsMessage");
- if(!uid||!Number.isInteger(amount)||amount<=0){
-  msg.textContent="সঠিক UID এবং Points দাও।";return;
- }
- try{
-  await runTransaction(db,async tx=>{
-   const ref=doc(db,"users",uid);
-   const snap=await tx.get(ref);
-   if(!snap.exists()) throw new Error("User পাওয়া যায়নি।");
-   const old=Number(snap.data().points||0);
-   if(action==="remove"&&old<amount) throw new Error("User-এর পর্যাপ্ত Points নেই।");
-   tx.update(ref,{points:action==="add"?old+amount:old-amount});
-  });
-  msg.textContent="Points সফলভাবে Update হয়েছে।";
-  await loadUsers();
- }catch(e){msg.textContent=e.message;}
+const uid=document.getElementById("userUid").value.trim();
+const amount=Number(document.getElementById("pointAmount").value);
+const msg=document.getElementById("pointsMessage");
+
+if(!uid||!Number.isInteger(amount)||amount<=0){
+msg.textContent="সঠিক UID এবং Points দাও।";
+return;
+}
+
+try{
+
+await runTransaction(db,async tx=>{
+
+const ref=doc(db,"users",uid);
+const snap=await tx.get(ref);
+
+if(!snap.exists()) throw new Error("User পাওয়া যায়নি।");
+
+const old=Number(snap.data().points||0);
+
+if(action==="remove"&&old<amount){
+throw new Error("পর্যাপ্ত Points নেই।");
+}
+
+tx.update(ref,{
+points:action==="add"?old+amount:old-amount
+});
+
+});
+
+msg.textContent="Points Update হয়েছে।";
+await loadUsers();
+
+}catch(e){
+msg.textContent=e.message;
+}
 };
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
 </script>
 </body>
 </html>
