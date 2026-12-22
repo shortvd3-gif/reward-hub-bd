@@ -221,7 +221,7 @@ data-sdk="show_12548432">
 <script>
 // Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyBJjcTpdYyWw222O4WjIEf34VKMeIKAus",
+  apiKey: "AIzaSyBJjcTpdYyWw222O4wLjIEf34VKMeIKAus",
   authDomain: "reward-hub-bd-a81b7.firebaseapp.com",
   projectId: "reward-hub-bd-a81b7",
   storageBucket: "reward-hub-bd-a81b7.firebasestorage.app",
@@ -242,6 +242,7 @@ function showLogin(){
   document.getElementById("loginBox").classList.remove("hidden");
   document.getElementById("registerBox").classList.add("hidden");
 }
+
 function showRegister(){
   document.getElementById("loginBox").classList.add("hidden");
   document.getElementById("registerBox").classList.remove("hidden");
@@ -256,13 +257,16 @@ function setMessage(id,text,color){
 async function login(){
   const email=document.getElementById("loginEmail").value.trim();
   const password=document.getElementById("loginPassword").value;
+
   if(!email||!password){
     setMessage("loginMsg","Email এবং Password দাও।");
     return;
   }
+
   const btn=document.getElementById("loginBtn");
   btn.disabled=true;
   btn.textContent="Please wait...";
+
   try{
     await auth.signInWithEmailAndPassword(email,password);
     setMessage("loginMsg","Login সফল হয়েছে।");
@@ -283,6 +287,7 @@ async function register(){
     setMessage("registerMsg","সব তথ্য পূরণ করো।");
     return;
   }
+
   if(password.length<6){
     setMessage("registerMsg","Password কমপক্ষে ৬ অক্ষরের হতে হবে।");
     return;
@@ -295,19 +300,24 @@ async function register(){
 
   try{
     credential=await auth.createUserWithEmailAndPassword(email,password);
+
     await db.collection("users").doc(credential.user.uid).set({
       name:name,
       email:email,
       points:0,
       createdAt:firebase.firestore.FieldValue.serverTimestamp()
     });
+
     setMessage("registerMsg","Account তৈরি হয়েছে।");
+
   }catch(error){
+
     if(credential && credential.user){
       setMessage("registerMsg","Account তৈরি হয়েছে, কিন্তু Profile সংরক্ষণ হয়নি: "+friendlyError(error));
     }else{
       setMessage("registerMsg",friendlyError(error));
     }
+
   }finally{
     btn.disabled=false;
     btn.textContent="CREATE ACCOUNT";
@@ -316,12 +326,14 @@ async function register(){
 
 function friendlyError(error){
   const code=error && error.code ? error.code : "";
+
   if(code==="auth/invalid-email") return "Email ঠিক নয়।";
   if(code==="auth/user-not-found"||code==="auth/invalid-credential") return "Email অথবা Password ভুল।";
   if(code==="auth/wrong-password") return "Password ভুল।";
   if(code==="auth/email-already-in-use") return "এই Email দিয়ে আগে Account খোলা হয়েছে।";
   if(code==="auth/weak-password") return "আরও শক্ত Password দাও।";
   if(code==="permission-denied"||code==="firestore/permission-denied") return "Firestore Permission সমস্যা। Firebase Rules পরীক্ষা করো।";
+
   return error.message || "সমস্যা হয়েছে। আবার চেষ্টা করো।";
 }
 
@@ -356,16 +368,19 @@ async function loadDashboard(user){
     document.getElementById("bottomNav").classList.remove("hidden");
 
     updateBalance();
+
     document.getElementById("welcomeName").textContent=currentProfile.name || "User";
     document.getElementById("profileName").textContent=currentProfile.name || "User";
     document.getElementById("profileEmail").textContent=currentProfile.email || user.email || "";
     document.getElementById("profileUid").textContent=user.uid;
 
     await loadTasks();
+
   }catch(error){
     console.error(error);
     alert("Dashboard লোড হয়নি: "+friendlyError(error));
     await auth.signOut();
+
   }finally{
     loadingUser=false;
   }
@@ -407,7 +422,7 @@ async function watchAd(){
     });
 
     if(result && result.reward_event_type==="valued"){
-      msg.textContent="বিজ্ঞাপন সফলভাবে যাচাই হয়েছে। তবে এখনো কোনো পয়েন্ট যোগ হয়নি।";
+      msg.textContent="বিজ্ঞাপন সফলভাবে যাচাই হয়েছে। তবে এখনো কোনো পয়েন্ট যোগ হয়নি.";
     }else if(result && result.reward_event_type==="non_valued"){
       msg.textContent="এই বিজ্ঞাপনের জন্য কোনো পেমেন্ট নিশ্চিত হয়নি। পয়েন্ট দেওয়া হয়নি।";
     }else{
@@ -429,10 +444,12 @@ async function watchAd(){
 
 function openPage(pageId,button){
   const pages=["homePage","tasksPage","withdrawPage","historyPage","profilePage"];
+
   pages.forEach(id=>document.getElementById(id).classList.add("hidden"));
   document.getElementById(pageId).classList.remove("hidden");
 
   document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+
   if(button) button.classList.add("active");
 
   if(pageId==="tasksPage") loadTasks();
@@ -444,14 +461,18 @@ async function loadTasks(){
   box.innerHTML='<p class="muted">Task লোড হচ্ছে...</p>';
 
   try{
+
     const snap=await db.collection("tasks").where("active","==",true).get();
+
     if(snap.empty){
       box.innerHTML='<p class="muted">এখন কোনো Task নেই। পরে আবার দেখো।</p>';
       return;
     }
 
     box.innerHTML="";
+
     snap.forEach(doc=>{
+
       const task=doc.data();
       const title=escapeHTML(task.title || "Task");
       const description=escapeHTML(task.description || "");
@@ -459,6 +480,7 @@ async function loadTasks(){
 
       const div=document.createElement("div");
       div.className="task";
+
       div.innerHTML=`
         <div class="row">
           <h3>${title}</h3>
@@ -468,19 +490,26 @@ async function loadTasks(){
         <div class="points">+${points} Points</div>
         <button class="btn" type="button">TASK COMPLETED — SEND REQUEST</button>
       `;
+
       div.querySelector("button").addEventListener("click",()=>sendTaskRequest(doc.id,task));
+
       box.appendChild(div);
     });
+
   }catch(error){
+
     box.innerHTML='<p class="message">Task লোড হয়নি: '+escapeHTML(friendlyError(error))+'</p>';
+
   }
 }
 
 async function sendTaskRequest(taskId,task){
   if(!currentUser) return;
+
   if(!confirm("তুমি কি এই Task সম্পন্ন করেছ এবং Request পাঠাতে চাও?")) return;
 
   try{
+
     const existing=await db.collection("taskRequests")
       .where("uid","==",currentUser.uid)
       .where("taskId","==",taskId)
@@ -501,15 +530,21 @@ async function sendTaskRequest(taskId,task){
     });
 
     alert("Task Request সফলভাবে পাঠানো হয়েছে। Admin অনুমোদন করলে পয়েন্ট যোগ হবে।");
+
   }catch(error){
+
     alert("Request পাঠানো যায়নি: "+friendlyError(error));
+
   }
 }
 
 document.getElementById("withdrawAmount").addEventListener("input",function(){
+
   const amount=Number(this.value)||0;
+
   document.getElementById("withdrawInfo").textContent=
     "প্রয়োজনীয় পয়েন্ট: "+(amount*100).toLocaleString("en-US");
+
 });
 
 async function sendWithdraw(){
@@ -524,12 +559,14 @@ async function sendWithdraw(){
     msg.textContent="সর্বনিম্ন Withdraw ৫০ টাকা।";
     return;
   }
+
   if(!number){
     msg.textContent="Payment Number লিখো।";
     return;
   }
 
   const requiredPoints=amount*100;
+
   if(currentPoints<requiredPoints){
     msg.textContent="তোমার পর্যাপ্ত পয়েন্ট নেই। প্রয়োজন "+requiredPoints+" Points।";
     return;
@@ -540,6 +577,7 @@ async function sendWithdraw(){
   btn.textContent="Sending...";
 
   try{
+
     const pending=await db.collection("withdrawals")
       .where("uid","==",currentUser.uid)
       .where("status","==","pending").get();
@@ -561,14 +599,20 @@ async function sendWithdraw(){
     });
 
     msg.textContent="Withdraw Request সফলভাবে পাঠানো হয়েছে। Admin যাচাই করবে।";
+
     document.getElementById("withdrawAmount").value="";
     document.getElementById("withdrawNumber").value="";
     document.getElementById("withdrawInfo").textContent="প্রয়োজনীয় পয়েন্ট: 0";
+
   }catch(error){
+
     msg.textContent="Request পাঠানো যায়নি: "+friendlyError(error);
+
   }finally{
+
     btn.disabled=false;
     btn.textContent="SEND WITHDRAW REQUEST";
+
   }
 }
 
@@ -577,31 +621,41 @@ async function loadHistory(){
   box.innerHTML='<p class="muted">History লোড হচ্ছে...</p>';
 
   try{
+
     const [taskSnap,withdrawSnap]=await Promise.all([
+
       db.collection("taskRequests").where("uid","==",currentUser.uid).get(),
+
       db.collection("withdrawals").where("uid","==",currentUser.uid).get()
+
     ]);
 
     let items=[];
 
     taskSnap.forEach(doc=>{
+
       const d=doc.data();
+
       items.push({
         title:"Task: "+(d.taskTitle || "Task"),
         detail:(Number(d.points)||0)+" Points",
         status:d.status || "pending",
         time:d.createdAt && d.createdAt.toDate ? d.createdAt.toDate() : new Date(0)
       });
+
     });
 
     withdrawSnap.forEach(doc=>{
+
       const d=doc.data();
+
       items.push({
         title:"Withdraw: ৳"+(Number(d.amount)||0),
         detail:(d.method || "")+" • "+(d.number || ""),
         status:d.status || "pending",
         time:d.createdAt && d.createdAt.toDate ? d.createdAt.toDate() : new Date(0)
       });
+
     });
 
     items.sort((a,b)=>b.time-a.time);
@@ -612,10 +666,14 @@ async function loadHistory(){
     }
 
     box.innerHTML="";
+
     items.forEach(item=>{
+
       const div=document.createElement("div");
       div.className="item";
+
       const statusClass=item.status==="approved"?"green":item.status==="rejected"?"red":"status";
+
       div.innerHTML=`
         <div class="row">
           <strong>${escapeHTML(item.title)}</strong>
@@ -624,16 +682,29 @@ async function loadHistory(){
         <p class="muted">${escapeHTML(item.detail)}</p>
         <p class="small">${item.time.getTime()===0?"সময় পাওয়া যায়নি":item.time.toLocaleString()}</p>
       `;
+
       box.appendChild(div);
+
     });
+
   }catch(error){
+
     box.innerHTML='<p class="message">History লোড হয়নি: '+escapeHTML(friendlyError(error))+'</p>';
+
   }
 }
 
 function escapeHTML(value){
   return String(value).replace(/[&<>"']/g,function(char){
-    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];
+
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    }[char];
+
   });
 }
 
@@ -642,17 +713,25 @@ async function logout(){
 }
 
 auth.onAuthStateChanged(async user=>{
+
   if(user){
+
     await loadDashboard(user);
+
   }else{
+
     currentUser=null;
     currentProfile=null;
     currentPoints=0;
+
     document.getElementById("authSection").classList.remove("hidden");
     document.getElementById("appSection").classList.add("hidden");
     document.getElementById("bottomNav").classList.add("hidden");
+
     showLogin();
+
   }
+
 });
 </script>
 
