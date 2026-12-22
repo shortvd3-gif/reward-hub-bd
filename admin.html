@@ -4,300 +4,92 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Reward Hub BD - Admin Panel</title>
-
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- background:#071127;
- color:#fff;
- font-family:Arial,sans-serif;
-}
-
-button,input{font:inherit}
+body{margin:0;background:#071127;color:#fff;font-family:Arial,sans-serif}
+button,input,textarea{font:inherit}
 button{cursor:pointer;border:0}
-
 .layout{display:flex;min-height:100vh}
-
-.sidebar{
- width:230px;
- background:#08132f;
- border-right:1px solid #203c75;
- padding:20px 14px;
- display:flex;
- flex-direction:column;
-}
-
+.sidebar{width:230px;background:#08132f;border-right:1px solid #203c75;padding:20px 14px;display:flex;flex-direction:column}
 .brand{text-align:center;padding:10px 0 30px}
 .logo{font-size:48px}
-.brand h1{font-size:27px;margin:8px 0}
+.brand h1{font-size:25px;margin:8px 0}
 .brand h1 span{color:#00df91}
 .brand p{color:#aebcdb;font-size:13px}
-
-.nav{display:grid;gap:9px}
-
-.nav button{
- background:transparent;
- color:#dce6ff;
- text-align:left;
- padding:14px;
- border-radius:12px;
-}
-
-.nav button.active,
-.nav button:hover{
- background:linear-gradient(100deg,#12b5ff,#075cff);
-}
-
-.nav span{
- display:inline-block;
- width:30px;
-}
-
-.sidebar-note{
- margin-top:auto;
- text-align:center;
- padding:20px 10px;
- border:1px solid #24427d;
- border-radius:15px;
- color:#ffd52e;
- font-weight:bold;
-}
-
+.nav{display:grid;gap:8px}
+.nav button{background:transparent;color:#dce6ff;text-align:left;padding:13px;border-radius:12px}
+.nav button.active,.nav button:hover{background:linear-gradient(100deg,#12b5ff,#075cff)}
+.nav span{display:inline-block;width:27px}
+.sidebar-note{margin-top:auto;text-align:center;padding:20px 10px;border:1px solid #24427d;border-radius:15px;color:#ffd52e;font-weight:bold}
 .sidebar-note div{font-size:40px}
-
-.main{
- flex:1;
- min-width:0;
- padding:22px;
-}
-
-.topbar{
- display:flex;
- align-items:center;
- gap:15px;
- border-bottom:1px solid #203c75;
- padding-bottom:18px;
- margin-bottom:22px;
-}
-
-.topbar h2{margin:0 0 5px;font-size:26px}
-.topbar p{margin:0;color:#aebcdb}
+.main{flex:1;min-width:0;padding:22px}
+.topbar{display:flex;align-items:center;gap:15px;border-bottom:1px solid #203c75;padding-bottom:18px;margin-bottom:22px}
 .top-title{flex:1}
-
-.online{
- background:#06402f;
- color:#53ffc0;
- padding:10px 16px;
- border-radius:30px;
- border:1px solid #008d59;
-}
-
-.stats{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:17px;
- margin-bottom:22px;
-}
-
-.stat{
- padding:22px;
- border-radius:18px;
- min-height:145px;
-}
-
+.topbar h2{margin:0 0 5px;font-size:25px}
+.topbar p{margin:0;color:#aebcdb}
+.online{background:#06402f;color:#53ffc0;padding:10px 16px;border-radius:30px;border:1px solid #008d59}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:22px}
+.stat{padding:22px;border-radius:18px;min-height:140px}
 .blue{background:linear-gradient(120deg,#0865e9,#0644b5)}
 .green{background:linear-gradient(120deg,#00a95e,#006a43)}
 .purple{background:linear-gradient(120deg,#8615d9,#4d0a9b)}
-
-.stat .icon{font-size:34px}
+.stat .icon{font-size:32px}
 .stat p{margin:10px 0 5px}
-.stat h2{font-size:30px;margin:0}
-
-.panel{
- background:#0d1b3b;
- border:1px solid #203d75;
- border-radius:17px;
- padding:18px;
- margin-bottom:22px;
- min-width:0;
-}
-
-.panel-title{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- margin-bottom:17px;
-}
-
-.panel-title h3{margin:0;font-size:20px}
-
-.btn{
- background:#0868f5;
- color:white;
- padding:10px 15px;
- border-radius:9px;
-}
-
+.stat h2{font-size:28px;margin:0}
+.panel{background:#0d1b3b;border:1px solid #203d75;border-radius:17px;padding:18px;margin-bottom:22px;min-width:0}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
+.panel-title h3{margin:0;font-size:19px}
+.btn{background:#0868f5;color:white;padding:10px 14px;border-radius:9px;margin:3px}
 .green-btn{background:#00c978;color:#06291a}
 .red-btn{background:#ed2945;color:white}
 .orange-btn{background:#f39a00;color:white}
-
 .table-wrap{overflow-x:auto}
-
-table{
- width:100%;
- border-collapse:collapse;
- min-width:650px;
-}
-
-th{
- background:#202f78;
- padding:13px;
- text-align:left;
-}
-
-td{
- padding:13px;
- border-bottom:1px solid #23375e;
-}
-
-.badge{
- display:inline-block;
- padding:6px 10px;
- border-radius:8px;
- font-size:12px;
-}
-
+table{width:100%;border-collapse:collapse;min-width:650px}
+th{background:#202f78;padding:13px;text-align:left}
+td{padding:13px;border-bottom:1px solid #23375e}
+.badge{display:inline-block;padding:6px 10px;border-radius:8px;font-size:12px}
 .pending{background:#f39a00;color:white}
 .approved{background:#00a95e;color:white}
 .rejected{background:#ed2945;color:white}
-
-.empty{
- color:#aebcdb;
- text-align:center;
- padding:20px;
-}
-
-input{
- width:100%;
- padding:13px;
- margin:8px 0;
- border-radius:9px;
- border:1px solid #34517e;
- background:#071127;
- color:white;
-}
-
-#loginBox{
- max-width:390px;
- margin:100px auto;
- background:#0d1b3b;
- border:1px solid #203d75;
- border-radius:20px;
- padding:28px;
-}
-
-#loginBox h2{
- text-align:center;
- color:#00df91;
-}
-
-#loginBox button{
- width:100%;
- margin-top:10px;
-}
-
+.empty{color:#aebcdb;text-align:center;padding:20px}
+input,textarea{width:100%;padding:13px;margin:8px 0;border-radius:9px;border:1px solid #34517e;background:#071127;color:white}
+textarea{min-height:85px;resize:vertical}
+#loginBox{max-width:390px;margin:100px auto;background:#0d1b3b;border:1px solid #203d75;border-radius:20px;padding:28px}
+#loginBox h2{text-align:center;color:#00df91}
+#loginBox button{width:100%;margin-top:10px}
 #dashboard{display:none}
-
-#message,#pointMessage{
- color:#ffd52e;
- font-size:14px;
- margin-top:12px;
-}
-
-.user-info{
- background:#071127;
- padding:15px;
- border:1px solid #34517e;
- border-radius:12px;
- margin:15px 0;
- line-height:1.8;
- overflow-wrap:anywhere;
-}
-
-.point-buttons{
- display:flex;
- gap:10px;
- flex-wrap:wrap;
- margin-top:10px;
-}
-
-.footer{
- color:#9eafd2;
- text-align:center;
- padding:15px;
- font-size:13px;
-}
-
-@media(max-width:850px){
- .sidebar{width:190px}
- .stats{grid-template-columns:1fr}
- .main{padding:14px}
-}
-
+#message,#pointMessage{color:#ffd52e;font-size:14px;margin-top:12px}
+.user-info{background:#071127;padding:15px;border:1px solid #34517e;border-radius:12px;margin:15px 0;line-height:1.8;overflow-wrap:anywhere}
+.point-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.footer{color:#9eafd2;text-align:center;padding:15px;font-size:13px}
+@media(max-width:850px){.sidebar{width:190px}.stats{grid-template-columns:1fr}.main{padding:14px}}
 @media(max-width:600px){
- .layout{display:block}
- .sidebar{width:100%;padding:10px}
- .brand{padding:5px}
- .brand .logo{font-size:30px}
- .brand h1{font-size:21px}
- .brand p,.sidebar-note{display:none}
- .nav{grid-template-columns:repeat(2,1fr)}
- .nav button{padding:10px;font-size:13px}
- .topbar h2{font-size:20px}
- .topbar p{font-size:12px}
- .online{font-size:12px;padding:8px}
- .main{padding:12px}
- .panel{padding:12px}
- .point-buttons button{flex:1}
+.layout{display:block}.sidebar{width:100%;padding:10px}
+.brand{padding:5px}.brand .logo{font-size:30px}
+.brand h1{font-size:21px}.brand p,.sidebar-note{display:none}
+.nav{grid-template-columns:repeat(2,1fr)}
+.nav button{padding:10px;font-size:13px}
+.topbar h2{font-size:20px}.topbar p{font-size:12px}
+.online{font-size:12px;padding:8px}
+.main{padding:12px}.panel{padding:12px}
+.point-buttons button{flex:1}
 }
 </style>
 </head>
-
 <body>
 
-<!-- LOGIN -->
-
 <div id="loginBox">
-
 <h2>🎁 REWARD HUB BD</h2>
-
-<p style="text-align:center;color:#aebcdb">
-Admin Login
-</p>
-
+<p style="text-align:center;color:#aebcdb">Admin Login</p>
 <input id="email" type="email" placeholder="Admin Email">
-
 <input id="password" type="password" placeholder="Password">
-
 <button class="btn" id="loginBtn">LOGIN</button>
-
 <p id="message"></p>
-
 </div>
 
-
-<!-- DASHBOARD -->
-
 <div id="dashboard">
-
 <div class="layout">
-
 <aside class="sidebar">
-
 <div class="brand">
 <div class="logo">🎁</div>
 <h1>Reward <span>Hub BD</span></h1>
@@ -305,679 +97,415 @@ Admin Login
 </div>
 
 <div class="nav">
-
-<button class="active" onclick="showSection('home',this)">
-<span>🏠</span> Dashboard
-</button>
-
-<button onclick="showSection('users',this)">
-<span>👥</span> All Users
-</button>
-
-<button onclick="showSection('withdraw',this)">
-<span>💳</span> Withdraw Requests
-</button>
-
-<button onclick="showSection('points',this)">
-<span>🪙</span> Points
-</button>
-
-<button onclick="showSection('settings',this)">
-<span>⚙️</span> Settings
-</button>
-
-<button id="logoutBtn">
-<span>🚪</span> Logout
-</button>
-
+<button class="active" onclick="showSection('home',this)"><span>🏠</span> Dashboard</button>
+<button onclick="showSection('users',this)"><span>👥</span> All Users</button>
+<button onclick="showSection('tasks',this)"><span>📝</span> Manage Tasks</button>
+<button onclick="showSection('taskRequests',this)"><span>📋</span> Task Requests</button>
+<button onclick="showSection('withdraw',this)"><span>💳</span> Withdraw</button>
+<button onclick="showSection('points',this)"><span>🪙</span> Points</button>
+<button onclick="showSection('settings',this)"><span>⚙️</span> Settings</button>
+<button id="logoutBtn"><span>🚪</span> Logout</button>
 </div>
 
-<div class="sidebar-note">
-<div>🏆</div>
-Grow Together<br>Earn More!
-</div>
-
+<div class="sidebar-note"><div>🏆</div>Grow Together<br>Earn More!</div>
 </aside>
 
-
 <main class="main">
-
 <header class="topbar">
-
 <div class="top-title">
 <h2>🛡️ Admin Panel</h2>
 <p>Welcome to Reward Hub BD Admin Panel</p>
 </div>
-
 <div class="online">🟢 Online</div>
-
 </header>
 
-
-<!-- HOME -->
-
 <section id="home">
-
 <div class="stats">
-
-<div class="stat blue">
-<div class="icon">👥</div>
-<p>Total Users</p>
-<h2 id="totalUsers">0</h2>
+<div class="stat blue"><div class="icon">👥</div><p>Total Users</p><h2 id="totalUsers">0</h2></div>
+<div class="stat green"><div class="icon">🪙</div><p>Total Points</p><h2 id="totalPoints">0</h2></div>
+<div class="stat purple"><div class="icon">💳</div><p>Withdraw Requests</p><h2 id="totalWithdraw">0</h2></div>
 </div>
-
-<div class="stat green">
-<div class="icon">🪙</div>
-<p>Total Points</p>
-<h2 id="totalPoints">0</h2>
-</div>
-
-<div class="stat purple">
-<div class="icon">💳</div>
-<p>Withdraw Requests</p>
-<h2 id="totalWithdraw">0</h2>
-</div>
-
-</div>
-
 <div class="panel">
-
-<div class="panel-title">
-<h3>📊 Dashboard Overview</h3>
-<button class="btn" onclick="loadData()">Refresh</button>
+<div class="panel-title"><h3>📊 Dashboard Overview</h3><button class="btn" onclick="loadData()">Refresh</button></div>
+<p style="color:#aebcdb">Firebase-এর Users, Tasks এবং Requests এখানে পরিচালনা করতে পারবে।</p>
 </div>
-
-<p style="color:#aebcdb">
-এখানে Firebase-এর Users এবং Withdraw Requests-এর তথ্য দেখা যাবে।
-</p>
-
-</div>
-
 </section>
-
-
-<!-- USERS -->
 
 <section id="users" style="display:none">
-
 <div class="panel">
-
-<div class="panel-title">
-<h3>👥 All Users</h3>
-<button class="btn" onclick="loadData()">Refresh</button>
+<div class="panel-title"><h3>👥 All Users</h3><button class="btn" onclick="loadData()">Refresh</button></div>
+<div class="table-wrap"><table>
+<thead><tr><th>User ID</th><th>Name</th><th>Email</th><th>Points</th></tr></thead>
+<tbody id="userTable"></tbody>
+</table></div>
 </div>
-
-<div class="table-wrap">
-
-<table>
-
-<thead>
-<tr>
-<th>User ID</th>
-<th>Name</th>
-<th>Email</th>
-<th>Points</th>
-</tr>
-</thead>
-
-<tbody id="userTable">
-<tr><td colspan="4" class="empty">Loading...</td></tr>
-</tbody>
-
-</table>
-
-</div>
-</div>
-
 </section>
 
+<section id="tasks" style="display:none">
+<div class="panel">
+<h3>➕ Create New Task</h3>
+<input id="taskTitle" placeholder="Task Title">
+<textarea id="taskDescription" placeholder="Task Description"></textarea>
+<input id="taskPoints" type="number" min="1" step="1" placeholder="Task Points">
+<button class="btn green-btn" onclick="createTask()">Create Task</button>
+<p id="taskMessage"></p>
+</div>
+<div class="panel">
+<div class="panel-title"><h3>📝 All Tasks</h3><button class="btn" onclick="loadData()">Refresh</button></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Title</th><th>Points</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="taskTable"></tbody>
+</table></div>
+</div>
+</section>
 
-<!-- WITHDRAW -->
+<section id="taskRequests" style="display:none">
+<div class="panel">
+<div class="panel-title"><h3>📋 Task Requests</h3><button class="btn" onclick="loadData()">Refresh</button></div>
+<div class="table-wrap"><table>
+<thead><tr><th>User UID</th><th>Task</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="taskRequestTable"></tbody>
+</table></div>
+</div>
+</section>
 
 <section id="withdraw" style="display:none">
-
 <div class="panel">
-
-<div class="panel-title">
-<h3>💳 Withdraw Requests</h3>
-<button class="btn" onclick="loadData()">Refresh</button>
+<div class="panel-title"><h3>💳 Withdraw Requests</h3><button class="btn" onclick="loadData()">Refresh</button></div>
+<p style="color:#ffd52e">মনে রাখবে: Approve করার আগে ব্যবহারকারীকে টাকা পাঠাতে হবে।</p>
+<div class="table-wrap"><table>
+<thead><tr><th>User UID</th><th>Amount (৳)</th><th>Method</th><th>Number</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="withdrawTable"></tbody>
+</table></div>
 </div>
-
-<div class="table-wrap">
-
-<table>
-
-<thead>
-<tr>
-<th>User UID</th>
-<th>Amount</th>
-<th>Payment Number</th>
-<th>Status</th>
-<th>Action</th>
-</tr>
-</thead>
-
-<tbody id="withdrawTable">
-<tr><td colspan="5" class="empty">Loading...</td></tr>
-</tbody>
-
-</table>
-
-</div>
-</div>
-
 </section>
 
-
-<!-- POINTS MANAGEMENT -->
-
 <section id="points" style="display:none">
-
 <div class="panel">
-
 <h3>🪙 Points Management</h3>
-
-<p style="color:#aebcdb">
-User ID দিয়ে ইউজার খুঁজে Points যোগ অথবা কমাও।
-</p>
-
-<input
-id="searchUID"
-placeholder="Enter User UID"
->
-
-<button class="btn" onclick="findUser()">
-🔍 Search User
-</button>
-
+<p style="color:#aebcdb">User ID দিয়ে ইউজার খুঁজে Points যোগ অথবা কমাও।</p>
+<input id="searchUID" placeholder="Enter User UID">
+<button class="btn" onclick="findUser()">🔍 Search User</button>
 <div id="userInfo" class="user-info" style="display:none"></div>
-
 <div id="pointControls" style="display:none">
-
-<h3>
-Current Points:
-<span id="currentPoints">0</span>
-</h3>
-
-<input
-id="pointAmount"
-type="number"
-min="1"
-step="1"
-placeholder="Enter Points"
->
-
+<h3>Current Points: <span id="currentPoints">0</span></h3>
+<input id="pointAmount" type="number" min="1" step="1" placeholder="Enter Points">
 <div class="point-buttons">
-
-<button class="btn green-btn" onclick="updatePoints('add')">
-+ Add Points
-</button>
-
-<button class="btn red-btn" onclick="updatePoints('deduct')">
-- Deduct Points
-</button>
-
+<button class="btn green-btn" onclick="updatePoints('add')">+ Add Points</button>
+<button class="btn red-btn" onclick="updatePoints('deduct')">- Deduct Points</button>
 </div>
-
 </div>
-
 <p id="pointMessage"></p>
-
 </div>
-
 <div class="panel">
-
 <h3>💰 Conversion Rate</h3>
-
 <p>100 Points = ৳1</p>
 <p>500 Points = ৳5</p>
 <p>1,000 Points = ৳10</p>
 <p>5,000 Points = ৳50</p>
 <p>10,000 Points = ৳100</p>
-
 </div>
-
 </section>
-
-
-<!-- SETTINGS -->
 
 <section id="settings" style="display:none">
-
 <div class="panel">
-
 <h3>⚙️ Settings</h3>
-
 <p>Reward Hub BD</p>
 <p>Conversion Rate: 100 Points = ৳1</p>
-<p>Admin Panel Version: 2.0</p>
-
+<p>Admin Panel Version: 3.0</p>
 </div>
-
 </section>
 
-
-<div class="footer">
-Reward Hub BD © 2026 | Made with ❤️
-</div>
-
+<div class="footer">Reward Hub BD © 2026 | Made with ❤️</div>
 </main>
-
 </div>
 </div>
-
 
 <script type="module">
-
-import {initializeApp} from
-"https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {
- getAuth,
- signInWithEmailAndPassword,
- signOut,
- onAuthStateChanged
-} from
-"https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-
+ getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import {
- getFirestore,
- collection,
- getDocs,
- getDoc,
- updateDoc,
- doc
-} from
-"https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+ getFirestore,collection,getDocs,getDoc,updateDoc,doc,
+ addDoc,serverTimestamp,runTransaction
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-
-const firebaseConfig = {
- apiKey: "AIzaSyBJjcTpdYyWw222O4wLjIEf34VKMeIKAus",
- authDomain: "reward-hub-bd-a81b7.firebaseapp.com",
- projectId: "reward-hub-bd-a81b7",
- storageBucket: "reward-hub-bd-a81b7.firebasestorage.app",
- messagingSenderId: "436816417329",
- appId: "1:436816417329:web:c08a53ac36eada615fbb10"
+const firebaseConfig={
+ apiKey:"AIzaSyBJjcTpdYyWw222O4WLjIEf34VKMeIKAus",
+ authDomain:"reward-hub-bd-a81b7.firebaseapp.com",
+ projectId:"reward-hub-bd-a81b7",
+ storageBucket:"reward-hub-bd-a81b7.firebasestorage.app",
+ messagingSenderId:"436816417329",
+ appId:"1:436816417329:web:c08a53ac36eada615fbb10"
 };
 
+const ADMIN_UID="yVatXstAqibzFKCPrPNIzdhz9TS2";
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const $=id=>document.getElementById(id);
 
-const ADMIN_UID = "yVatXstAqibzFKCPrPNIzdhz9TS2";
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const $ = id => document.getElementById(id);
-
-
-function safe(value){
- return String(value ?? "")
- .replaceAll("&","&amp;")
- .replaceAll("<","&lt;")
- .replaceAll(">","&gt;")
- .replaceAll('"',"&quot;")
- .replaceAll("'","&#039;");
+function safe(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[c]));
 }
 
-
-/* LOGIN */
-
-$("loginBtn").onclick = async () => {
-
+$("loginBtn").onclick=async()=>{
  try{
-
-  $("message").textContent = "Login হচ্ছে...";
-
-  await signInWithEmailAndPassword(
-   auth,
-   $("email").value.trim(),
-   $("password").value
-  );
-
- }catch(error){
-
-  $("message").textContent = error.message;
-
- }
-
+  $("message").textContent="Login হচ্ছে...";
+  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+ }catch(e){$("message").textContent=e.message;}
 };
-
-
-$("logoutBtn").onclick = () => signOut(auth);
-
-
-/* AUTH CHECK */
+$("logoutBtn").onclick=()=>signOut(auth);
 
 onAuthStateChanged(auth,async user=>{
-
- if(user && user.uid === ADMIN_UID){
-
-  $("loginBox").style.display = "none";
-  $("dashboard").style.display = "block";
-
+ if(user&&user.uid===ADMIN_UID){
+  $("loginBox").style.display="none";
+  $("dashboard").style.display="block";
   await loadData();
-
  }else{
-
-  $("loginBox").style.display = "block";
-  $("dashboard").style.display = "none";
-
+  $("loginBox").style.display="block";
+  $("dashboard").style.display="none";
+  if(user) await signOut(auth);
  }
-
 });
 
-
-/* SECTION CHANGE */
-
-window.showSection = (id,button) => {
-
- document.querySelectorAll("main section").forEach(section=>{
-  section.style.display = "none";
- });
-
- $(id).style.display = "block";
-
- document.querySelectorAll(".nav button").forEach(b=>{
-  b.classList.remove("active");
- });
-
+window.showSection=(id,button)=>{
+ document.querySelectorAll("main section").forEach(s=>s.style.display="none");
+ $(id).style.display="block";
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
  button.classList.add("active");
-
 };
 
+function badge(status){
+ const cls=status==="approved"?"approved":status==="rejected"?"rejected":"pending";
+ return `<span class="badge ${cls}">${safe(status)}</span>`;
+}
 
-/* LOAD FIREBASE DATA */
-
-window.loadData = async () => {
-
+window.loadData=async()=>{
  try{
+  const [users,withdrawals,tasks,requests]=await Promise.all([
+   getDocs(collection(db,"users")),
+   getDocs(collection(db,"withdrawals")),
+   getDocs(collection(db,"tasks")),
+   getDocs(collection(db,"taskRequests"))
+  ]);
 
-  const users = await getDocs(collection(db,"users"));
-  const withdrawals = await getDocs(collection(db,"withdrawals"));
-
-  let points = 0;
-  let userHTML = "";
-  let withdrawHTML = "";
+  let total=0,userHTML="",withdrawHTML="",taskHTML="",requestHTML="";
 
   users.forEach(item=>{
-
-   const d = item.data();
-
-   const p = Number(
-    d.points ?? d.balance ?? d.totalPoints ?? 0
-   );
-
-   points += Number.isFinite(p) ? p : 0;
-
-   userHTML += `
-   <tr>
-    <td>${safe(item.id)}</td>
-    <td>${safe(d.name ?? d.username ?? "N/A")}</td>
-    <td>${safe(d.email ?? "N/A")}</td>
-    <td>${Number.isFinite(p) ? p : 0}</td>
-   </tr>
-   `;
-
+   const d=item.data();
+   const p=Number(d.points??0);
+   total+=Number.isFinite(p)?p:0;
+   userHTML+=`<tr>
+   <td>${safe(item.id)}</td><td>${safe(d.name??"N/A")}</td>
+   <td>${safe(d.email??"N/A")}</td><td>${Number.isFinite(p)?p:0}</td>
+   </tr>`;
   });
-
 
   withdrawals.forEach(item=>{
+   const d=item.data(),s=d.status??"pending";
+   let action="";
+   if(s==="pending"){
+    action=`<button class="btn green-btn" onclick="changeWithdraw('${safe(item.id)}','approved')">Approve</button>
+    <button class="btn red-btn" onclick="changeWithdraw('${safe(item.id)}','rejected')">Reject</button>`;
+   }
+   withdrawHTML+=`<tr>
+   <td>${safe(d.uid)}</td><td>${safe(d.amount)}</td>
+   <td>${safe(d.method)}</td><td>${safe(d.number)}</td>
+   <td>${badge(s)}</td><td>${action}</td></tr>`;
+  });
 
-   const d = item.data();
+  tasks.forEach(item=>{
+   const d=item.data(),active=d.active===true;
+   taskHTML+=`<tr>
+   <td>${safe(d.title)}</td><td>${safe(d.points)}</td>
+   <td>${active?"Active":"Inactive"}</td>
+   <td><button class="btn ${active?"red-btn":"green-btn"}"
+   onclick="toggleTask('${safe(item.id)}',${!active})">
+   ${active?"Disable":"Enable"}</button></td></tr>`;
+  });
 
-   const status = String(d.status ?? "pending");
+  requests.forEach(item=>{
+   const d=item.data(),s=d.status??"pending";
+   let action="";
+   if(s==="pending"){
+    action=`<button class="btn green-btn" onclick="reviewTask('${safe(item.id)}','approved')">Approve</button>
+    <button class="btn red-btn" onclick="reviewTask('${safe(item.id)}','rejected')">Reject</button>`;
+   }
+   requestHTML+=`<tr>
+   <td>${safe(d.uid)}</td><td>${safe(d.taskTitle??d.taskId)}</td>
+   <td>${badge(s)}</td><td>${action}</td></tr>`;
+  });
 
-   const badge =
-    status === "approved" ? "approved" :
-    status === "rejected" ? "rejected" :
-    "pending";
+  $("totalUsers").textContent=users.size;
+  $("totalPoints").textContent=total.toLocaleString();
+  $("totalWithdraw").textContent=withdrawals.size;
+  $("userTable").innerHTML=userHTML||'<tr><td colspan="4" class="empty">কোনো User নেই</td></tr>';
+  $("withdrawTable").innerHTML=withdrawHTML||'<tr><td colspan="6" class="empty">কোনো Request নেই</td></tr>';
+  $("taskTable").innerHTML=taskHTML||'<tr><td colspan="4" class="empty">কোনো Task নেই</td></tr>';
+  $("taskRequestTable").innerHTML=requestHTML||'<tr><td colspan="4" class="empty">কোনো Task Request নেই</td></tr>';
 
-   let action = "";
+ }catch(e){alert("Data Load Error: "+e.message);}
+};
 
-   if(status === "pending"){
+window.createTask=async()=>{
+ const title=$("taskTitle").value.trim();
+ const description=$("taskDescription").value.trim();
+ const points=Number($("taskPoints").value);
+ if(!title||!description||!Number.isSafeInteger(points)||points<=0){
+  $("taskMessage").textContent="সঠিক Title, Description ও Points দাও।";return;
+ }
+ try{
+  await addDoc(collection(db,"tasks"),{
+   title,description,points,active:true,createdAt:serverTimestamp(),
+   createdBy:auth.currentUser.uid
+  });
+  $("taskTitle").value="";
+  $("taskDescription").value="";
+  $("taskPoints").value="";
+  $("taskMessage").textContent="Task তৈরি হয়েছে!";
+  await loadData();
+ }catch(e){$("taskMessage").textContent="Error: "+e.message;}
+};
 
-    action = `
-    <button class="btn green-btn"
-    onclick="changeStatus('${safe(item.id)}','approved')">
-    Approve</button>
+window.toggleTask=async(id,active)=>{
+ if(!confirm(active?"Task চালু করতে চাও?":"Task বন্ধ করতে চাও?"))return;
+ try{
+  await updateDoc(doc(db,"tasks",id),{active});
+  await loadData();
+ }catch(e){alert("Task Update Error: "+e.message);}
+};
 
-    <button class="btn red-btn"
-    onclick="changeStatus('${safe(item.id)}','rejected')">
-    Reject</button>
-    `;
+window.reviewTask=async(id,status)=>{
+ if(!confirm(status==="approved"?"এই Task Approve করে Points দিতে চাও?":"এই Task Reject করতে চাও?"))return;
+ try{
+  await runTransaction(db,async tx=>{
+   const reqRef=doc(db,"taskRequests",id);
+   const reqSnap=await tx.get(reqRef);
+   if(!reqSnap.exists())throw new Error("Request পাওয়া যায়নি");
+   const req=reqSnap.data();
+   if(req.status!=="pending")throw new Error("এই Request আগে Process করা হয়েছে");
 
+   if(status==="rejected"){
+    tx.update(reqRef,{status:"rejected",processedAt:serverTimestamp()});
+    return;
    }
 
-   withdrawHTML += `
-   <tr>
-    <td>${safe(d.uid ?? "N/A")}</td>
-    <td>${safe(d.amount ?? "N/A")}</td>
-    <td>${safe(d.number ?? d.paymentNumber ?? "N/A")}</td>
-    <td>
-     <span class="badge ${badge}">
-      ${safe(status)}
-     </span>
-    </td>
-    <td>${action}</td>
-   </tr>
-   `;
+   const taskRef=doc(db,"tasks",req.taskId);
+   const userRef=doc(db,"users",req.uid);
+   const [taskSnap,userSnap]=await Promise.all([tx.get(taskRef),tx.get(userRef)]);
+   if(!taskSnap.exists()||!userSnap.exists())throw new Error("Task অথবা User পাওয়া যায়নি");
 
+   const points=Number(taskSnap.data().points);
+   const current=Number(userSnap.data().points??0);
+   if(!Number.isSafeInteger(points)||points<=0||!Number.isSafeInteger(current)||current<0)
+    throw new Error("Points-এর তথ্য সঠিক নয়");
+
+   tx.update(userRef,{points:current+points});
+   tx.update(reqRef,{
+    status:"approved",pointsAwarded:points,processedAt:serverTimestamp()
+   });
   });
-
-
-  $("totalUsers").textContent = users.size;
-
-  $("totalPoints").textContent =
-   points.toLocaleString();
-
-  $("totalWithdraw").textContent = withdrawals.size;
-
-  $("userTable").innerHTML = userHTML ||
-   '<tr><td colspan="4" class="empty">কোনো User পাওয়া যায়নি।</td></tr>';
-
-  $("withdrawTable").innerHTML = withdrawHTML ||
-   '<tr><td colspan="5" class="empty">কোনো Request নেই।</td></tr>';
-
-
- }catch(error){
-
-  alert("Data Load Error: " + error.message);
-
- }
-
+  alert(status==="approved"?"Task Approve হয়েছে এবং Points যোগ হয়েছে।":"Task Reject হয়েছে।");
+  await loadData();
+ }catch(e){alert("Task Review Error: "+e.message);}
 };
 
-
-/* FIND USER */
-
-let selectedUserId = null;
-
-
-window.findUser = async () => {
-
- const uid = $("searchUID").value.trim();
-
- if(!uid){
-
-  alert("User ID লিখো");
-  return;
-
- }
+window.changeWithdraw=async(id,status)=>{
+ const message=status==="approved"
+ ?"ব্যবহারকারীকে টাকা পাঠিয়েছ তো? Approve করলে Points কাটা হবে।"
+ :"Withdraw Request Reject করতে চাও?";
+ if(!confirm(message))return;
 
  try{
+  await runTransaction(db,async tx=>{
+   const requestRef=doc(db,"withdrawals",id);
+   const requestSnap=await tx.get(requestRef);
+   if(!requestSnap.exists())throw new Error("Request পাওয়া যায়নি");
+   const request=requestSnap.data();
+   if(request.status!=="pending")throw new Error("এই Request আগে Process করা হয়েছে");
 
-  $("pointMessage").textContent = "User খোঁজা হচ্ছে...";
+   if(status==="rejected"){
+    tx.update(requestRef,{status:"rejected",processedAt:serverTimestamp()});
+    return;
+   }
 
-  const userRef = doc(db,"users",uid);
+   const amount=Number(request.amount);
+   const requiredPoints=amount*100;
+   if(!Number.isSafeInteger(requiredPoints)||requiredPoints<=0)
+    throw new Error("Withdraw Amount সঠিক নয়");
 
-  const userSnap = await getDoc(userRef);
+   const userRef=doc(db,"users",request.uid);
+   const userSnap=await tx.get(userRef);
+   if(!userSnap.exists())throw new Error("User পাওয়া যায়নি");
 
-  if(!userSnap.exists()){
+   const current=Number(userSnap.data().points??0);
+   if(!Number.isSafeInteger(current)||current<requiredPoints)
+    throw new Error("User-এর পর্যাপ্ত Points নেই। Request Pending রাখা হয়েছে।");
 
-   selectedUserId = null;
-
-   $("userInfo").style.display = "none";
-   $("pointControls").style.display = "none";
-
-   $("pointMessage").textContent = "এই User পাওয়া যায়নি।";
-
-   return;
-
-  }
-
-  const data = userSnap.data();
-
-  selectedUserId = uid;
-
-  const current = Number(
-   data.points ?? data.balance ?? data.totalPoints ?? 0
-  );
-
-  $("userInfo").style.display = "block";
-
-  $("userInfo").innerHTML =
-   "<b>Name:</b> " + safe(data.name ?? data.username ?? "N/A") +
-   "<br><b>Email:</b> " + safe(data.email ?? "N/A") +
-   "<br><b>User ID:</b> " + safe(uid);
-
-  $("currentPoints").textContent = current;
-
-  $("pointControls").style.display = "block";
-
-  $("pointMessage").textContent = "User পাওয়া গেছে।";
-
- }catch(error){
-
-  $("pointMessage").textContent =
-   "Error: " + error.message;
-
- }
-
-};
-
-
-/* ADD / DEDUCT POINTS */
-
-window.updatePoints = async (action) => {
-
- if(!selectedUserId){
-
-  alert("আগে User Search করো");
-  return;
-
- }
-
- const amount = Number($("pointAmount").value);
-
- if(!Number.isSafeInteger(amount) || amount <= 0){
-
-  alert("সঠিক Points লিখো");
-  return;
-
- }
-
- try{
-
-  const userRef = doc(db,"users",selectedUserId);
-
-  const userSnap = await getDoc(userRef);
-
-  if(!userSnap.exists()){
-
-   alert("User পাওয়া যায়নি");
-   return;
-
-  }
-
-  const data = userSnap.data();
-
-  const current = Number(
-   data.points ?? data.balance ?? data.totalPoints ?? 0
-  );
-
-  if(!Number.isSafeInteger(current) || current < 0){
-
-   alert("User-এর বর্তমান Points সঠিক নয়");
-   return;
-
-  }
-
-  const updated = action === "add"
-   ? current + amount
-   : current - amount;
-
-  if(!Number.isSafeInteger(updated)){
-
-   alert("Points-এর পরিমাণ অনেক বড়");
-   return;
-
-  }
-
-  if(updated < 0){
-
-   alert("User-এর পর্যাপ্ত Points নেই");
-   return;
-
-  }
-
-  const confirmed = confirm(
-   action === "add"
-   ? amount + " Points যোগ করতে চাও?"
-   : amount + " Points কমাতে চাও?"
-  );
-
-  if(!confirmed) return;
-
-  await updateDoc(userRef,{
-   points: updated
+   tx.update(userRef,{points:current-requiredPoints});
+   tx.update(requestRef,{
+    status:"approved",pointsDeducted:requiredPoints,processedAt:serverTimestamp()
+   });
   });
-
-  $("currentPoints").textContent = updated;
-
-  $("pointAmount").value = "";
-
-  $("pointMessage").textContent =
-   "সফলভাবে Points আপডেট হয়েছে!";
-
+  alert(status==="approved"?"Withdraw Approve হয়েছে এবং Points কাটা হয়েছে।":"Withdraw Reject হয়েছে।");
   await loadData();
-
- }catch(error){
-
-  alert("Points Update Error: " + error.message);
-
- }
-
+ }catch(e){alert("Withdraw Error: "+e.message);}
 };
 
+let selectedUserId=null;
 
-/* WITHDRAW STATUS */
+window.findUser=async()=>{
+ const uid=$("searchUID").value.trim();
+ if(!uid){alert("User ID লিখো");return;}
+ try{
+  $("pointMessage").textContent="User খোঁজা হচ্ছে...";
+  const snap=await getDoc(doc(db,"users",uid));
+  if(!snap.exists()){
+   selectedUserId=null;
+   $("userInfo").style.display="none";
+   $("pointControls").style.display="none";
+   $("pointMessage").textContent="User পাওয়া যায়নি।";
+   return;
+  }
+  const d=snap.data();
+  selectedUserId=uid;
+  $("userInfo").style.display="block";
+  $("userInfo").innerHTML="<b>Name:</b> "+safe(d.name??"N/A")+
+   "<br><b>Email:</b> "+safe(d.email??"N/A")+
+   "<br><b>User ID:</b> "+safe(uid);
+  $("currentPoints").textContent=Number(d.points??0);
+  $("pointControls").style.display="block";
+  $("pointMessage").textContent="User পাওয়া গেছে।";
+ }catch(e){$("pointMessage").textContent="Error: "+e.message;}
+};
 
-window.changeStatus = async (id,status) => {
-
- if(!confirm("তুমি কি এই Request-এর Status পরিবর্তন করতে চাও?")){
-  return;
- }
+window.updatePoints=async(action)=>{
+ if(!selectedUserId){alert("আগে User Search করো");return;}
+ const amount=Number($("pointAmount").value);
+ if(!Number.isSafeInteger(amount)||amount<=0){alert("সঠিক Points লিখো");return;}
+ if(!confirm(amount+" Points "+(action==="add"?"যোগ":"বিয়োগ")+" করতে চাও?"))return;
 
  try{
-
-  await updateDoc(
-   doc(db,"withdrawals",id),
-   {status:status}
-  );
-
-  alert("Status পরিবর্তন হয়েছে!");
-
+  const userRef=doc(db,"users",selectedUserId);
+  await runTransaction(db,async tx=>{
+   const snap=await tx.get(userRef);
+   if(!snap.exists())throw new Error("User পাওয়া যায়নি");
+   const current=Number(snap.data().points??0);
+   const updated=action==="add"?current+amount:current-amount;
+   if(!Number.isSafeInteger(current)||current<0||!Number.isSafeInteger(updated)||updated<0)
+    throw new Error("Points-এর পরিমাণ সঠিক নয় অথবা পর্যাপ্ত Points নেই");
+   tx.update(userRef,{points:updated});
+  });
+  $("pointAmount").value="";
+  $("pointMessage").textContent="Points আপডেট হয়েছে!";
+  await findUser();
   await loadData();
-
- }catch(error){
-
-  alert("Error: " + error.message);
-
- }
-
+ }catch(e){alert("Points Update Error: "+e.message);}
 };
-
 </script>
-
 </body>
 </html>
